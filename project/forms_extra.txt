@@ -1194,7 +1194,10 @@
 ἰόντα = εἶμι v-sppama- | εἶμι v-pppann- | εἶμι v-pppana-
 ἰόν = εἶμι v-sppann- | εἶμι v-sppana-
 ἰόντες = εἶμι v-pppamn-
-ἰόντων = εἶμι v-pppamg- | εἶμι v-pppang-
+ἰόντων = εἶμι v-pppamg- | εἶμι v-pppang- | εἶμι v3ppma---
+ἴτω = εἶμι v3spma---
+ἴστων = οἶδα v3prma---
+ἔστων = εἰμί v3ppma---
 ἰοῦσι = εἶμι v-pppamd- | εἶμι v-pppand-
 ἰοῦσιν = εἶμι v-pppamd- | εἶμι v-pppand-
 ἰόντας = εἶμι v-pppama-

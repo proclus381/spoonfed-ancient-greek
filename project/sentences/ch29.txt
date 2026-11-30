@@ -38,6 +38,7 @@
 Ὁ παῖς ἤρετο εἰ ὁ διδάσκαλος εἰδείη τὰ ἀληθῆ. | The boy asked whether the teacher knew the truth. | composed
 Τότε μὲν οὐκ ᾔδεις, νῦν δὲ οἶσθα. | Then you didn't know, but now you know. | composed
 Οὐκ ἂν εἰδείης τίς ἐστιν. | You could not know who he is. | composed
+Αὔριον εἰσόμεθα ὅ τι γενήσεται. | Tomorrow we shall know what will happen. | composed
 Ἕωθεν περιπατεῖν εἴωθεν. | He is in the habit of walking at dawn. | composed
 Ταράττει ὁ ἄνεμος τὴν θάλατταν. | The wind is stirring up the sea. | composed
 Ὕδωρ τοῦ ἀδελφοῦ κατεσκέδασεν. | He poured water over his brother. | composed

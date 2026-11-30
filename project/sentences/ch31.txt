@@ -85,6 +85,10 @@
 Ἐπιστάσθω ὁ βασιλεὺς ὅτι οὐ φευξόμεθα. | Let the king know that we shall not run away. | composed
 Ἐπιστάσθων πάντες ὅτι οἱ πολέμιοι πάρεισιν. | Let everyone know that the enemy are here. | composed
 Ἴστω ὁ βασιλεὺς τοῦτο. | Let the king know this. | composed
+Ἴστων οἱ πολῖται τοῦτο. | Let the citizens know this. | composed | @ἴστων:3p
+Ἴτω ὁ δοῦλος εἰς τὴν ἀγοράν. | Let the slave go to the market. | composed
+Οἱ παῖδες οἴκαδε ἰόντων. | Let the children go home. | composed | @ἰόντων:imp
+Οἱ νόμοι κύριοι ἔστων. | Let the laws be sovereign. | composed | @ἔστων:3p
 Ὁ κῆρυξ καλεσάτω τοὺς πολίτας. | Let the herald call the citizens. | composed
 Οἱ κήρυκες καλεσάντων τοὺς πολίτας. | Let the heralds summon the citizens. | composed | @καλεσάντων:imp
 Ὁ στρατηγὸς παυσάσθω τῆς μάχης. | Let the general break off the battle. | composed

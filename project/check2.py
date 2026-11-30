@@ -414,6 +414,19 @@ def gen_index():
 GEN = gen_index()
 IRR_AOR1 = {h for h, cl in CLASS if 'aor=' in cl and 'irr' in cl.split()}
 STEMCH = {}                      # S:lemma (the aorist of a verb, learnt as a new form) → chapter
+# cells and stems no card teaches that follow from the core (the word's scheme, given its dictionary entry; the
+# neuter and vocative rules; the principal parts in the dictionary entry): key → the items it is read as
+# (project/derived_cells.tsv, made by work/dictforms/derive.py; docs/DICTIONARY_ENTRIES.md). Only keys that no core
+# card introduces are listed, so no card's items change.
+DERIVED = {}
+_dp = os.path.join(HERE, 'derived_cells.tsv')
+if os.path.exists(_dp) and os.environ.get('ATH_NODERIVE') != '1':
+    for _line in open(_dp, encoding='utf-8'):
+        if _line.startswith('#') or '\t' not in _line:
+            continue
+        _k, _v = _line.rstrip('\n').split('\t')[:2]
+        DERIVED[nfc(_k)] = [nfc(x) for x in _v.split()]
+STEMCH.update({'S:οἶδα~fut': 29})                  # εἴσομαι: a card of its own (2026-11-30)
 GEN_LEMMAS = {l for v in GEN.values() for l, t in v}
 
 # ---------------------------------------------------------------- grammar keys
@@ -1294,6 +1307,13 @@ def card_items(gr, known, chapter, manual=(), hints=None, en=''):
                 problems.append('sense item %s: no token of %s' % (x, XLEMMA[x]))
     for x in [x for x in items if x.startswith('L:') and (x[2:3].isupper() and x[2:] not in SYL or x[2:] in NAMES)]:
         del items[x]                                       # names are free
+    for x in [x for x in items if x in DERIVED]:           # derived cells and stems (derived_cells.tsv)
+        idx = items.pop(x)
+        for r in DERIVED[x]:
+            items.setdefault(r, [])
+            items[r] += [i for i in idx if i not in items[r]]
+        if x.startswith('L:'):
+            problems = [p for p in problems if not p.startswith('not in syllabus: %s ' % x[2:])]
     return dict(items), toks, chosen, problems
 
 

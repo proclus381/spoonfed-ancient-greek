@@ -1,5 +1,9 @@
 """Every grammar key the paradigm generator can produce, against the keys the deck teaches.
 
+NOTE (2026-11-30): this lists only generator and forms_extra forms; words read through the treebank lexicon are
+not enumerated here. The complete check of the lemma-keyed words is work/dictforms/derive.py
+(docs/DICTIONARY_ENTRIES.md); keys it derives show as 'derived'.
+
 usage: catalog.py OUT.tsv        (venv python, from project/)
 OUT: key, taught chapter (or -), example lemma, its chapter, example form. Keys come from check2.gkey applied to every
 generated (lemma, tag, form): what a card could introduce with the syllabus as it is."""
@@ -36,7 +40,7 @@ for f, lst in src:
 with open(sys.argv[1], 'w', encoding='utf-8') as out:
     for k in sorted(best):
         l, ch, f = best[k]
-        out.write('%s\t%s\t%s\t%s\t%s\n' % (k, taught.get(k, '-'), l, ch, f))
+        out.write('%s\t%s\t%s\t%s\t%s\n' % (k, taught.get(k, 'derived' if k in K.DERIVED else '-'), l, ch, f))
 tot = len(best)
 miss = [k for k in best if k not in taught]
 print('producible keys %d, taught %d, never taught %d' % (tot, tot - len(miss), len(miss)))

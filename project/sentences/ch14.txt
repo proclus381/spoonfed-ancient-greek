@@ -3,6 +3,7 @@
 Ἰσχυρότατος τῶν θεῶν ὁ Ζεύς. | Zeus is the strongest of the gods. | composed
 Ὁ υἱὸς πολλῷ μείζων ἐστὶ τοῦ πατρός. | The son is much taller than his father. | composed | +X:dat-measure
 Ὁ λαγὼς θάττων ἐστὶ τοῦ κυνός. | The hare is quicker than the dog. | composed
+Ὀρθῶς λέγεις, ὦ φίλε. | You are right, my friend. | composed
 Ὁ λαγὼς θᾶττον τρέχει ἢ ὁ κύων. | The hare runs faster than the dog. | composed | +X:adv-cmp
 Ὡς πλείστας ναῦς κατεσκεύαζον. | They were building as many ships as possible. | composed | +X:hos-sup @ναῦς:acc
 Ὁ τοῦ Ξέρξου στόλος ἦν μέγιστος. | Xerxes' expedition was enormous. | composed

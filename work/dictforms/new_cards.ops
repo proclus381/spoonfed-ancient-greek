@@ -1,0 +1,8 @@
+# real items that no scheme or dictionary entry gives (2026-11-30): the -ως adverb rule, εἴσομαι, the 3rd-person
+# imperatives of εἰμί, εἶμι and οἶδα's plural
+INSERT Ὀρθῶς λέγεις, ὦ φίλε. | You are right, my friend. | composed >> BEFORE Ὁ λαγὼς θᾶττον τρέχει ἢ ὁ κύων.
+INSERT Αὔριον εἰσόμεθα ὅ τι γενήσεται. | Tomorrow we shall know what will happen. | composed >> AFTER Οὐκ ἂν εἰδείης τίς ἐστιν.
+INSERT Ἴστων οἱ πολῖται τοῦτο. | Let the citizens know this. | composed >> AFTER Ἴστω ὁ βασιλεὺς τοῦτο.
+INSERT Ἴτω ὁ δοῦλος εἰς τὴν ἀγοράν. | Let the slave go to the market. | composed >> AFTER Ἴστων οἱ πολῖται τοῦτο.
+INSERT Οἱ παῖδες οἴκαδε ἰόντων. | Let the children go home. | composed | @ἰόντων:imp >> AFTER Ἴτω ὁ δοῦλος εἰς τὴν ἀγοράν.
+INSERT Οἱ νόμοι κύριοι ἔστων. | Let the laws be sovereign. | composed >> AFTER Οἱ παῖδες οἴκαδε ἰόντων.

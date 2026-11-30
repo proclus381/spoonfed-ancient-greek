@@ -1,10 +1,10 @@
 # Spoonfed Ancient Greek
 
-**An Anki deck that teaches Ancient Greek one new thing at a time: 4,735 sentences in the order of *Athenaze*,
+**An Anki deck that teaches Ancient Greek one new thing at a time: 4,741 sentences in the order of *Athenaze*,
 each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
-<p align="center">Free · 4,735 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
+<p align="center">Free · 4,741 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -28,14 +28,20 @@ new cards a day (see *Deck options*).
 
 ## What's in the deck
 
-- **4,735 sentences, 9,470 cards.** Each sentence has a listening card and a cloze card.
+- **4,741 sentences, 9,482 cards.** Each sentence has a listening card and a cloze card.
 - **Purely n+1.** Each sentence brings exactly one new item: a word, an ending or form, a verb stem, a set
   phrase, a construction, or a later sense of a word.
 - **Follows the syllabus of *Athenaze* I–II (Italian edition, ch. 1–31) and *Meletemata*,** chapter by
   chapter. Chapter 32 adds grammar from Smyth's *Greek Grammar* that the book does not treat.
 - **Every form.** Every cell of every inflection table in Smyth and in Wiktionary's Ancient Greek grammar
-  tables has a card. That means every verb ending, and every case, number and gender of every noun, adjective,
-  pronoun and participle type.
+  tables is taught: every verb ending, and every case, number and gender of every noun, adjective, pronoun and
+  participle type. Each form has a card of its own, unless it follows from what you already know. ἄλλον, for
+  example, follows from ἄλλος, -η, -ο, which declines like αὐτός.
+- **The dictionary entry on every word's card.** The card that introduces a word shows how a dictionary gives
+  it, so that all its forms follow:
+  - for nouns, the genitive and the article (νύξ, νυκτός, ἡ);
+  - for adjectives, the endings (σοφός, -ή, -όν);
+  - for verbs, the principal parts (λύω, fut. λύσω, aor. ἔλυσα …).
   - Within a chapter, the forms of one table come one after the other.
   - The dual is kept bare: one card per dual ending.
 - **Natural Greek.** The sentences are composed for the deck. Their word order follows what each sentence
@@ -124,6 +130,9 @@ All of these are in the deck's options (the gear icon next to the deck → Optio
 - **Cloze card:**
   1. Read the whole sentence.
   2. Produce the missing word or ending from the hint.
+     - The hint never gives the answer away.
+     - It always says enough to tell the form: the English of the sentence, and the grammar of the missing
+       form (case and number, or tense, mood and person).
   3. Say the whole sentence aloud.
 - **Grade honestly:** *Again* if you didn't understand the audio, or the cloze answer was wrong.
 - **When a new form arrives in a run of its paradigm** (σοφοῦ, σοφῷ, σοφῶν …), notice the pattern. When the run
@@ -173,7 +182,7 @@ When a word or form puzzles you, look it up:
 
 ## Audio
 
-- **One clip per sentence (4,735),** inside the apkg. They are read by the ElevenLabs voice
+- **One clip per sentence (4,741),** inside the apkg. They are read by the ElevenLabs voice
   *Giassiranis Dimitrios* in the modern pronunciation.
 - **Each clip's file name comes from the sentence's text.** When an update changes a sentence, only that
   sentence gets a new clip.
@@ -188,10 +197,12 @@ The scripts that built and checked the deck are included.
 | `project/check2.py` | the n+1 checker. For every card it lists the items it brings and any problems: two new items, nothing new, unknown forms, items before their chapter. `tools/chk.sh` runs it on the whole deck. |
 | `project/schemes.py` | sorts each noun, adjective and participle into its inflection scheme (Smyth §), so that the checker keys every cell |
 | `project/morph.py`, `morph2.py`, `parts.py` | the paradigm generator the checker analyses forms with |
-| `project/build.py` | builds the apkg (genanki) |
+| `project/build.py` | builds the apkg (genanki); `AUDIO_MODE=ext AUDIO_EMBED=<clips folder>` puts the audio inside |
 | `tools/deck_edit.py` | edits the deck safely: INSERT, REPLACE (keeps the note's ID), MOVE, EXTRAS (hints), DELETE |
 | `tools/guid_check.py`, `tools/regress_notes.py`, `tools/items_dump.py` | note-ID safety and per-note regression |
 | `work/phase3/paradigms/catalog.py` | every grammatical cell the syllabus can produce, and whether a card teaches it |
+| `project/dictforms.tsv`, `project/derived_cells.tsv` | the dictionary entries on the cards; the cells that follow from a word's scheme or entry, which the checker reads as known ([docs/DICTIONARY_ENTRIES.md](docs/DICTIONARY_ENTRIES.md)) |
+| `work/hints/dump.py` | lists every cloze card's hidden text and hint from a built apkg, to check that no hint gives the answer away |
 | `work/phase3/paradigms/known_at.py`, `mk_inserts.py` | the vocabulary a new card may use at its place; insert operations |
 | `work/phase3/paradigms/group.py` | puts a paradigm's cards next to each other within a chapter |
 | `work/phase3/paradigms/dualgen.py` | verb dual forms by rule |

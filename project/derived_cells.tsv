@@ -1,0 +1,259 @@
+# key	read as (empty: known through the dictionary entry)	why  (work/dictforms/derive.py; docs/DICTIONARY_ENTRIES.md)
+L:αἰσχρῶς	L:αἰσχρός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of αἰσχρός
+L:βαρέως	L:βαρύς X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of βαρύς
+L:δεινῶς	L:δεινός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of δεινός
+L:δικαίως	L:δίκαιος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of δίκαιος
+L:δυνατῶς	L:δυνατός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of δυνατός
+L:εὐχαρίστως	L:εὐχάριστος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of εὐχάριστος
+L:θείως	L:θεῖος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of θεῖος
+L:καθαρῶς	L:καθαρός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of καθαρός
+L:κακῶς	L:κακός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of κακός
+L:καλῶς	L:καλός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of καλός
+L:πλουσίως	L:πλούσιος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of πλούσιος
+L:τελέως	L:τέλεος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of τέλεος
+L:τραχέως	L:τραχύς X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of τραχύς
+L:χαλεπῶς	L:χαλεπός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of χαλεπός
+L:ἀναγκαίως	L:ἀναγκαῖος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἀναγκαῖος
+L:ἀξίως	L:ἄξιος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἄξιος
+L:ἀσφαλῶς	L:ἀσφαλής X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἀσφαλής
+L:ἐλευθέρως	L:ἐλεύθερος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἐλεύθερος
+L:ἐπιτηδείως	L:ἐπιτήδειος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἐπιτήδειος
+L:ἑτοίμως	L:ἕτοιμος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἕτοιμος
+L:ἰσχυρῶς	L:ἰσχυρός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ἰσχυρός
+L:ὀρθῶς	L:ὀρθός X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ὀρθός
+L:ὁμοίως	L:ὅμοιος X:adv-ως	Smyth §343: adverb of manner from the gen. pl. of ὅμοιος
+S:εὐθύνω		principal part in the dictionary entry: εὐθύνω, fut. εὐθυνῶ, aor. ηὔθυνα
+S:κατακλίνω		principal part in the dictionary entry: κατακλίνω, fut. κατακλινῶ, aor. κατέκλινα, pf. mid. κατακέκλιμαι, aor. pass. κατεκλίνην or κατεκλίθην
+S:καταχέω	S:χέω	the aorist of χέω, ἔχεα (card), with the prefix
+S:ξηραίνω		principal part in the dictionary entry: ξηραίνω, fut. ξηρανῶ, aor. ἐξήρανα, pf. mid. ἐξήρασμαι, aor. pass. ἐξηράνθην
+S:πάρειμι		principal part in the dictionary entry: πάρειμι, impf. παρῆν, fut. παρέσομαι
+S:πεινάω		principal part in the dictionary entry: πεινάω, fut. πεινήσω, aor. ἐπείνησα, pf. πεπείνηκα
+S:προχέω	S:χέω	the aorist of χέω, ἔχεα (card), with the prefix
+S:φημί		principal part in the dictionary entry: φημί, impf. ἔφην, fut. φήσω, aor. ἔφησα
+S:φύω		principal part in the dictionary entry: φύω, fut. φύσω, aor. ἔφυσα (trans.) and ἔφυν (intr.), pf. πέφυκα (intr.)
+S:ἀγείρω		principal part in the dictionary entry: ἀγείρω, fut. ἀγερῶ, aor. ἤγειρα, pf. mid. ἀγήγερμαι, aor. pass. ἠγέρθην
+S:ἀκέομαι		principal part in the dictionary entry: ἀκέομαι, fut. ἀκέσομαι, aor. ἠκεσάμην
+S:ἀποπλέω		principal part in the dictionary entry: ἀποπλέω, fut. ἀποπλεύσομαι, aor. ἀπέπλευσα, pf. ἀποπέπλευκα
+S:ἀρκέω		principal part in the dictionary entry: ἀρκέω, fut. ἀρκέσω, aor. ἤρκεσα, pf. mid. ἤρκεσμαι, aor. pass. ἠρκέσθην
+S:ἀρόω		principal part in the dictionary entry: ἀρόω, fut. ἀρόσω, aor. ἤροσα, aor. pass. ἠρόθην
+S:ἐντείνω		principal part in the dictionary entry: ἐντείνω, fut. ἐντενῶ, aor. ἐνέτεινα, pf. ἐντέτακα, pf. mid. ἐντέταμαι, aor. pass. ἐνετάθην
+S:ἐξωθέω		principal part in the dictionary entry: ἐξωθέω, fut. ἐξώσω, aor. ἐξέωσα, pf. ἐξέωκα, pf. mid. ἐξέωσμαι, aor. pass. ἐξεώσθην
+S:ὀτρύνω		principal part in the dictionary entry: ὀτρύνω (poetic), fut. ὀτρυνῶ, aor. ὤτρυνα
+Vlmiκ:3p	Vrmptc εἰμί:ii3p	Smyth §599: the perfect participle with a form of εἰμί (periphrastic); the rare simple forms take the same endings on the perfect stem
+Vrao:3s	Vraptc.mn εἰμί:po3s	Smyth §599: the perfect participle with a form of εἰμί (periphrastic); the rare simple forms take the same endings on the perfect stem
+Vras:3s	Vraptc.mn εἰμί:ps3s	Smyth §599: the perfect participle with a form of εἰμί (periphrastic); the rare simple forms take the same endings on the perfect stem
+Vrms:1p	Vrmptc εἰμί:ps1p	Smyth §599: the perfect participle with a form of εἰμί (periphrastic); the rare simple forms take the same endings on the perfect stem
+αὐτός:acc.p.f	Aοη:acc.p.f	σοφός's endings (neuter αὐτό)
+αὐτός:dat.p.f	Aοη:dat.p.f	σοφός's endings (neuter αὐτό)
+αὐτός:nom.p.f	Aοη:nom.p.f	σοφός's endings (neuter αὐτό)
+αὐτός:nom.s.f	Aοη:nom.s.f	σοφός's endings (neuter αὐτό)
+βασίλεια:acc.p.f	1α:acc.p	short α, gen. -ας: like the -α nouns of the 1st declension
+βασίλεια:dat.p.f	1α:dat.p	short α, gen. -ας: like the -α nouns of the 1st declension
+βασίλεια:gen.p.f	1α:gen.p	short α, gen. -ας: like the -α nouns of the 1st declension
+βασίλεια:nom.p.f	1α:nom.p	short α, gen. -ας: like the -α nouns of the 1st declension
+βασίλεια:voc.p.f	1α:nom.p	the vocative plural is the nominative plural; short α, gen. -ας: like the -α nouns of the 1st declension
+βασίλεια:voc.s.f	1α:voc.s	short α, gen. -ας: like the -α nouns of the 1st declension
+βασιλεύς:voc.p.m	βασιλεύς:nom.p.m	the vocative plural is the nominative plural
+βοῦς:acc.p.f	βοῦς:acc.p.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:acc.s.f	βοῦς:acc.s.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:dat.p.f	βοῦς:dat.p.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:dat.s.f	βοῦς:dat.s.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:gen.p.f	βοῦς:gen.p.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:gen.s.f	βοῦς:gen.s.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:nom.p.f	βοῦς:nom.p.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:voc.p.f	βοῦς:nom.p.m	the vocative plural is the nominative plural; βοῦς is ὁ, ἡ: the cow has the ox's forms
+βοῦς:voc.p.m	βοῦς:nom.p.m	the vocative plural is the nominative plural
+βοῦς:voc.s.f	βοῦς:voc.s.m	βοῦς is ὁ, ἡ: the cow has the ox's forms
+γυνή:voc.p.f	γυνή:nom.p.f	the vocative plural is the nominative plural
+εἰμί:fptc.f	εἰμί:fptc.mn	ἐσόμενος, -η, -ον: the -μενος participle
+εἷς:acc.s.n	εἷς:nom.s.n	a neuter's accusative is its nominative
+θυγάτηρ:voc.p.f	θυγάτηρ:nom.p.f	the vocative plural is the nominative plural
+κανοῦν:acc.p.n	κανοῦν:nom.p.n	a neuter's accusative is its nominative
+κανοῦν:acc.s.n	2n:acc.s	a neuter's accusative is its nominative (contracted 2nd declension neuter (κανοῦ, κανῷ, κανᾶ, κανῶν, κανοῖς))
+κανοῦν:dat.p.n	2n:dat.p	contracted 2nd declension neuter (κανοῦ, κανῷ, κανᾶ, κανῶν, κανοῖς)
+κανοῦν:gen.p.n	2n:gen.p	contracted 2nd declension neuter (κανοῦ, κανῷ, κανᾶ, κανῶν, κανοῖς)
+κανοῦν:nom.s.n		the nominative singular is the citation form (the word itself)
+κρέας:acc.p.n	κρέας:nom.p.n	a neuter's accusative is its nominative
+κρέας:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (Smyth §264: σ-stem like γένος, with α (κρέως, κρέᾳ, κρέα))
+κρέας:dat.p.n	3εσn:dat.p	Smyth §264: σ-stem like γένος, with α (κρέως, κρέᾳ, κρέα)
+κρέας:dat.s.n	3εσn:dat.s	Smyth §264: σ-stem like γένος, with α (κρέως, κρέᾳ, κρέα)
+κρέας:nom.s.n		the nominative singular is the citation form (the word itself)
+κύων:voc.p.m	κύων:nom.p.m	the vocative plural is the nominative plural
+λαγώς:voc.p.m	λαγώς:nom.p.m	the vocative plural is the nominative plural
+μάχαιρα:voc.p.f	μάχαιρα:nom.p.f	the vocative plural is the nominative plural
+μάχαιρα:voc.s.f	1α:voc.s	-α, gen. -ας after ρ: 1st declension
+μήτηρ:voc.p.f	μήτηρ:nom.p.f	the vocative plural is the nominative plural
+ναῦς:voc.p.f	ναῦς:nom.p.f	the vocative plural is the nominative plural
+νύξ:acc.p.f	3κ:acc.p	velar stem like φύλαξ (accent: Smyth §252)
+νύξ:dat.p.f	3κ:dat.p	velar stem like φύλαξ (accent: Smyth §252)
+νύξ:gen.p.f	3κ:gen.p	velar stem like φύλαξ (accent: Smyth §252)
+νύξ:nom.p.f	3κ:nom.p	velar stem like φύλαξ (accent: Smyth §252)
+νύξ:voc.p.f	3κ:nom.p	the vocative plural is the nominative plural; velar stem like φύλαξ (accent: Smyth §252)
+ξίφος:acc.p.n	3εσn:acc.p	like γένος
+ξίφος:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (like γένος)
+ξίφος:dat.p.n	3εσn:dat.p	like γένος
+ξίφος:gen.p.n	3εσn:gen.p	like γένος
+ξίφος:nom.p.n	3εσn:nom.p	like γένος
+ξίφος:nom.s.n		the nominative singular is the citation form (the word itself)
+οἶδα:fi1p	S:οἶδα~fut Vfmi:1p	fut. εἴσομαι: a stem of its own (card), then the future middle endings
+οἶδα:fi2s	S:οἶδα~fut Vfmi:2s	fut. εἴσομαι: a stem of its own (card), then the future middle endings
+οἶδα:fi3p	S:οἶδα~fut Vfmi:3p	fut. εἴσομαι: a stem of its own (card), then the future middle endings
+πάρειμι:fi3s	εἰμί:fi3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ii3p	εἰμί:ii3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ii3s	εἰμί:ii3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:pi1p	εἰμί:pi1p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:pi2p	εἰμί:pi2p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:pinf	εἰμί:pinf	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:po1s	εἰμί:po1s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:po2p	εἰμί:po2p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:po3p	εἰμί:po3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:po3s	εἰμί:po3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:pptc.f	εἰμί:pptc.f	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ps1p	εἰμί:ps1p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ps1s	εἰμί:ps1s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ps2p	εἰμί:ps2p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ps2s	εἰμί:ps2s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πάρειμι:ps3p	εἰμί:ps3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+πατήρ:voc.p.m	πατήρ:nom.p.m	the vocative plural is the nominative plural
+πλείων:acc.s.n	πλείων:nom.s.n	a neuter's accusative is its nominative
+πλείων:dat.p.mfn	Aων:dat.p.mfn	comparative like σώφρων (Smyth §293)
+πλείων:dat.s.mfn	Aων:dat.s.mfn	comparative like σώφρων (Smyth §293)
+πλείων:gen.s.mfn	Aων:gen.s.mfn	comparative like σώφρων (Smyth §293)
+πνεῦμα:acc.p.n	3ματ:acc.p	like σῶμα
+πνεῦμα:acc.s.n	3ματ:acc.s	a neuter's accusative is its nominative (like σῶμα)
+πνεῦμα:dat.p.n	3ματ:dat.p	like σῶμα
+πνεῦμα:dat.s.n	3ματ:dat.s	like σῶμα
+πνεῦμα:gen.p.n	3ματ:gen.p	like σῶμα
+πνεῦμα:gen.s.n	3ματ:gen.s	like σῶμα
+πνεῦμα:nom.p.n	3ματ:nom.p	like σῶμα
+πνεῦμα:nom.s.n		the nominative singular is the citation form (the word itself)
+πούς:voc.p.m	πούς:nom.p.m	the vocative plural is the nominative plural
+πρᾷος:acc.p.f	Aυς:acc.p.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:acc.p.m	Aυς:acc.p.m	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:acc.p.n	Aυς:acc.p.n	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:acc.s.f	Aυς:acc.s.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:acc.s.n	πρᾷος:nom.s.n	a neuter's accusative is its nominative
+πρᾷος:dat.p.f	Aυς:dat.p.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:dat.p.m	Aυς:dat.p.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:dat.p.n	Aυς:dat.p.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:dat.s.f	Aυς:dat.s.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:dat.s.n	Aοη:dat.s.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:gen.p.f	Aυς:gen.p.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:gen.p.m	Aυς:gen.p.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:gen.p.n	Aυς:gen.p.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:gen.s.f	Aυς:gen.s.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:gen.s.n	Aοη:gen.s.mn	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:nom.p.f	Aυς:nom.p.f	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πρᾷος:nom.p.n	Aυς:nom.p.n	Smyth §311: πρᾷος, πρᾳεῖα, πρᾷον: masc./neut. sg. like σοφός, the rest like ἡδύς
+πόλις:voc.p.f	πόλις:nom.p.f	the vocative plural is the nominative plural
+πῦρ:nom.s.n		the nominative singular is the citation form (the word itself)
+σεαυτόν:voc.s.f	Aοη:voc.s.f	σοφός's endings
+σεαυτόν:voc.s.m	Aοη:voc.s.m	σοφός's endings
+στῆθος:acc.p.n	3εσn:acc.p	like γένος
+στῆθος:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (like γένος)
+στῆθος:dat.p.n	3εσn:dat.p	like γένος
+στῆθος:gen.p.n	3εσn:gen.p	like γένος
+στῆθος:nom.p.n	3εσn:nom.p	like γένος
+στῆθος:nom.s.n		the nominative singular is the citation form (the word itself)
+τέμενος:acc.p.n	3εσn:acc.p	like γένος
+τέμενος:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (like γένος)
+τέμενος:dat.p.n	3εσn:dat.p	like γένος
+τέμενος:gen.p.n	3εσn:gen.p	like γένος
+τέμενος:nom.p.n	3εσn:nom.p	like γένος
+τέμενος:nom.s.n		the nominative singular is the citation form (the word itself)
+τέτταρες:acc.p.n	τέτταρες:nom.p.n	a neuter's accusative is its nominative
+τίς:acc.s.n	τίς:nom.s.n	a neuter's accusative is its nominative
+τίς:nom.p.n	τίς:acc.p.n	a neuter's nominative is its accusative
+τις:acc.s.n	τις:nom.s.n	a neuter's accusative is its nominative
+τις:nom.p.n	τις:acc.p.n	a neuter's nominative is its accusative
+τοιοῦτος:acc.p.n	τοιοῦτος:nom.p.n	a neuter's accusative is its nominative
+τοιοῦτος:acc.s.n	τοιοῦτος:nom.s.n	a neuter's accusative is its nominative
+τοιοῦτος:dat.p.f	οὗτος:dat.p.f	Smyth §333: like οὗτος
+τοιοῦτος:dat.p.mn	οὗτος:dat.p.mn	Smyth §333: like οὗτος
+τρεῖς:acc.p.n	τρεῖς:nom.p.n	a neuter's accusative is its nominative
+φημί:-s1p	ἵστημι:pas	φῶ, φῇς, φῇ: the subjunctive of the -μι verbs (στῶ, θῶ), Smyth §783
+φημί:-s1s	ἵστημι:pas	φῶ, φῇς, φῇ: the subjunctive of the -μι verbs (στῶ, θῶ), Smyth §783
+φημί:-s3s	ἵστημι:pas	φῶ, φῇς, φῇ: the subjunctive of the -μι verbs (στῶ, θῶ), Smyth §783
+φημί:fi1p	Vfai:1p	fut. φήσω, given in the dictionary entry
+φημί:fi3s	Vfai:3s	fut. φήσω, given in the dictionary entry
+χείρ:voc.p.f	χείρ:nom.p.f	the vocative plural is the nominative plural
+ἄλλος:acc.p.f	Aοη:acc.p.f	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:acc.p.m	Aοη:acc.p.m	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:acc.p.n	Aοη:acc.p.n	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:acc.s.m	Aοη:acc.s.m	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:acc.s.n	αὐτός:acc.s.n	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:dat.p.f	Aοη:dat.p.f	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:dat.s.f	Aοη:dat.s.f	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:gen.s.f	Aοη:gen.s.f	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:gen.s.mn	Aοη:gen.s.mn	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:nom.p.f	Aοη:nom.p.f	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:nom.p.n	Aοη:nom.p.n	Smyth §335: like αὐτός (σοφός's endings, neuter ἄλλο)
+ἄλλος:nom.s.n		the nominative singular is the citation form (the word itself)
+ἄνθος:acc.p.n	ἄνθος:nom.p.n	a neuter's accusative is its nominative
+ἄνθος:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (like γένος)
+ἄνθος:dat.p.n	3εσn:dat.p	like γένος
+ἄνθος:nom.s.n		the nominative singular is the citation form (the word itself)
+ἄπειμι:ai3p	εἰμί:ii3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:ii3p	εἰμί:ii3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:ii3s	εἰμί:ii3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:pinf	εἰμί:pinf	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:po3p	εἰμί:po3p	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:po3s	εἰμί:po3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄπειμι:pptc.mn	εἰμί:pptc.mn	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἄστυ:acc.p.n	ἄστυ:nom.p.n	a neuter's accusative is its nominative
+ἄστυ:acc.s.n	πόλις:acc.s.f	like πόλις, neuter (ἄστεως, ἄστει, ἄστη)
+ἄστυ:dat.p.n	πόλις:dat.p.f	like πόλις, neuter (ἄστεως, ἄστει, ἄστη)
+ἄστυ:nom.s.n		the nominative singular is the citation form (the word itself)
+ἐκεῖνος:acc.p.f	Aοη:acc.p.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:acc.p.m	Aοη:acc.p.m	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:acc.p.n	Aοη:acc.p.n	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:acc.s.f	Aοη:acc.s.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:acc.s.m	Aοη:acc.s.m	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:acc.s.n	αὐτός:acc.s.n	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:dat.p.f	Aοη:dat.p.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:dat.p.mn	Aοη:dat.p.mn	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:dat.s.f	Aοη:dat.s.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:dat.s.mn	Aοη:dat.s.mn	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:gen.s.f	Aοη:gen.s.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:gen.s.mn	Aοη:gen.s.mn	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:nom.p.f	Aοη:nom.p.f	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:nom.p.n	Aοη:nom.p.n	Smyth §333: -ος, -η, -ο (σοφός's endings, neuter ἐκεῖνο)
+ἐκεῖνος:nom.s.n		the nominative singular is the citation form (the word itself)
+ἐμαυτόν:dat.s.f	Aοη:dat.s.f	σοφός's endings
+ἐμαυτόν:gen.s.f	Aοη:gen.s.f	σοφός's endings
+ἐμαυτόν:voc.s.f	Aοη:voc.s.f	σοφός's endings
+ἐμαυτόν:voc.s.m	Aοη:voc.s.m	σοφός's endings
+ἑαυτόν:acc.p.n	Aοη:acc.p.n	σοφός's endings
+ἑαυτόν:dat.p.f	Aοη:dat.p.f	σοφός's endings
+ἑαυτόν:dat.s.f	Aοη:dat.s.f	σοφός's endings
+ἑαυτόν:gen.s.f	Aοη:gen.s.f	σοφός's endings
+ἑαυτόν:voc.p.f	Aοη:nom.p.f	the vocative plural is the nominative plural; σοφός's endings
+ἑαυτόν:voc.p.m	Aοη:nom.p.m	the vocative plural is the nominative plural; σοφός's endings
+ἑαυτόν:voc.s.f	Aοη:voc.s.f	σοφός's endings
+ἑαυτόν:voc.s.m	Aοη:voc.s.m	σοφός's endings
+ἔξεστι:ii3s	εἰμί:ii3s	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ἔξεστι:pinf	εἰμί:pinf	compound of εἰμί: εἰμί's form with the prefix (Smyth §426)
+ὄναρ:acc.s.n		a neuter's accusative is its nominative (the citation form)
+ὄναρ:nom.s.n		the nominative singular is the citation form (the word itself)
+ὄρος:acc.p.n	ὄρος:nom.p.n	a neuter's accusative is its nominative
+ὄρος:acc.s.n	3εσn:acc.s	a neuter's accusative is its nominative (like γένος)
+ὄρος:nom.s.n		the nominative singular is the citation form (the word itself)
+ὄψις:acc.p.f	πόλις:acc.p.f	like πόλις
+ὄψις:dat.p.f	πόλις:dat.p.f	like πόλις
+ὄψις:gen.p.f	πόλις:gen.p.f	like πόλις
+ὄψις:nom.p.f	πόλις:nom.p.f	like πόλις
+ὄψις:voc.p.f	πόλις:nom.p.f	the vocative plural is the nominative plural; like πόλις
+ὅστις:acc.s.n		a neuter's accusative is its nominative (the citation form)
+ὅστις:dat.p.f	ὅς:dat.p.f τις:dat.p.mfn	ὅστις = ὅς + τις, both declined (ὅ τι, αἷστισι)
+ὅστις:nom.s.n	ὅς:nom.s.n τις:nom.s.n	ὅστις = ὅς + τις, both declined (ὅ τι, αἷστισι)
+ὕδωρ:acc.p.n	3ματ:acc.p	Smyth §285: stem ὑδατ- (gen. ὕδατος), then like σῶμα
+ὕδωρ:acc.s.n	3ματ:acc.s	a neuter's accusative is its nominative (Smyth §285: stem ὑδατ- (gen. ὕδατος), then like σῶμα)
+ὕδωρ:dat.p.n	3ματ:dat.p	Smyth §285: stem ὑδατ- (gen. ὕδατος), then like σῶμα
+ὕδωρ:gen.p.n	3ματ:gen.p	Smyth §285: stem ὑδατ- (gen. ὕδατος), then like σῶμα
+ὕδωρ:nom.p.n	3ματ:nom.p	Smyth §285: stem ὑδατ- (gen. ὕδατος), then like σῶμα
+ὕδωρ:nom.s.n		the nominative singular is the citation form (the word itself)
+ὗς:acc.p.m	3υος:acc.p	like ἰχθῦς
+ὗς:dat.p.m	3υος:dat.p	like ἰχθῦς
+ὗς:dat.s.m	3υος:dat.s	like ἰχθῦς
+ὗς:gen.p.m	3υος:gen.p	like ἰχθῦς
+ὗς:voc.p.m	ὗς:nom.p.m	the vocative plural is the nominative plural

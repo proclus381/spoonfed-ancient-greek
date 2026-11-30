@@ -2,6 +2,13 @@
 
 Design notes from building the deck. Files named here that are not in the repository were working files.
 
+> **Correction (2026-11-30, release 1.1).** The first release claimed that every cell had a card. That was wrong
+> for the words the checker reads through the treebank lexicon rather than the paradigm generator: ἄλλος,
+> ἐκεῖνος, πνεῦμα, ὕδωρ, νύξ, κρέας, and parts of φημί, οἶδα, εἰμί and εἶμι.
+> - Every cell of these words has since been checked.
+> - Most follow from the word's scheme or dictionary entry, and the checker now reads them so.
+> - Six real gaps got cards. See [DICTIONARY_ENTRIES.md](DICTIONARY_ENTRIES.md).
+
 Status 2026-11-25. Goal: a card for every possible grammatical form, checked against Smyth and Wiktionary's *Appendix:Ancient Greek grammar tables*. Also: cards that introduce forms
 of one inflection scheme within a chapter should stand next to each other. The dual is kept bare.
 

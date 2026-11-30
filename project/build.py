@@ -42,6 +42,20 @@ def stem_parts(item):
     lemma, _, part = item[2:].partition('~')
     return lemma, PARTNAME[part]
 
+# dictionary entries (ὕδωρ, ὕδατος, τό · λύω, fut. λύσω, aor. ἔλυσα …): the form from which a word's forms follow,
+# shown on the back of the card that introduces the word (the user, 2026-11-30); docs/DICTIONARY_ENTRIES.md
+DICT = {}
+for _line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dictforms.tsv'), encoding='utf-8'):
+    if _line.startswith('#') or '\t' not in _line:
+        continue
+    _l, _e = _line.rstrip('\n').split('\t', 1)
+    DICT[K.nfc(_l)] = K.nfc(_e)
+
+
+def dict_entry(lemma):
+    return html.escape(DICT.get(lemma, lemma), quote=False)
+
+
 NOTES = {  # what the back of the card says about a grammar item when it is new
     'Vpai:3s': 'ending <b>-ει</b>: he / she / it … (3rd person singular, present)',
     'εἰμί:pi3s': '<b>ἐστί(ν)</b> “is” — an enclitic: it leans on the word before it (ἄοκνός ἐστιν)',
@@ -384,8 +398,55 @@ NOTES = {  # what the back of the card says about a grammar item when it is new
 }
 
 
+GEN_M = {'m': 'masc.', 'f': 'fem.', 'n': 'neut.', 'mf': 'masc./fem.', 'mn': 'masc./neut.', 'fn': 'fem./neut.',
+         'mfn': 'all genders'}
+NOUN_SCHEMES = re.compile(r'^(1|2|3)')
+
+
+def key_label_parsed(k):
+    """a full label for the common key shapes (case, number, gender; tense, mood, voice, person), or None"""
+    m = re.match(r'^(.+?):(nom|gen|dat|acc|voc)\.([spd])(?:\.([mfn]+))?(=)?(?::([cs]))?$', k)
+    if m:
+        lemma, case, num, g, eq, deg = m.groups()
+        s = '%s %s' % (CASEA[case], NUMA[num])
+        if g and lemma not in ('ἐγώ', 'σύ') and not (NOUN_SCHEMES.match(lemma) and len(g) == 1):
+            s += ' ' + GEN_M.get(g, g)
+        if deg:
+            s += {'c': ', comparative', 's': ', superlative'}[deg]
+        return s
+    m = re.match(r'^V([a-zA-Z])([amp])(inf|ptc|[isom])([εαομκ]?)(?::([123][spd])|\.([mfn]+))?$', k)
+    if not m:
+        m2 = re.match(r'^([^:V][^:]*):([a-zA-Z-])([amp]?)(inf|ptc|[isom])([123][spd])?(?:\.([mfn]+))?$', k)
+        if not m2:
+            return None
+        lemma, t, v, md, pn, g = m2.groups()
+        c = ''
+    else:
+        t, v, md, c, pn, g = m.groups()
+    tn = TENSE_H.get(t, '') if t != '-' else 'present'
+    vo = {'a': '', 'm': 'middle', 'p': 'passive', '': ''}[v or '']
+    if md == 'inf':
+        return ', '.join(x for x in ('infinitive', ' '.join(x for x in (tn, vo) if x)) if x)
+    if md == 'ptc':
+        return ', '.join(x for x in ('participle', ' '.join(x for x in (tn, vo) if x),
+                                     {'f': 'fem.', 'mn': 'masc./neut.'}.get(g or '', '')) if x)
+    if md == 'm':
+        who = {'2s': 'command to one person', '2p': 'command to several people',
+               '3s': '3rd-person command (“let him / her / it …”)', '3p': '3rd-person command (“let them …”)'
+               }.get(pn or '', 'command')
+        return ', '.join(x for x in (who, tn, vo) if x)
+    mood = {'i': '', 's': 'subjunctive', 'o': 'optative'}[md]
+    return '%s%s' % (PERS_H[pn] + ' — ' if pn in PERS_H else '', ' '.join(x for x in (tn, mood, vo) if x))
+
+
 def key_label(k):
     """short label of a grammar key, used as cloze hint / in the notes"""
+    if k.startswith('Dual:'):
+        return 'dual'
+    if not k.startswith(('X:', 'Vo', 'VPo', 'Vfo', 'VPs', 'Vps')) and k not in ('Vt', 'Ndual', 'Vdual', 'Dc', 'Ds'):
+        lab = key_label_parsed(k)
+        if lab:
+            return lab
     if k in ('Dc', 'Ds'):
         return {'Dc': 'comparative', 'Ds': 'superlative'}[k]
     mo = re.match(r'V(P?)o(1?)([amημ]?)(?::(\w+))?$', k) or (k == 'Vfo' and re.match(r'V(f)o()()()$', k))
@@ -468,7 +529,7 @@ def new_line(item, form):
     """one line for the back of the card about the new item"""
     if item.startswith('L:'):
         en = K.EN.get(item, '')
-        return '<span class="gr">%s</span> — %s' % (item[2:], html.escape(en)) if en and en != '(name)' else \
+        return '<span class="gr">%s</span> — %s' % (dict_entry(item[2:]), html.escape(en)) if en and en != '(name)' else \
             '<span class="gr">%s</span>' % item[2:]
     if item.startswith('C:'):
         return '<span class="gr">%s</span> — %s' % (item[2:], html.escape(K.EN.get(item, '')))
@@ -483,7 +544,7 @@ def new_line(item, form):
     lemma = item.split(':', 1)[0]
     if lemma not in ('V', '1f', '1m', '2', '2n', '2c', '3', '3n', '3es', '3esn') and not item.startswith('V'):
         en = K.EN.get('L:' + lemma, '')
-        return '<span class="gr">%s</span> (%s) — %s' % (form, lemma, key_label(item))
+        return '<span class="gr">%s</span> — %s · <span class="gr">%s</span>' % (form, key_label(item), dict_entry(lemma))
     return '<span class="gr">%s</span> — %s' % (form, key_label(item))
 
 
@@ -601,7 +662,10 @@ def phonemes(text):
 
 
 CLOZE2 = os.environ.get('CLOZE2', '0') == '1'      # Cloze 2 off by default (user's decision 2026-11-24); CLOZE2=1 brings it back
-AUDIO_MODE = os.environ.get('AUDIO_MODE', 'espeak')   # 'ext': the ElevenLabs clips (athv_*.mp3), made outside the build
+AUDIO_MODE = os.environ.get('AUDIO_MODE', 'espeak')   # 'ext': human-voice files made outside (ai33 kit)
+# AUDIO_EMBED=DIR (with AUDIO_MODE=ext): put the clips from DIR (audio_kit/audio) into the package, as the release
+# Spoonfed_Ancient_Greek.apkg has them; every clip must be there
+AUDIO_EMBED = os.environ.get('AUDIO_EMBED', '')
 EXT_MANIFEST = {}
 
 
@@ -727,31 +791,137 @@ def render(gr, toks, marks):
     return ''.join(out)
 
 
+GREEK_RE = re.compile('[Ͱ-Ͽἀ-῿]')
+MOOD = {'i': '', 's': 'subjunctive', 'o': 'optative', 'm': 'command', 'n': 'infinitive', 'p': 'participle'}
+VOICE = {'a': '', 'm': 'middle', 'p': 'passive', 'e': 'middle/passive'}
+TENSE_H = {'p': 'present', 'i': 'imperfect', 'a': 'aorist', 'A': 'aorist', 'R': 'aorist', 'P': 'aorist',
+           'f': 'future', 'r': 'perfect', 'l': 'pluperfect', 't': 'future perfect'}
+CASE_H = {'n': 'nom.', 'g': 'gen.', 'd': 'dat.', 'a': 'acc.', 'v': 'voc.'}
+NUM_H = {'s': 'sg.', 'p': 'pl.', 'd': 'dual'}
+GEN_H = {'m': 'masc.', 'f': 'fem.', 'n': 'neut.'}
+PERS_H = {'1s': 'I …', '2s': 'you (sg.) …', '3s': 'he / she / it …', '1p': 'we …', '2p': 'you (pl.) …',
+          '3p': 'they …', '2d': 'you two …', '3d': 'the two …'}
+
+
+def tag_label(tag):
+    """the grammar of one form, from its analysis (AGDT tag), for a cloze hint: all that tells the form apart"""
+    if not tag or len(tag) < 9:
+        return ''
+    pos, pers, num, tense, mood, voice, gen, case, deg = tag[:9]
+    if pos == 'v':
+        tn = TENSE_H.get(tense, '')
+        if tense == 'P' and voice not in 'p':
+            voice = 'p'
+        vo = VOICE.get(voice, '')
+        if mood == 'n':
+            return ', '.join(x for x in ('infinitive', tn, vo) if x)
+        if mood == 'p':
+            cs = ' '.join(x for x in (CASE_H.get(case, ''), NUM_H.get(num, ''), GEN_H.get(gen, '')) if x)
+            return ', '.join(x for x in ('participle', ' '.join(x for x in (tn, vo) if x), cs) if x)
+        pn = pers + num
+        if mood == 'm':
+            who = {'2s': 'command to one person', '2p': 'command to several people',
+                   '3s': '3rd-person command (“let him / her / it …”)', '3p': '3rd-person command (“let them …”)'
+                   }.get(pn, 'command')
+            return ', '.join(x for x in (who, tn, vo) if x)
+        rest = ' '.join(x for x in (tn, MOOD.get(mood, ''), vo) if x)
+        if pn in PERS_H:
+            return '%s — %s' % (PERS_H[pn], rest) if rest else PERS_H[pn]
+        return ', '.join(x for x in (rest, NUM_H.get(num, '')) if x)
+    if pos in 'napmlu':
+        g = GEN_H.get(gen, '') if pos != 'n' else ''
+        dg = {'c': ', comparative', 's': ', superlative'}.get(deg, '')
+        return ' '.join(x for x in (CASE_H.get(case, ''), NUM_H.get(num, ''), g) if x) + dg
+    if pos == 'd' and deg in 'cs':
+        return {'c': 'comparative', 's': 'superlative'}[deg]
+    return ''
+
+
+def common_tag(tok, lemma, tag):
+    """the features all readings of the form share (λευκόν: acc. masc. or nom./acc. neut. → only "sg."): a hint
+    must not claim what the analysis merely chose. Vocative and dual readings count only if the chosen one is."""
+    if not tag:
+        return ''
+    al = [t[:9] for l, t, s_ in (K.analyses(tok) or []) if l == lemma and len(t) >= 9]
+    al = [t for t in al if (t[7] == 'v') == (tag[7] == 'v') and (t[2] == 'd') == (tag[2] == 'd')] or [tag[:9]]
+    return ''.join(c if all(t[i] == c for t in al) else '-' for i, c in enumerate(tag[:9]))
+
+
+def clean_gloss(g):
+    """an English gloss without the Greek it quotes (the Greek would give the answer away)"""
+    out = g
+    while True:
+        new = re.sub(r'\s*\((?:[^()]*)\)', lambda m: '' if GREEK_RE.search(m.group(0)) else m.group(0), out, count=0)
+        if new == out:
+            break
+        out = new
+    m = GREEK_RE.search(out)
+    if m:
+        out = out[:m.start()]
+    out = re.sub(r'[\s:;,(–—“"]+$', '', out).strip()
+    return out or re.sub('[Ͱ-Ͽἀ-῿]+', '…', g)
+
+
+def hint_lemma(lemma, word):
+    """the lemma for a hint, unless the answer is the lemma itself: then its meaning"""
+    if lemma and K.bare(lemma) == K.bare(word):
+        en = clean_gloss(K.EN.get('L:' + lemma, ''))
+        return '“%s”' % en if en else ''
+    return lemma
+
+
 def cloze_for(c, item):
-    """→ (front, answer, hint) for one item of the card"""
+    """→ (front, answer, hint) for one item of the card.
+
+    The hint never contains the answer (the user, 2026-11-30): a lemma that is the answer itself gives way to its
+    meaning, and glosses lose the Greek they quote. It tells the form apart: the grammar of the blanked form (from
+    its analysis) and the English of the sentence."""
     idx = c['items'].get(item, [])
     if not idx:
         return None
+    en = html.escape(c['en'], quote=False)
+    chosen = c['chosen'][idx[0]]
+    tag = chosen[1] if chosen and chosen[0] != 'chunk' else ''
+    word = c['toks'][idx[0]][2]
     if item.startswith('S:'):
         i = idx[0]
+        lemma, part = stem_parts(item)
+        ct = common_tag(word, chosen[0] if chosen else '', tag)
+        ct = (ct[:3] + '-' + ct[4:]) if ct else ''               # the tense is the part itself
+        if ct and 'passive' in part:
+            ct = ct[:5] + '-' + ct[6:]
+        gl = tag_label(ct).replace(' — ', ' ').strip(' —') if ct else ''
         return (render(c['gr'], c['toks'], {i: ('blank', 0)}), render(c['gr'], c['toks'], {i: ('ans', 0)}),
-                '(%s, %s)<br>%s' % (stem_parts(item) + (html.escape(c['en'], quote=False),)))
+                '(%s, %s%s)<br>%s' % (html.escape(hint_lemma(lemma, word)), part, ' — ' + gl if gl else '', en))
     if item.startswith(('L:', 'C:')) or item in K.XLEMMA:   # a sense item blanks the whole word, like a new word
-        cut = 0
         hint = gloss(item)
         if item.startswith('L:') and (hint == '(name)' or not hint):
             return None
+        hint = clean_gloss(hint)
+        gl = tag_label(common_tag(word, chosen[0], tag)) if (item.startswith('L:') or item in K.XLEMMA) and tag else ''
         marks_b = {i: ('blank', 0) for i in idx}
         marks_a = {i: ('ans', 0) for i in idx}
-        hint = '(%s)' % hint
+        hint = '(%s%s)<br>%s' % (html.escape(hint), ' — ' + gl if gl else '', en)
     else:
         i = idx[0]
         tok = c['toks'][i][2]
         cut = ending_of(item, tok)
-        lemma = c['chosen'][i][0] if c['chosen'][i] else ''
+        lemma = chosen[0] if chosen and chosen[0] != 'chunk' else ''
         marks_b = {i: ('blank', cut)}
         marks_a = {i: ('ans', cut)}
-        hint = '(%s%s)<br>%s' % (lemma + ', ' if lemma and lemma != 'ὁ' else '', key_label(item), html.escape(c['en'], quote=False))
+        gl = key_label(item)
+        if gl == item or ':' in gl:                       # a key without a label: the form's own grammar
+            gl = tag_label(common_tag(tok, lemma, tag)) or gl
+        if 'participle' in gl and tag:                    # which case, number and gender of the participle
+            ct = common_tag(tok, lemma, tag)
+            cs = ' '.join(x for x in (CASE_H.get(ct[7], ''), NUM_H.get(ct[2], ''), GEN_H.get(ct[6], '')) if x)
+            if cs:
+                gl += ' — ' + cs
+        if item == 'X:adv-ως':                            # ὀρθῶς from ὀρθός: the adjective, not the rule's ending
+            lemma = next((x[2:] for x in K.DERIVED.get('L:' + lemma, []) if x.startswith('L:')), lemma)
+            gl = 'adverb of manner'
+        lm = hint_lemma(lemma, tok) if lemma and lemma != 'ὁ' else ''
+        hint = '(%s%s)<br>%s' % (html.escape(lm) + ', ' if lm else '', gl, en)
     return render(c['gr'], c['toks'], marks_b), render(c['gr'], c['toks'], marks_a), hint
 
 
@@ -853,6 +1023,12 @@ def write_pkg(path):
     used |= {f for f in os.listdir(MEDIA) if f.startswith('_')}
     pkg = genanki.Package(deck)
     pkg.media_files = [os.path.join(MEDIA, f) for f in sorted(used) if not f.startswith('athv_')]
+    if AUDIO_EMBED:
+        clips = sorted(f for f in used if f.startswith('athv_'))
+        missing = [f for f in clips if not os.path.exists(os.path.join(AUDIO_EMBED, f))]
+        if missing:
+            sys.exit('%d clips missing in %s, e.g. %s' % (len(missing), AUDIO_EMBED, missing[:3]))
+        pkg.media_files += [os.path.join(AUDIO_EMBED, f) for f in clips]
     if EXT_MANIFEST:
         with open(os.path.join(OUT, 'audio_manifest.tsv'), 'w', encoding='utf-8') as fh:
             for fn, t in EXT_MANIFEST.items():
@@ -889,8 +1065,11 @@ def preview(path):
 if __name__ == '__main__':
     last = CARDS[-1]['chapter']
     name = 'Athenaze_Companion_ch01-%02d%s.apkg' % (last, '_humanvoice' if AUDIO_MODE == 'ext' else '')
+    if AUDIO_EMBED:
+        name = 'Spoonfed_Ancient_Greek.apkg'
     for f in os.listdir(OUT):
-        if f.endswith('.apkg') and (('_humanvoice' in f) == (AUDIO_MODE == 'ext')):
+        if f.endswith('.apkg') and f != 'Spoonfed_Ancient_Greek.apkg' and not AUDIO_EMBED and \
+                (('_humanvoice' in f) == (AUDIO_MODE == 'ext')):
             os.remove(os.path.join(OUT, f))
     n_cards = write_pkg(os.path.join(OUT, name))
     preview(os.path.join(OUT, 'preview.html'))

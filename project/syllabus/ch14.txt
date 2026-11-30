@@ -116,6 +116,7 @@ C:τὰ πρὸς πατρός / τὰ πρὸς μητρός | on the father's 
 X:gen-cmp | the genitive of comparison: μείζων τοῦ πατρός “bigger than his father” (= μείζων ἢ ὁ πατήρ)
 X:dat-measure | the dative of measure with comparatives: πολλῷ μείζων “much bigger”, ὀλίγῳ ὕστερον “a little later”
 X:hos-sup | ὡς + superlative: “as … as possible” (ὡς τάχιστα “as quickly as possible”, ὡς πλεῖστοι)
+X:adv-ως | adverbs of manner in -ως from adjectives: the gen. pl. masc. with -ς for -ν (δίκαιος, δικαίων → δικαίως; ἀληθής, ἀληθῶν → ἀληθῶς; Smyth §343)
 X:adv-cmp | comparison of adverbs: neuter sg. of the comparative, neuter pl. of the superlative (σοφώτερον, σοφώτατα)
 X:dia-acc | διά + accusative: “because of, on account of” (διὰ τὸν χειμῶνα)
 X:hos-when | ὡς = ἐπεί: “when, since” (ὡς εἶδε … “when he saw …”)
