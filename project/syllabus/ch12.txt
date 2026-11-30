@@ -121,3 +121,10 @@ X:aug-comp | in compound verbs the augment comes after the prefix: παρασκ�
 C:χοροὺς εἰσάγουσιν / χοροὺς εἰσάγουσι / χοροὺς εἰσάγει / χοροὺς εἰσάγω | put on dances (at a festival)
 # Smyth inventory (added 2026-11-23): a Smyth concept Athenaze does not treat
 X:aor-ingr | the ingressive aorist: the aorist of a verb that names a state can mean “began to, became” (ἐβασίλευσε “became king”, ἐδάκρυσε “burst into tears”, ἐγέλασε “burst out laughing”); Smyth §1924
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἄδικος | unjust | adj2
+εἰσπλέω | sail in, sail into (εἰς + acc.) |
+κασσίτερος | tin | n
+εἰσφέρω | bring in, carry in | v impf=0
+εἰσκομίζω | bring in, carry in | v

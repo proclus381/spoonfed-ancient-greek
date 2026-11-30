@@ -66,3 +66,7 @@ C:ὦ δέσποτα | master!
 εἰ | if |
 # set phrases the readings use without listing them among the Locuzioni (added 2026-11-23)
 C:μὲν οὖν | so, well then (moves the account on; the μέν is often answered by δέ)
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἐξελαύνω | drive out | v impf=0
+μέτρον | measure | n

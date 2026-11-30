@@ -176,3 +176,7 @@ X:sense-deinos | δεινός also means “clever, skilled”, with an infiniti
 C:ταῦτ᾽ εἰπών / ταῦτα εἰπών / ταῦτ᾽ εἰποῦσα / ταῦτα εἰποῦσα / ταῦτ᾽ εἰπόντες / ταῦτα εἰπόντες | with these words, having said this
 # Smyth inventory (added 2026-11-23): a Smyth concept Athenaze does not treat
 X:adj-inf | adjective + infinitive, “to …” (ἡ ὁδὸς χαλεπή ἐστιν εὑρεῖν “the road is hard to find”, ἡδὺς ἀκοῦσαι “pleasant to hear”); Smyth §2001
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἴσως | perhaps |
+βοήθεια | help, aid; relief force | n short

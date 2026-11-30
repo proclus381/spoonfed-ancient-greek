@@ -95,3 +95,5 @@ text.
 - `project/forms_dual.txt` holds dual forms. They are added to a form's other readings.
 - `project/syllabus/chNN.txt`: the words and items of each chapter.
 - `docs/PARADIGM_COVERAGE.md` and `docs/WORD_ORDER_PLAN.md`: the design and the measures.
+- `docs/END_VOCABULARY.md`: every word of the books' end vocabularies has a card, in the chapter of its first use
+  in the books (`work/endvocab/`). A word the generator declines wrongly gets its forms in `project/forms_extra.txt`.

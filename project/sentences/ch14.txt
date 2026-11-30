@@ -122,4 +122,7 @@
 Ἡ ὁμόνοια τὰς πόλεις σῴζει. | Concord keeps cities safe. | composed
 Ἐθαύμαζον ὅπως οἱ Ἕλληνες ἀντεῖχον. | I wondered how the Greeks were holding out. | composed
 Διὰ τὸν χειμῶνα οὐκ ἐπλέομεν. | Because of the storm we did not sail. | composed | +X:dia-acc
+Οἱ στρατιῶται τὰ ὅπλα ἔλαβον. | The soldiers took up their arms. | composed
+Μέγα ἦν τὸ τῶν Περσῶν στράτευμα. | The Persians' army was large. | composed
+Ὁ Ξέρξης στρατιὰν ἐπέπεμψε τοῖς Ἕλλησιν. | Xerxes sent an army against the Greeks. | composed
 # ---- practice (ch.14 review)

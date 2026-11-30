@@ -79,7 +79,7 @@
 Εἰς τὸ θέατρον βαδίζουσιν οἱ πολῖται. | The citizens walk to the theatre. | composed
 «Θεῶ, ὦ παῖ, τὸν χορόν.» | “Watch the dance, boy.” | composed
 «Θεᾶσθε, ὦ παῖδες, τὸν χορόν.» | “Watch the dance, children.” | composed | @θεᾶσθε:imp
-«Τί θεᾷ, ὦ παῖ;» | “What are you looking at, boy?” | composed
+«Τί θεᾷ, ὦ παῖ;» | “What are you looking at, boy?” | composed | @θεᾷ=θεάομαι
 «Θεώμεθα τοὺς χορούς.» | “We are watching the dances.” | composed
 Ἀποβλέπει πρὸς τὴν θάλατταν. | He gazes at the sea. | composed
 Ἀπὸ τοῦ ὄρους κατασκοποῦσι τὴν χώραν. | From the mountain they survey the country. | composed
@@ -165,3 +165,6 @@
 Ἐν τῇ αὐλῇ εἰσι τρεῖς ἡμίονοι καὶ τέτταρες βόες. | There are three mules and four oxen in the courtyard. | composed
 «Ἔστω· αὔριον ἴτε.» | “All right: go tomorrow.” | composed
 Αἱ κόραι τὸν χορὸν θεώμεναι οὐ κάμνουσιν. | The girls don't get tired watching the dance. | composed
+Μὴ κάτω βλέπε, ὦ παῖ. | Don't look down, boy. | composed
+Οἱ δοῦλοι φεύγουσιν ἄλλος ἄλλοσε. | The slaves run off, one this way, one that. | composed
+Οἱ μὲν παῖδες εἰς τὸ ἄκρον τρέχουσιν, ὁ δὲ πάππος μόλις ἀναβαίνει. | The children run to the top, but grandfather barely makes the climb. | composed

@@ -1,0 +1,92 @@
+INSERT Ὁ δοῦλος τὸν βοῦν ἐκ τοῦ ἀγροῦ ἐξελαύνει. | The slave drives the ox out of the field. | composed >> AFTER Οἰκεῖ ἐν τοῖς ἀγροῖς· ὁ μὲν οὖν οἶκος μικρός, ὁ δὲ ἀγρὸς μέγας.
+INSERT Ὁ δοῦλος μέτρον σίτου φέρει. | The slave is carrying a measure of grain. | composed >> AFTER Ὁ δοῦλος τὸν βοῦν ἐκ τοῦ ἀγροῦ ἐξελαύνει.
+INSERT Ὁ υἱὸς εἰς τὸν οἶκον εἰσπίπτει. | The son bursts into the house. | composed >> AFTER Ὁ υἱὸς καλῶς ἔχει, ἡ δὲ μήτηρ φιλεῖ αὐτόν.
+INSERT Τῇ νίκῃ χαίρουσιν. | They are delighted with the victory. | composed >> AFTER «Τίνα ὁρᾷς;» «Ἄνθρωπόν τινα ὁρῶ.»
+INSERT Ἡ Δημήτηρ θεὰ μεγάλη ἐστίν. | Demeter is a great goddess. | composed >> AFTER Ἐν τῇ κρήνῃ τὸν πόδα ἔχει.
+INSERT Τὸν κύνα ἐν τῇ οἰκίᾳ καταλείπει. | He leaves the dog behind in the house. | composed >> AFTER Ἡ Δημήτηρ θεὰ μεγάλη ἐστίν.
+INSERT Σῖγα βαδίζουσι πρὸς τὴν θύραν. | They walk quietly to the door. | composed >> AFTER Τὸν κύνα ἐν τῇ οἰκίᾳ καταλείπει.
+INSERT Ἄφρων εἶ, ὦ παῖ· τί τὸν κύνα τύπτεις; | You're a fool, boy: why are you hitting the dog? | composed >> AFTER Μετὰ ταῦτα φεύγουσιν οἱ ἑταῖροι ἐκ τοῦ ἄντρου.
+INSERT Μὴ κάτω βλέπε, ὦ παῖ. | Don't look down, boy. | composed >> AFTER Αἱ κόραι τὸν χορὸν θεώμεναι οὐ κάμνουσιν.
+INSERT Οἱ δοῦλοι φεύγουσιν ἄλλος ἄλλοσε. | The slaves run off, one this way, one that. | composed >> AFTER Μὴ κάτω βλέπε, ὦ παῖ.
+INSERT Οἱ μὲν παῖδες εἰς τὸ ἄκρον τρέχουσιν, ὁ δὲ πάππος μόλις ἀναβαίνει. | The children run to the top, but grandfather barely makes the climb. | composed >> AFTER Οἱ δοῦλοι φεύγουσιν ἄλλος ἄλλοσε.
+INSERT Ὁ δοῦλος ἐκ τοῦ συφεοῦ ἐξέρχεται. | The slave comes out of the pigsty. | composed >> AFTER Ἐν τῷ Πειραιεῖ οἰκοῦσιν.
+INSERT Τὸν σῖτον ἐκ τοῦ σάκκου ἐξαιρεῖ. | He takes the grain out of the sack. | composed >> AFTER «Τίνα ἔχεις ἐν τῷ σάκκῳ;»
+INSERT Ἰδού, ὁ τυφλὸς ἀναβλέπει. | Look, the blind man can see again! | composed >> AFTER «Ὦ φίλτατε πάππε, ἆρα κάμνεις;»
+INSERT Ὁ βασιλεὺς τὸν θεράποντα πέμπει. | The king sends his attendant. | composed >> AFTER Ἰδού, ὁ τυφλὸς ἀναβλέπει.
+INSERT Ὁ θεὸς τοὺς ἀνθρώπους ἰατρεύει. | The god heals people. | composed >> AFTER Ὁ βασιλεὺς τὸν θεράποντα πέμπει.
+INSERT Ὁ γέρων βραδέως προβαίνει. | The old man moves forward slowly. | composed >> AFTER Ὁ θεὸς τοὺς ἀνθρώπους ἰατρεύει.
+INSERT Ὁ δεσπότης ἄδικός ἐστιν· τοὺς γὰρ δούλους ἀεὶ τύπτει. | The master is unjust: he's always beating the slaves. | composed >> AFTER Ὁ γέρων ἐνύπνιόν τι εἶδεν.
+INSERT Τὸ πλοῖον εἰς τὸν λιμένα εἰσπλεῖ. | The boat is sailing into the harbour. | composed >> AFTER Ὁ δεσπότης ἄδικός ἐστιν· τοὺς γὰρ δούλους ἀεὶ τύπτει.
+INSERT Ὁ ἔμπορος κασσίτερον πωλεῖ. | The merchant sells tin. | composed >> AFTER Τὸ πλοῖον εἰς τὸν λιμένα εἰσπλεῖ.
+INSERT Ἡ δούλη τὸ δεῖπνον εἰσφέρει. | The slave woman brings in dinner. | composed >> AFTER Ὁ ἔμπορος κασσίτερον πωλεῖ.
+INSERT Τὸν σῖτον εἰς τὴν πόλιν εἰσκομίζουσιν. | They bring the grain into the city. | composed >> AFTER Ἡ δούλη τὸ δεῖπνον εἰσφέρει.
+INSERT Οἱ πολέμιοι τὴν γέφυραν ἔλυσαν. | The enemy broke up the bridge. | composed >> AFTER Διῆλθεν ἡ στρατιὰ τὴν Ἀττικήν.
+INSERT Οἱ στρατιῶται τὰ ὅπλα ἔλαβον. | The soldiers took up their arms. | composed >> AFTER Διὰ τὸν χειμῶνα οὐκ ἐπλέομεν.
+INSERT Μέγα ἦν τὸ τῶν Περσῶν στράτευμα. | The Persians' army was large. | composed >> AFTER Οἱ στρατιῶται τὰ ὅπλα ἔλαβον.
+INSERT Ὁ Ξέρξης στρατιὰν ἐπέπεμψε τοῖς Ἕλλησιν. | Xerxes sent an army against the Greeks. | composed >> AFTER Μέγα ἦν τὸ τῶν Περσῶν στράτευμα.
+INSERT Αἱ νῆες τοῖς πολεμίοις ἐπέπλευσαν. | The ships sailed against the enemy. | composed >> AFTER Ἡ γνώμη τοῦ στρατηγοῦ τοῖς ἄλλοις ἐδόκει δεξιὰ εἶναι.
+INSERT Προσπλέουσι τῇ νήσῳ τρεῖς νῆες. | Three ships are sailing towards the island. | composed >> AFTER Αἱ νῆες τοῖς πολεμίοις ἐπέπλευσαν.
+INSERT Τῇ ἕκτῃ ἡμέρᾳ ἀφίκοντο εἰς τὴν πόλιν. | On the sixth day they reached the city. | composed >> AFTER Ὁ πέμπτος υἱὸς ἦν νεώτατος.
+INSERT Ἡ ἑβδόμη ναῦς οὐκ ἀφίκετο. | The seventh ship did not arrive. | composed >> AFTER Τῇ ἕκτῃ ἡμέρᾳ ἀφίκοντο εἰς τὴν πόλιν.
+INSERT Ὄγδοον ἤδη ἔτος πολεμοῦσιν. | They have been at war for eight years now. | composed >> AFTER Ἡ ἑβδόμη ναῦς οὐκ ἀφίκετο.
+INSERT Ἐνάτῃ ἡμέρᾳ ἀπέθανεν. | He died on the ninth day. | composed >> AFTER Ὄγδοον ἤδη ἔτος πολεμοῦσιν.
+INSERT Ἡ ναῦς τῇ ἑνδεκάτῃ ἡμέρᾳ ἀφίκετο. | The ship arrived on the eleventh day. | composed >> AFTER Ὁ πλοῦς ἕνδεκα ἡμερῶν ἦν.
+INSERT Τὸ δωδέκατον ἔργον τῷ Ἡρακλεῖ χαλεπώτατον ἦν. | The twelfth labour was the hardest for Heracles. | composed >> AFTER Ἡ ναῦς τῇ ἑνδεκάτῃ ἡμέρᾳ ἀφίκετο.
+INSERT Ὁ Φίλιππος σοφώτερός ἐστι τῶν ἡλίκων. | Philip is wiser than the boys his age. | composed >> AFTER Ὦ ξεῖν᾽, ἀγγέλλειν Λακεδαιμονίοις ὅτι τῇδε κείμεθα τοῖς κείνων ῥήμασι πειθόμενοι.
+INSERT Ἐπεὶ εἰς τὴν Ἀκρόπολιν ἀνῆλθον, τὴν θάλατταν εἶδον. | When they went up to the Acropolis, they saw the sea. | composed >> AFTER Ὁ Φίλιππος σοφώτερός ἐστι τῶν ἡλίκων.
+INSERT Οἱ θεοὶ τὴν δίκην φιλοῦσιν. | The gods love justice. | composed >> AFTER Ἐπεὶ εἰς τὴν Ἀκρόπολιν ἀνῆλθον, τὴν θάλατταν εἶδον.
+INSERT Αἴγινα ἐπίκειται τῷ Πειραιεῖ. | Aegina lies off the Piraeus. | composed >> AFTER Οἱ θεοὶ τὴν δίκην φιλοῦσιν.
+INSERT Ὁ βασιλεὺς χρυσοῦν στέφανον ἔχει. | The king has a golden crown. | composed >> AFTER Αἴγινα ἐπίκειται τῷ Πειραιεῖ.
+INSERT Ἴσως ἀληθῆ λέγεις. | Perhaps you're right. | composed >> AFTER Ὁ στρατηγὸς τοὺς πολεμίους τρέψει καὶ τὴν πόλιν σώσει.
+INSERT Οἱ σύμμαχοι βοήθειαν ἔπεμψαν. | The allies sent help. | composed >> AFTER Ἴσως ἀληθῆ λέγεις.
+INSERT Τὴν ἀλήθειαν, ὦ παῖ, λέγε. | Tell the truth, boy. | composed >> AFTER «Οὐκοῦν δεῖ ἡμᾶς σπεύδειν;»
+INSERT Οἱ Λακεδαιμόνιοι τοῖς Ἀθηναίοις ἐπεστράτευσαν. | The Spartans marched against the Athenians. | composed >> AFTER Τὴν ἀλήθειαν, ὦ παῖ, λέγε.
+INSERT Ἐντεῦθεν πρὸς τὴν θάλατταν πορεύονται. | From there they march to the sea. | composed >> AFTER Ὁ ἀγώγιμος γενόμενος εἰς ἄλλην πόλιν ἔφυγεν.
+INSERT Τὴν ὑδρίαν παρὰ τῇ κρήνῃ κατέθηκεν. | She put the water jar down by the spring. | composed >> AFTER Ἐντεῦθεν πρὸς τὴν θάλατταν πορεύονται.
+INSERT Ἐν τῇ ἀγορᾷ ἦν ὄχλος πολύς. | There was a big crowd in the agora. | composed >> AFTER Τὴν ὑδρίαν παρὰ τῇ κρήνῃ κατέθηκεν.
+INSERT Οἱ πολέμιοι ἄτακτοι ἔφυγον. | The enemy fled in disorder. | composed >> AFTER Ἐν τῇ ἀγορᾷ ἦν ὄχλος πολύς.
+INSERT Οἱ πολῖται τὸν φονέα ἐζήτουν. | The citizens were looking for the murderer. | composed >> AFTER Οἱ πολέμιοι ἄτακτοι ἔφυγον.
+INSERT Ἡ μήτηρ τῷ παιδίῳ συγκοιμᾶται. | The mother sleeps beside her baby. | composed >> AFTER Πάντες ἔφριξαν ἀκούσαντες τὴν ἀγγελίαν.
+INSERT Πολλὰ ἔτη ἐβίω ὁ πάππος. | Grandfather lived for many years. | composed >> AFTER Ἡ μήτηρ τῷ παιδίῳ συγκοιμᾶται.
+INSERT Ὁ ἄγγελος τοιάδε ἔλεξεν· | The messenger spoke as follows: | composed >> AFTER Μηδὲν κακὸν ποιήσῃς, ὦ παῖ.
+INSERT Οὐδέποτε τοσόνδε πλῆθος νεῶν εἶδον. | I have never seen so great a number of ships. | composed >> AFTER Βασιλεὺς Μακεδόνων Φίλιππος Ἀθηναίων τῇ βουλῇ καὶ τῷ δήμῳ χαίρειν.
+INSERT Ἡ τοῦ στρατηγοῦ πρᾶξις πάντας ἔσωσεν. | The general's action saved everyone. | composed >> AFTER Οὐδέποτε τοσόνδε πλῆθος νεῶν εἶδον.
+INSERT Ὁ πατὴρ τῷ παιδὶ δοῦλον συνέπεμψεν. | The father sent a slave along with his son. | composed >> AFTER Ἡ τοῦ στρατηγοῦ πρᾶξις πάντας ἔσωσεν.
+INSERT Τὸν σῖτον εἰς τὰ πλοῖα εἰσέθεσαν. | They loaded the grain into the boats. | composed >> AFTER Ὁ πατὴρ τῷ παιδὶ δοῦλον συνέπεμψεν.
+INSERT Ἀμαθὴς ὢν πολλὰ ἁμαρτάνει. | Being ignorant, he makes many mistakes. | composed >> AFTER Καὶ ὡς ἐκαθέζοντο, προσβολὰς παρεσκευάζοντο τῷ τείχει ποιησόμενοι μηχαναῖς τε καὶ ἄλλῳ τρόπῳ.
+INSERT Ὁ παῖς τὰ γράμματα μανθάνει. | The boy is learning his letters. | composed >> AFTER Ἀμαθὴς ὢν πολλὰ ἁμαρτάνει.
+INSERT Ἐρωτᾷ ὁπότε ὁ πατὴρ ἐπάνεισιν. | He asks when father will be back. | composed >> AFTER Ὁ παῖς τὰ γράμματα μανθάνει.
+INSERT Ὁ γέρων ἔμπειρος ἦν τῆς θαλάττης. | The old man knew the sea well. | composed >> AFTER Τὸ ἐν τῷ ὄρει ὕδωρ ἥδιόν ἐστι τοῦ ἐν τῇ πόλει.
+INSERT Ὁ παιδαγωγὸς τὸν παῖδα εἰς διδασκάλου ἄγει. | The tutor takes the boy to school. | composed >> AFTER Ὁ γέρων ἔμπειρος ἦν τῆς θαλάττης.
+INSERT Ὁ κιθαριστὴς τοὺς παῖδας τοὺς ῥυθμοὺς διδάσκει. | The lyre teacher teaches the boys rhythms. | composed >> AFTER Ὁ παιδαγωγὸς τὸν παῖδα εἰς διδασκάλου ἄγει.
+INSERT Οἱ ἱππεῖς τοὺς πολεμίους ἐδίωκον. | The cavalry were pursuing the enemy. | composed >> AFTER Ὁ κιθαριστὴς τοὺς παῖδας τοὺς ῥυθμοὺς διδάσκει.
+INSERT Οὗτος χείριστος πάντων τῶν πολιτῶν ἐστιν. | This man is the worst of all the citizens. | composed >> AFTER Οἱ ἱππεῖς τοὺς πολεμίους ἐδίωκον.
+INSERT Οἱ ἰατροὶ τὴν τοῦ παιδὸς ζωὴν ἔσωσαν. | The doctors saved the child's life. | composed >> AFTER Ὁ παῖς ἐτόπασε πόσους ἀστραγάλους ὁ φίλος ἐν τῇ χειρὶ ἔχοι.
+INSERT Ἐν τῇ νυκτὶ ἐγένετο φόνος. | A murder took place in the night. | composed >> AFTER Φθόνος γὰρ ἔξω θείου χοροῦ ἵσταται.
+INSERT Ὁ φονεὺς οὐκ εἰσῆλθεν εἰς τὸ ἱερὸν πρὸ τῆς καθάρσεως. | The murderer did not enter the shrine before his purification. | composed >> AFTER Ἐν τῇ νυκτὶ ἐγένετο φόνος.
+INSERT Τῇ χάριτι τῶν λόγων πάντας ἔπειθεν. | By the charm of his words he won everyone over. | composed >> AFTER Ὁ φονεὺς οὐκ εἰσῆλθεν εἰς τὸ ἱερὸν πρὸ τῆς καθάρσεως.
+INSERT Μὴ ψεύδου, ὦ παῖ. | Don't lie, boy. | composed >> AFTER Τῇ χάριτι τῶν λόγων πάντας ἔπειθεν.
+INSERT Πότερος ὑμῶν ταῦτα ἐποίησεν; | Which of you two did this? | composed >> AFTER Μὴ ψεύδου, ὦ παῖ.
+INSERT Ἐρωτᾷ ὁπότερος ταῦτα ἐποίησεν. | He asks which of the two did this. | composed >> AFTER Πότερος ὑμῶν ταῦτα ἐποίησεν;
+INSERT Οἱ δειλοὶ πρῶτοι φεύγουσιν. | Cowards are the first to run away. | composed >> AFTER Οὐκ ἠνέσχοντο τὴν τῶν καμήλων ὀσμήν.
+INSERT Ὁ θεὸς ἐθέσπισεν ὅτι οἱ Ἕλληνες νικήσουσιν. | The god prophesied that the Greeks would win. | composed >> AFTER Οἱ δειλοὶ πρῶτοι φεύγουσιν.
+INSERT Τὸν χρησμὸν οὐδεὶς ἐγίγνωσκεν. | No one understood the oracle. | composed >> AFTER Ὁ θεὸς ἐθέσπισεν ὅτι οἱ Ἕλληνες νικήσουσιν.
+INSERT Τὸ τῶν ἵππων τάχος θαυμάζω. | I admire the horses' speed. | composed >> AFTER Τὸν χρησμὸν οὐδεὶς ἐγίγνωσκεν.
+INSERT Ἐν τῷ προτέρῳ πολέμῳ πολλοὶ ἀπέθανον. | Many died in the previous war. | composed >> AFTER Τὸ τῶν ἵππων τάχος θαυμάζω.
+INSERT Ὁ βασιλεὺς ἀγγέλους περιέπεμψεν εἰς πάσας τὰς πόλεις. | The king sent messengers round to all the cities. | composed >> AFTER Ἐν τῷ προτέρῳ πολέμῳ πολλοὶ ἀπέθανον.
+INSERT Μεγάλη ἦν ἡ τοῦ στρατηγοῦ ἁμαρτία. | The general's mistake was a big one. | composed >> AFTER Ὃ τοῖς ἄλλοις ἀμαθία μὲν θράσος, λογισμὸς δὲ ὄκνον φέρει.
+INSERT Τὴν θυγατέρα τῷ τοῦ φίλου υἱῷ ἐξέδωκεν. | He gave his daughter in marriage to his friend's son. | composed >> AFTER Μεγάλη ἦν ἡ τοῦ στρατηγοῦ ἁμαρτία.
+INSERT Ὁ παῖς ἤδη πολὺν χρόνον κέκραγεν. | The boy has been screaming for a long time now. | composed >> AFTER Τὴν θυγατέρα τῷ τοῦ φίλου υἱῷ ἐξέδωκεν.
+INSERT Ἐπὶ τῇ ἄκρᾳ ἦν τείχισμα τῶν Ἀθηναίων. | On the headland there was an Athenian fort. | composed >> AFTER Ὁ παῖς ἤδη πολὺν χρόνον κέκραγεν.
+INSERT Αἱ νῆες τὴν νῆσον περιέπλεον. | The ships were sailing round the island. | composed >> AFTER Ἐν τῇ νυκτὶ ἐξέπνευσεν.
+INSERT Ὁ ἀδελφὸς τῷ στρατηγῷ συνέπλευσεν. | My brother sailed with the general. | composed >> AFTER Αἱ νῆες τὴν νῆσον περιέπλεον.
+INSERT Ὁ βασιλεὺς τοὺς φίλους συνεκάλεσεν. | The king called his friends together. | composed >> AFTER Ὁ ἀδελφὸς τῷ στρατηγῷ συνέπλευσεν.
+INSERT Ὁ ἄνεμος τὰς ναῦς ἐσκέδασεν. | The wind scattered the ships. | composed >> AFTER Ὁ βασιλεὺς τοὺς φίλους συνεκάλεσεν.
+INSERT Διὰ τὴν ἀταξίαν ἐνικήθησαν. | They were beaten because of their disorder. | composed >> AFTER Ὁ ἀγαθὸς στρατηγὸς τὸ τῆς πόλεως συμφέρον σκοπεῖ.
+INSERT Τὰς ναῦς καθελκύσαντες ἀπέπλευσαν. | They launched the ships and sailed away. | composed >> AFTER Διὰ τὴν ἀταξίαν ἐνικήθησαν.
+INSERT Οἱ πολέμιοι βραδέως ὑπεχώρησαν. | The enemy slowly withdrew. | composed >> AFTER Τὰς ναῦς καθελκύσαντες ἀπέπλευσαν.
+INSERT Οἱ πολέμιοι τοῦ τείχους ἀπεπείρασαν. | The enemy made an attempt on the wall. | composed >> AFTER Οἱ πολέμιοι βραδέως ὑπεχώρησαν.
+INSERT «Εὐφημία ἔστω,» λέγει ὁ κῆρυξ. | “Let there be holy silence,” says the herald. | composed >> AFTER Ταῦτ᾽ ἄρ᾽ ἐφενάκιζες σὺ δύο δραχμὰς φέρων.
+INSERT Οἱ τοξόται τὸν θόρυβον ἔπαυσαν. | The archers put a stop to the uproar. | composed >> AFTER «Εὐφημία ἔστω,» λέγει ὁ κῆρυξ.
+INSERT Οἱ παῖδες σῦκα τρώγουσιν. | The children are munching figs. | composed >> AFTER Οἱ τοξόται τὸν θόρυβον ἔπαυσαν.
+INSERT Ὁ γέρων ἡμῖν εἰς τὴν πόλιν εἰσηγεῖτο. | The old man led the way for us into the city. | composed >> AFTER Οἱ παῖδες σῦκα τρώγουσιν.

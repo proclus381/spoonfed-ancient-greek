@@ -85,3 +85,7 @@ X:hoste-inf | ὥστε + infinitive (its subject in the accusative): a result t
 X:pyra-pl | the plural of τὸ πῦρ is second declension: τὰ πυρά, τῶν πυρῶν, τοῖς πυροῖς “(watch-)fires”
 # Smyth inventory (added 2026-11-23): a Smyth concept Athenaze does not treat
 X:ptc-begin | verbs of beginning, ceasing and feeling + participle: παύεται λέγων “he stops speaking”, χαίρει ἀκούων “he enjoys hearing”; Smyth §2098, §2100
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+συγκοιμάομαι | sleep beside, sleep with (+ dat.) | v
+βιόω | live (aor. ἐβίων) | v raor=ἐ·βίων/βιω/βιο

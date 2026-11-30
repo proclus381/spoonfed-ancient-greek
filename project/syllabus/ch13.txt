@@ -132,3 +132,6 @@ C:κατὰ γῆν | by land (κατὰ γῆν καὶ κατὰ θάλαττ�
 C:ἐκ τοῦ ὄπισθεν | from behind, in the rear
 # Smyth inventory (added 2026-11-23): a Smyth concept Athenaze does not treat
 X:hist-pres | the historical present: in a story about the past the present tense may be used for vividness; translate it with a past tense; Smyth §1883
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+γέφυρα | bridge | n short

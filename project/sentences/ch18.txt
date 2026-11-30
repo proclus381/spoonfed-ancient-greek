@@ -277,3 +277,5 @@
 Ἐπέθηκε τὰς χεῖρας τῷ νοσοῦντι. | He laid his hands on the sick man. | composed
 Ὕδωρ δίδωσι τῷ ξένῳ πίνειν. | She gives the stranger water to drink. | composed | +X:inf-purpose
 «Οὐκοῦν δεῖ ἡμᾶς σπεύδειν;» | “Shouldn't we hurry, then?” | composed
+Τὴν ἀλήθειαν, ὦ παῖ, λέγε. | Tell the truth, boy. | composed
+Οἱ Λακεδαιμόνιοι τοῖς Ἀθηναίοις ἐπεστράτευσαν. | The Spartans marched against the Athenians. | composed

@@ -227,3 +227,5 @@
 # ---- practice (ch.17 review)
 Ἡ ὁδὸς χαλεπή ἐστιν εὑρεῖν. | The road is hard to find. | composed | +X:adj-inf
 Ὁ στρατηγὸς τοὺς πολεμίους τρέψει καὶ τὴν πόλιν σώσει. | The general will put the enemy to flight and save the city. | composed
+Ἴσως ἀληθῆ λέγεις. | Perhaps you're right. | composed
+Οἱ σύμμαχοι βοήθειαν ἔπεμψαν. | The allies sent help. | composed

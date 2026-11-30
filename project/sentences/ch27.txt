@@ -120,3 +120,9 @@
 Λυδοὶ μὲν δὴ ὑπὸ Πέρσῃσι ἐδεδούλωντο. | So the Lydians had been enslaved by the Persians. | Hdt. 1.94.7 | +X:ion-dat-pl
 Ὁ πατὴρ τοὺς ἑαυτοῦ παῖδας φιλεῖ. | The father loves his own children. | composed
 Οὐκ ἠνέσχοντο τὴν τῶν καμήλων ὀσμήν. | They could not stand the camels' smell. | composed
+Οἱ δειλοὶ πρῶτοι φεύγουσιν. | Cowards are the first to run away. | composed
+Ὁ θεὸς ἐθέσπισεν ὅτι οἱ Ἕλληνες νικήσουσιν. | The god prophesied that the Greeks would win. | composed
+Τὸν χρησμὸν οὐδεὶς ἐγίγνωσκεν. | No one understood the oracle. | composed
+Τὸ τῶν ἵππων τάχος θαυμάζω. | I admire the horses' speed. | composed
+Ἐν τῷ προτέρῳ πολέμῳ πολλοὶ ἀπέθανον. | Many died in the previous war. | composed
+Ὁ βασιλεὺς ἀγγέλους περιέπεμψεν εἰς πάσας τὰς πόλεις. | The king sent messengers round to all the cities. | composed

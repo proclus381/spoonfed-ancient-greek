@@ -118,3 +118,6 @@ X:sense-theros | θέρος also means “harvest, crop” (τὸ θέρος θ�
 ἡλικία | age, time of life |
 # the chapter is named after it, but the word was missing from the syllabus (added 2026-11-23)
 ἐκκλησία | assembly (the Assembly of the Athenian people) |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+τοιόσδε | such (as this), as follows |

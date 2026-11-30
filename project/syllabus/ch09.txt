@@ -77,3 +77,6 @@ C:ὀργίλως ἔχει / ὀργίλως ἔχω / ὀργίλως ἔχε�
 ἀπολύω | release, set free | v impf=0
 # set phrases the readings use without listing them among the Locuzioni (added 2026-11-23)
 C:ἄγε δή | come now!, come on!
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+συφεός | pigsty | n

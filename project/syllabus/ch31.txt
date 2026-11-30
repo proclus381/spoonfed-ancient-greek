@@ -123,3 +123,9 @@ X:sense-hegeomai | ἡγέομαι also means “consider, believe” (ἡγο�
 πρόσθεν | before, in front; ἐς τὸ πρόσθεν “forward” |
 ἀπάγω | lead away, take away | cmpd base=ἄγω pre=ἀπο
 ἄρα | (inferential particle) then, so, it seems (ταῦτ᾽ ἄρα “so that's why”); not the question word ἆρα |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+εὐφημία | holy silence; words of good omen | n
+τοξότης | archer; (in Athens) a Scythian policeman | n
+τρώγω | munch, nibble | v
+εἰσηγέομαι | lead the way (+ dat.); propose, introduce | v

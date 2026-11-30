@@ -98,3 +98,6 @@
 Αἱ γυναῖκες ἐπὶ τὸ τεῖχος ἀνέβησαν ὡς μαχούμεναι. | The women went up onto the wall to fight. | composed | @μαχούμεναι:nom
 Πόσους σταδίους ἀπέχει ἡ θάλαττα; | How many stades away is the sea? | composed | +X:acc-space
 Καὶ ὡς ἐκαθέζοντο, προσβολὰς παρεσκευάζοντο τῷ τείχει ποιησόμενοι μηχαναῖς τε καὶ ἄλλῳ τρόπῳ. | And when they had settled down, they prepared to attack the wall with siege engines and by other means. | Thuc. 2.18.1
+Ἀμαθὴς ὢν πολλὰ ἁμαρτάνει. | Being ignorant, he makes many mistakes. | composed
+Ὁ παῖς τὰ γράμματα μανθάνει. | The boy is learning his letters. | composed
+Ἐρωτᾷ ὁπότε ὁ πατὴρ ἐπάνεισιν. | He asks when father will be back. | composed

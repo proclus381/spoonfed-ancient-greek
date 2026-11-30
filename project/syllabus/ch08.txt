@@ -89,3 +89,8 @@ C:τοῦ λοιποῦ | in future
 παιδοποιέω | have children | v impf=0
 τεκνοποιέομαι | have children | v impf=0
 C:πῶς ἔχεις / πῶς ἔχει / πῶς ἔχετε | how are you? how is he?
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+κάτω | down, below |
+ἄλλοσε | to another place; (with “others”) one this way, another that |
+ἄκρος | topmost; (neut. as noun) the top, the summit | adj

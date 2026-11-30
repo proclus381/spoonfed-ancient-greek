@@ -91,3 +91,9 @@ X:sense-pharmakon | φάρμακον also means “poison” | lemma=φάρμα�
 X:me-redundant | after verbs of hindering, forbidding and denying, μή before the infinitive is not translated (εἴργει αὐτοὺς μὴ ἐκπλεῖν “he prevents them from sailing out”); Smyth §2739–2740
 # Ionic in Herodotus (added 2026-11-23)
 X:ion-uncontr | Ionic leaves vowels uncontracted: ἔτεα = ἔτη, πένθεϊ = πένθει, αἱρέεται = αἱρεῖται (Herodotus)
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+περιπλέω | sail round |
+συμπλέω | sail with (+ dat.) | v aor=συν·έπλευσα/συμπλευσ
+συγκαλέω | call together, summon | v aor=συν·εκάλεσα/συγκαλεσ irr
+σκεδάννυμι | scatter | numi fut=σκεδῶ~α aor=ἐσκέδασα/σκεδασ

@@ -116,3 +116,4 @@
 Ἐν γὰρ τῷ μακρῷ χρόνῳ πολλὰ μὲν ἐστὶ ἰδεῖν τὰ μή τις ἐθέλει, πολλὰ δὲ καὶ παθεῖν. | For in a long life one can see many things one would rather not, and suffer many too. | Hdt. 1.32.2 | +X:ion-art-rel
 Ἐγίγνετό τε λόγῳ μὲν δημοκρατία, ἔργῳ δὲ ὑπὸ τοῦ πρώτου ἀνδρὸς ἀρχή. | In name it was a democracy, but in fact it was rule by the first man. | Thuc. 2.65.9 | +X:logos-ergon
 Ὁ παῖς ἐτόπασε πόσους ἀστραγάλους ὁ φίλος ἐν τῇ χειρὶ ἔχοι. | The boy guessed how many knucklebones his friend had in his hand. | composed
+Οἱ ἰατροὶ τὴν τοῦ παιδὸς ζωὴν ἔσωσαν. | The doctors saved the child's life. | composed

@@ -98,3 +98,9 @@ X:ei-kai | concessive εἰ καί “even though” and καὶ εἰ (κἄν)
 X:cond-mixed | mixed conditions: the protasis and the apodosis of different types (εἰ τότε ἐπείσθης, νῦν ἂν εὐδαίμων ἦσθα “if you had obeyed then, you would be happy now”); Smyth §2355–2358
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 X:old-attic-ss | Old Attic (Thucydides, tragedy) and Ionic -σσ- for Attic -ττ-: θάλασσα = θάλαττα
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἀταξία | disorder | n
+καθέλκω | launch, haul down (ships) | v aor=καθ·είλκυσα/καθελκυσ irr
+ὑποχωρέω | withdraw, retreat | v aor=ὑπ·εχώρησα/ὑποχωρησ
+ἀποπειράω | make an attempt on (+ gen.) | v aor=ἀπ·επείρασα/ἀποπειρασ

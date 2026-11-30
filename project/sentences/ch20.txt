@@ -119,3 +119,5 @@
 Ἡ Κασσάνδρα πρὸ τῶν δωμάτων ἱσταμένη οὐδὲν ἔλεγεν. | Cassandra stood in front of the palace and said nothing. | composed
 Ἐπαύσατο λέγων. | He stopped speaking. | composed | +X:ptc-begin
 Πάντες ἔφριξαν ἀκούσαντες τὴν ἀγγελίαν. | Everyone shuddered when they heard the news. | composed
+Ἡ μήτηρ τῷ παιδίῳ συγκοιμᾶται. | The mother sleeps beside her baby. | composed
+Πολλὰ ἔτη ἐβίω ὁ πάππος. | Grandfather lived for many years. | composed

@@ -82,3 +82,9 @@ C:κόπτει τὴν θύραν / κόπτω τὴν θύραν / κόπτου
 C:οὕτως εἰπών / οὕτως εἰποῦσα / οὕτως εἰπόντες | so saying, with these words
 C:εἴ σοι δοκεῖ / εἰ ὑμῖν δοκεῖ / εἰ δοκεῖ | if you agree, if you like
 C:τί δεῖ ποιεῖν / τί δεῖ ἡμᾶς ποιεῖν / τί ἔδει ποιεῖν | what must be done?, what are we to do?
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἀναβλέπω | look up; recover one's sight | v impf=0
+θεράπων | attendant, servant | n3 gen=θεράποντος
+ἰατρεύω | treat, heal | v
+προβαίνω | go forward, advance | v impf=0

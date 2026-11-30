@@ -139,3 +139,9 @@ X:hos-about | ὡς with numbers: “about” (ὡς πεντήκοντα “abo
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 φιλοσοφέω | love wisdom, pursue philosophy |
 ἀμαθία | ignorance, lack of learning |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἁμαρτία | mistake, fault | n
+ἐκδίδωμι | give in marriage; hand over | cmpd base=δίδωμι pre=ἐκ fut=ἐκδώσω
+κράζω | shout, scream (pf. with present sense) | v pf=κέκραγα!
+τείχισμα | fortification, fort | n3 gen=τειχίσματος g=n

@@ -1,0 +1,95 @@
+# Words of the books' end vocabularies (Vocabolario greco-italiano, Athenaze I and II) that the core did not teach.
+# ch	after (END = after the chapter's last card or the previous new card; else the Greek of the anchor card)	syllabus line	greek	english	extras
+# First use in the books (work/endvocab/place.py): R = reading, X = exercise, E = grammar section. Composed sentences.
+2	END	ἐξελαύνω | drive out | v impf=0	Ὁ δοῦλος τὸν βοῦν ἐκ τοῦ ἀγροῦ ἐξελαύνει.	The slave drives the ox out of the field.
+2	END	μέτρον | measure | n	Ὁ δοῦλος μέτρον σίτου φέρει.	The slave is carrying a measure of grain.
+3	END	εἰσπίπτω | fall into, burst into (εἰς + acc.) | v impf=0 short	Ὁ υἱὸς εἰς τὸν οἶκον εἰσπίπτει.	The son bursts into the house.
+5	END	νίκη | victory | n	Τῇ νίκῃ χαίρουσιν.	They are delighted with the victory.
+6	END	θεά | goddess | n	Ἡ Δημήτηρ θεὰ μεγάλη ἐστίν.	Demeter is a great goddess.
+6	END	καταλείπω | leave behind | v impf=0	Τὸν κύνα ἐν τῇ οἰκίᾳ καταλείπει.	He leaves the dog behind in the house.
+6	END	σῖγα | silently, quietly |	Σῖγα βαδίζουσι πρὸς τὴν θύραν.	They walk quietly to the door.
+7	END	ἄφρων | foolish, senseless | adj3 neut=ἄφρον gen=ἄφρονος	Ἄφρων εἶ, ὦ παῖ· τί τὸν κύνα τύπτεις;	You're a fool, boy: why are you hitting the dog?
+8	END	κάτω | down, below |	Μὴ κάτω βλέπε, ὦ παῖ.	Don't look down, boy.
+8	END	ἄλλοσε | to another place; (with “others”) one this way, another that |	Οἱ δοῦλοι φεύγουσιν ἄλλος ἄλλοσε.	The slaves run off, one this way, one that.
+8	END	ἄκρος | topmost; (neut. as noun) the top, the summit | adj	Οἱ μὲν παῖδες εἰς τὸ ἄκρον τρέχουσιν, ὁ δὲ πάππος μόλις ἀναβαίνει.	The children run to the top, but grandfather barely makes the climb.
+9	END	συφεός | pigsty | n	Ὁ δοῦλος ἐκ τοῦ συφεοῦ ἐξέρχεται.	The slave comes out of the pigsty.
+10	END	ἐξαιρέω | take out, remove | v impf=0	Τὸν σῖτον ἐκ τοῦ σάκκου ἐξαιρεῖ.	He takes the grain out of the sack.
+11	END	ἀναβλέπω | look up; recover one's sight | v impf=0	Ἰδού, ὁ τυφλὸς ἀναβλέπει.	Look, the blind man can see again!
+11	END	θεράπων | attendant, servant | n3 gen=θεράποντος	Ὁ βασιλεὺς τὸν θεράποντα πέμπει.	The king sends his attendant.
+11	END	ἰατρεύω | treat, heal | v	Ὁ θεὸς τοὺς ἀνθρώπους ἰατρεύει.	The god heals people.
+11	END	προβαίνω | go forward, advance | v impf=0	Ὁ γέρων βραδέως προβαίνει.	The old man moves forward slowly.
+12	END	ἄδικος | unjust | adj2	Ὁ δεσπότης ἄδικός ἐστιν· τοὺς γὰρ δούλους ἀεὶ τύπτει.	The master is unjust: he's always beating the slaves.
+12	END	εἰσπλέω | sail in, sail into (εἰς + acc.) |	Τὸ πλοῖον εἰς τὸν λιμένα εἰσπλεῖ.	The boat is sailing into the harbour.
+12	END	κασσίτερος | tin | n	Ὁ ἔμπορος κασσίτερον πωλεῖ.	The merchant sells tin.
+12	END	εἰσφέρω | bring in, carry in | v impf=0	Ἡ δούλη τὸ δεῖπνον εἰσφέρει.	The slave woman brings in dinner.
+12	END	εἰσκομίζω | bring in, carry in | v	Τὸν σῖτον εἰς τὴν πόλιν εἰσκομίζουσιν.	They bring the grain into the city.
+13	END	γέφυρα | bridge | n short	Οἱ πολέμιοι τὴν γέφυραν ἔλυσαν.	The enemy broke up the bridge.
+14	END	ὅπλον | tool; (pl.) arms, weapons | n	Οἱ στρατιῶται τὰ ὅπλα ἔλαβον.	The soldiers took up their arms.
+14	END	στράτευμα | army | n3 gen=στρατεύματος g=n	Μέγα ἦν τὸ τῶν Περσῶν στράτευμα.	The Persians' army was large.
+14	END	ἐπιπέμπω | send against (+ dat.); send after | v aor=ἐπ·έπεμψα/ἐπιπεμψ	Ὁ Ξέρξης στρατιὰν ἐπέπεμψε τοῖς Ἕλλησιν.	Xerxes sent an army against the Greeks.
+15	END	ἐπιπλέω | sail against (+ dat.) | v aor=ἐπ·έπλευσα/ἐπιπλευσ	Αἱ νῆες τοῖς πολεμίοις ἐπέπλευσαν.	The ships sailed against the enemy.
+15	END	προσπλέω | sail towards (+ dat.) |	Προσπλέουσι τῇ νήσῳ τρεῖς νῆες.	Three ships are sailing towards the island.
+16	Ὁ πέμπτος υἱὸς ἦν νεώτατος.	ἕκτος | sixth | adj	Τῇ ἕκτῃ ἡμέρᾳ ἀφίκοντο εἰς τὴν πόλιν.	On the sixth day they reached the city.
+16	PREV	ἕβδομος | seventh | adj	Ἡ ἑβδόμη ναῦς οὐκ ἀφίκετο.	The seventh ship did not arrive.
+16	PREV	ὄγδοος | eighth | adj	Ὄγδοον ἤδη ἔτος πολεμοῦσιν.	They have been at war for eight years now.
+16	PREV	ἔνατος | ninth | adj	Ἐνάτῃ ἡμέρᾳ ἀπέθανεν.	He died on the ninth day.
+16	Ὁ πλοῦς ἕνδεκα ἡμερῶν ἦν.	ἑνδέκατος | eleventh | adj	Ἡ ναῦς τῇ ἑνδεκάτῃ ἡμέρᾳ ἀφίκετο.	The ship arrived on the eleventh day.
+16	PREV	δωδέκατος | twelfth | adj	Τὸ δωδέκατον ἔργον τῷ Ἡρακλεῖ χαλεπώτατον ἦν.	The twelfth labour was the hardest for Heracles.
+16	END	ἡλίκος | as old as; (as noun) an age-mate | adj	Ὁ Φίλιππος σοφώτερός ἐστι τῶν ἡλίκων.	Philip is wiser than the boys his age.
+16	END	ἀνέρχομαι | go up | v aor2=ἀν·ῆλθον/ἀνελθ eimi=ἀνα base=ἔρχο	Ἐπεὶ εἰς τὴν Ἀκρόπολιν ἀνῆλθον, τὴν θάλατταν εἶδον.	When they went up to the Acropolis, they saw the sea.
+16	END	δίκη | justice; lawsuit; penalty | n	Οἱ θεοὶ τὴν δίκην φιλοῦσιν.	The gods love justice.
+16	END	ἐπίκειμαι | lie off, lie near (of islands, + dat.) |	Αἴγινα ἐπίκειται τῷ Πειραιεῖ.	Aegina lies off the Piraeus.
+16	END	χρύσεος | golden, of gold (Attic χρυσοῦς) | adj	Ὁ βασιλεὺς χρυσοῦν στέφανον ἔχει.	The king has a golden crown.
+17	END	ἴσως | perhaps |	Ἴσως ἀληθῆ λέγεις.	Perhaps you're right.
+17	END	βοήθεια | help, aid; relief force | n short	Οἱ σύμμαχοι βοήθειαν ἔπεμψαν.	The allies sent help.
+18	END	ἀλήθεια | truth | n short	Τὴν ἀλήθειαν, ὦ παῖ, λέγε.	Tell the truth, boy.
+18	END	ἐπιστρατεύω | march against, make war on (+ dat.) | v aor=ἐπ·εστράτευσα/ἐπιστρατευσ	Οἱ Λακεδαιμόνιοι τοῖς Ἀθηναίοις ἐπεστράτευσαν.	The Spartans marched against the Athenians.
+19	END	ἐντεῦθεν | from there, from here; then |	Ἐντεῦθεν πρὸς τὴν θάλατταν πορεύονται.	From there they march to the sea.
+19	END	κατατίθημι | put down, lay down | cmpd base=τίθημι pre=κατα fut=καταθήσω	Τὴν ὑδρίαν παρὰ τῇ κρήνῃ κατέθηκεν.	She put the water jar down by the spring.
+19	END	ὄχλος | crowd | n	Ἐν τῇ ἀγορᾷ ἦν ὄχλος πολύς.	There was a big crowd in the agora.
+19	END	ἄτακτος | disorderly, in disorder | adj2	Οἱ πολέμιοι ἄτακτοι ἔφυγον.	The enemy fled in disorder.
+19	END	φονεύς | murderer |	Οἱ πολῖται τὸν φονέα ἐζήτουν.	The citizens were looking for the murderer.
+20	END	συγκοιμάομαι | sleep beside, sleep with (+ dat.) | v	Ἡ μήτηρ τῷ παιδίῳ συγκοιμᾶται.	The mother sleeps beside her baby.
+20	END	βιόω | live (aor. ἐβίων) | v raor=ἐ·βίων/βιω/βιο	Πολλὰ ἔτη ἐβίω ὁ πάππος.	Grandfather lived for many years.
+21	END	τοιόσδε | such (as this), as follows |	Ὁ ἄγγελος τοιάδε ἔλεξεν·	The messenger spoke as follows:
+22	END	τοσόσδε | so great, so much (as this) |	Οὐδέποτε τοσόνδε πλῆθος νεῶν εἶδον.	I have never seen so great a number of ships.
+22	END	πρᾶξις | action, deed | nis	Ἡ τοῦ στρατηγοῦ πρᾶξις πάντας ἔσωσεν.	The general's action saved everyone.
+22	END	συμπέμπω | send with, send as escort (+ dat.) | v aor=συν·έπεμψα/συμπεμψ	Ὁ πατὴρ τῷ παιδὶ δοῦλον συνέπεμψεν.	The father sent a slave along with his son.
+22	END	εἰστίθημι | put in, put on board | cmpd base=τίθημι pre=εἰσ fut=εἰσθήσω	Τὸν σῖτον εἰς τὰ πλοῖα εἰσέθεσαν.	They loaded the grain into the boats.
+23	END	ἀμαθής | ignorant, stupid | adjes	Ἀμαθὴς ὢν πολλὰ ἁμαρτάνει.	Being ignorant, he makes many mistakes.
+23	END	γράμμα | letter (of the alphabet); (pl.) reading and writing | n3 gen=γράμματος g=n	Ὁ παῖς τὰ γράμματα μανθάνει.	The boy is learning his letters.
+23	END	ὁπότε | when (also in indirect questions) |	Ἐρωτᾷ ὁπότε ὁ πατὴρ ἐπάνεισιν.	He asks when father will be back.
+24	END	ἔμπειρος | experienced (in, + gen.) | adj2	Ὁ γέρων ἔμπειρος ἦν τῆς θαλάττης.	The old man knew the sea well.
+24	END	παιδαγωγός | tutor (the slave who takes a boy to school) | n	Ὁ παιδαγωγὸς τὸν παῖδα εἰς διδασκάλου ἄγει.	The tutor takes the boy to school.
+24	END	ῥυθμός | rhythm | n	Ὁ κιθαριστὴς τοὺς παῖδας τοὺς ῥυθμοὺς διδάσκει.	The lyre teacher teaches the boys rhythms.
+24	END	ἱππεύς | horseman; (pl.) cavalry |	Οἱ ἱππεῖς τοὺς πολεμίους ἐδίωκον.	The cavalry were pursuing the enemy.	@ἱππεῖς:nom
+24	END	χείριστος | worst (superlative of κακός) | adj	Οὗτος χείριστος πάντων τῶν πολιτῶν ἐστιν.	This man is the worst of all the citizens.
+25	END	ζωή | life | n	Οἱ ἰατροὶ τὴν τοῦ παιδὸς ζωὴν ἔσωσαν.	The doctors saved the child's life.
+26	END	φόνος | murder, killing | n	Ἐν τῇ νυκτὶ ἐγένετο φόνος.	A murder took place in the night.
+26	END	κάθαρσις | purification | nis	Ὁ φονεὺς οὐκ εἰσῆλθεν εἰς τὸ ἱερὸν πρὸ τῆς καθάρσεως.	The murderer did not enter the shrine before his purification.
+26	END	χάρις | grace, charm; favour; gratitude | n3 gen=χάριτος g=f	Τῇ χάριτι τῶν λόγων πάντας ἔπειθεν.	By the charm of his words he won everyone over.
+26	END	ψεύδομαι | lie, tell lies | v	Μὴ ψεύδου, ὦ παῖ.	Don't lie, boy.
+26	END	πότερος | which of the two? | adj	Πότερος ὑμῶν ταῦτα ἐποίησεν;	Which of you two did this?
+26	END	ὁπότερος | which of the two (in indirect questions) | adj	Ἐρωτᾷ ὁπότερος ταῦτα ἐποίησεν.	He asks which of the two did this.
+27	END	δειλός | cowardly; (as noun) a coward | adj	Οἱ δειλοὶ πρῶτοι φεύγουσιν.	Cowards are the first to run away.
+27	END	θεσπίζω | prophesy, declare (of an oracle) | v aor=ἐθέσπισα/θεσπισ	Ὁ θεὸς ἐθέσπισεν ὅτι οἱ Ἕλληνες νικήσουσιν.	The god prophesied that the Greeks would win.
+27	END	χρησμός | oracle (the response) | n	Τὸν χρησμὸν οὐδεὶς ἐγίγνωσκεν.	No one understood the oracle.
+27	END	τάχος | speed | nes	Τὸ τῶν ἵππων τάχος θαυμάζω.	I admire the horses' speed.
+27	END	πρότερος | former, earlier | adj	Ἐν τῷ προτέρῳ πολέμῳ πολλοὶ ἀπέθανον.	Many died in the previous war.
+27	END	περιπέμπω | send round | v aor=περι·έπεμψα/περιπεμψ	Ὁ βασιλεὺς ἀγγέλους περιέπεμψεν εἰς πάσας τὰς πόλεις.	The king sent messengers round to all the cities.
+28	END	ἁμαρτία | mistake, fault | n	Μεγάλη ἦν ἡ τοῦ στρατηγοῦ ἁμαρτία.	The general's mistake was a big one.
+28	END	ἐκδίδωμι | give in marriage; hand over | cmpd base=δίδωμι pre=ἐκ fut=ἐκδώσω	Τὴν θυγατέρα τῷ τοῦ φίλου υἱῷ ἐξέδωκεν.	He gave his daughter in marriage to his friend's son.
+28	END	κράζω | shout, scream (pf. with present sense) | v pf=κέκραγα!	Ὁ παῖς ἤδη πολὺν χρόνον κέκραγεν.	The boy has been screaming for a long time now.
+28	END	τείχισμα | fortification, fort | n3 gen=τειχίσματος g=n	Ἐπὶ τῇ ἄκρᾳ ἦν τείχισμα τῶν Ἀθηναίων.	On the headland there was an Athenian fort.
+29	END	περιπλέω | sail round |	Αἱ νῆες τὴν νῆσον περιέπλεον.	The ships were sailing round the island.
+29	END	συμπλέω | sail with (+ dat.) | v aor=συν·έπλευσα/συμπλευσ	Ὁ ἀδελφὸς τῷ στρατηγῷ συνέπλευσεν.	My brother sailed with the general.
+29	END	συγκαλέω | call together, summon | v aor=συν·εκάλεσα/συγκαλεσ irr	Ὁ βασιλεὺς τοὺς φίλους συνεκάλεσεν.	The king called his friends together.
+29	END	σκεδάννυμι | scatter | numi fut=σκεδῶ~α aor=ἐσκέδασα/σκεδασ	Ὁ ἄνεμος τὰς ναῦς ἐσκέδασεν.	The wind scattered the ships.
+30	END	ἀταξία | disorder | n	Διὰ τὴν ἀταξίαν ἐνικήθησαν.	They were beaten because of their disorder.
+30	END	καθέλκω | launch, haul down (ships) | v aor=καθ·είλκυσα/καθελκυσ irr	Τὰς ναῦς καθελκύσαντες ἀπέπλευσαν.	They launched the ships and sailed away.
+30	END	ὑποχωρέω | withdraw, retreat | v aor=ὑπ·εχώρησα/ὑποχωρησ	Οἱ πολέμιοι βραδέως ὑπεχώρησαν.	The enemy slowly withdrew.
+30	END	ἀποπειράω | make an attempt on (+ gen.) | v aor=ἀπ·επείρασα/ἀποπειρασ	Οἱ πολέμιοι τοῦ τείχους ἀπεπείρασαν.	The enemy made an attempt on the wall.
+31	END	εὐφημία | holy silence; words of good omen | n	«Εὐφημία ἔστω,» λέγει ὁ κῆρυξ.	“Let there be holy silence,” says the herald.
+31	END	τοξότης | archer; (in Athens) a Scythian policeman | n	Οἱ τοξόται τὸν θόρυβον ἔπαυσαν.	The archers put a stop to the uproar.
+31	END	τρώγω | munch, nibble | v	Οἱ παῖδες σῦκα τρώγουσιν.	The children are munching figs.
+31	END	εἰσηγέομαι | lead the way (+ dat.); propose, introduce | v	Ὁ γέρων ἡμῖν εἰς τὴν πόλιν εἰσηγεῖτο.	The old man led the way for us into the city.

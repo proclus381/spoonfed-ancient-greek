@@ -126,3 +126,8 @@ X:dem-pos | οὗτος, ὅδε, ἐκεῖνος stand outside the article + n
 X:sense-xenizo | ξενίζω also means “speak with a foreign accent” | lemma=ξενίζω hint=speak with a foreign accent
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 X:ion-xein | Ionic and poetic ξεῖνος = ξένος, κεῖνος = ἐκεῖνος (the Thermopylae epigram, Hdt. 7.228)
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ὅπλον | tool; (pl.) arms, weapons | n
+στράτευμα | army | n3 gen=στρατεύματος g=n
+ἐπιπέμπω | send against (+ dat.); send after | v aor=ἐπ·έπεμψα/ἐπιπεμψ

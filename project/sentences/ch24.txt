@@ -155,3 +155,8 @@
 Οἱ Ἀθηναῖοι πρέσβεις ἔπεμψαν οἳ τὴν εἰρήνην ποιήσονται. | The Athenians sent envoys to make peace. | composed | +X:rel-purpose
 «Ὅπως ἀνδρεῖοι ἔσεσθε, ὦ στρατιῶται.» | “See that you are brave, soldiers!” | composed | +X:hopos-imper
 Τὸ ἐν τῷ ὄρει ὕδωρ ἥδιόν ἐστι τοῦ ἐν τῇ πόλει. | The water on the mountain is sweeter than the water in the city. | composed
+Ὁ γέρων ἔμπειρος ἦν τῆς θαλάττης. | The old man knew the sea well. | composed
+Ὁ παιδαγωγὸς τὸν παῖδα εἰς διδασκάλου ἄγει. | The tutor takes the boy to school. | composed
+Ὁ κιθαριστὴς τοὺς παῖδας τοὺς ῥυθμοὺς διδάσκει. | The lyre teacher teaches the boys rhythms. | composed
+Οἱ ἱππεῖς τοὺς πολεμίους ἐδίωκον. | The cavalry were pursuing the enemy. | composed | @ἱππεῖς:nom
+Οὗτος χείριστος πάντων τῶν πολιτῶν ἐστιν. | This man is the worst of all the citizens. | composed

@@ -122,3 +122,16 @@ C:πανταχοῦ τῆς γῆς | everywhere in the world
 C:ποῦ γῆς | where in the world?
 C:σπονδὰς ποιοῦνται / σπονδὰς ἐποιήσαντο / σπονδὰς ποιεῖσθαι / σπονδὰς ἐποιοῦντο / σπονδὰς ποιησάμενοι / σπονδὰς ποιησάμενος | make a treaty (with + dat.)
 X:sense-cheimon | χειμών also means “winter” (χειμῶνος, ἐν τῷ χειμῶνι “in winter”) | lemma=χειμών hint=winter
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἕκτος | sixth | adj
+ἕβδομος | seventh | adj
+ὄγδοος | eighth | adj
+ἔνατος | ninth | adj
+ἑνδέκατος | eleventh | adj
+δωδέκατος | twelfth | adj
+ἡλίκος | as old as; (as noun) an age-mate | adj
+ἀνέρχομαι | go up | v aor2=ἀν·ῆλθον/ἀνελθ eimi=ἀνα base=ἔρχο
+δίκη | justice; lawsuit; penalty | n
+ἐπίκειμαι | lie off, lie near (of islands, + dat.) |
+χρύσεος | golden, of gold (Attic χρυσοῦς) | adj

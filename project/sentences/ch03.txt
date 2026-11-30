@@ -134,3 +134,4 @@
 Ὁ σῖτος τοσούτων ἀγρῶν πολύς ἐστιν. | The grain from so many fields is plentiful. | composed
 Τοσούτοις δούλοις σῖτον παρέχει. | He gives grain to so many slaves. | composed
 Ὁ υἱὸς καλῶς ἔχει, ἡ δὲ μήτηρ φιλεῖ αὐτόν. | The son is all right, and his mother kisses him. | composed | +X:sense-phileo
+Ὁ υἱὸς εἰς τὸν οἶκον εἰσπίπτει. | The son bursts into the house. | composed

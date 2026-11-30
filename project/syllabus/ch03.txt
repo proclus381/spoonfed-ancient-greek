@@ -73,3 +73,6 @@ C:ὦ μαστιγία | you rascal!
 X:sense-phileo | φιλέω also means “kiss” (ἡ μήτηρ τὸν υἱὸν φιλεῖ “the mother kisses her son”) | lemma=φιλέω hint=kiss
 # set phrase the readings use without listing it among the Locuzioni (added 2026-11-23); the deck's authentic cards use it from ch. 3
 C:τί οὖν | what then?, why then?, so what?
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+εἰσπίπτω | fall into, burst into (εἰς + acc.) | v impf=0 short

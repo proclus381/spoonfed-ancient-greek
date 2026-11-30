@@ -75,3 +75,8 @@ X:estin-hoi | ἔστιν οἵ “some (people)”, ἔστιν ὅτε “some
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 δημοκρατία | democracy |
 ἐπιβιόω | survive, live on (aor. ἐπεβίων) |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἀμαθής | ignorant, stupid | adjes
+γράμμα | letter (of the alphabet); (pl.) reading and writing | n3 gen=γράμματος g=n
+ὁπότε | when (also in indirect questions) |

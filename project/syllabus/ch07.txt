@@ -85,3 +85,6 @@ C:ὡς τάχιστα | as quickly as possible
 ὑπέχω | hold under, hold out | v impf=0
 # set phrases the readings use without listing them among the Locuzioni (added 2026-11-23)
 C:μετὰ ταῦτα / μετὰ δὲ ταῦτα | after this, afterwards
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἄφρων | foolish, senseless | adj3 neut=ἄφρον gen=ἄφρονος

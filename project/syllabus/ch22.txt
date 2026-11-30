@@ -69,3 +69,9 @@ X:sense-en | ἤν (also ἄν) = ἐάν, “if”: a contracted form common in
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 βουλή | council (ἡ βουλή, the Council of Five Hundred) |
 ῥητορική | rhetoric, the art of speaking |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+τοσόσδε | so great, so much (as this) |
+πρᾶξις | action, deed | nis
+συμπέμπω | send with, send as escort (+ dat.) | v aor=συν·έπεμψα/συμπεμψ
+εἰστίθημι | put in, put on board | cmpd base=τίθημι pre=εἰσ fut=εἰσθήσω

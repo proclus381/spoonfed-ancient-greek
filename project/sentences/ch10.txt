@@ -61,3 +61,4 @@
 Ψόφου τινὸς ἀκούει. | He hears a noise. | composed
 Περὶ ξένων τινῶν λαλοῦσιν. | They are talking about some strangers. | composed
 «Τίνα ἔχεις ἐν τῷ σάκκῳ;» | “What have you got in the bag?” | composed | @Τίνα:n.p
+Τὸν σῖτον ἐκ τοῦ σάκκου ἐξαιρεῖ. | He takes the grain out of the sack. | composed

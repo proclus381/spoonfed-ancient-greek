@@ -157,3 +157,10 @@ X:sense-men | μήν as a particle (not “month”): “truly, indeed”; in qu
 δῆτα | truly, indeed; after question words “then” (τί δῆτα; “why then?”); Smyth §2851 |
 μῶν | (in a question expecting “no”) surely not?, you don't mean …?; Smyth §2651 |
 C:τί μήν | of course!, certainly (“what else?”, in answers); Smyth §2680, §2921
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἐντεῦθεν | from there, from here; then |
+κατατίθημι | put down, lay down | cmpd base=τίθημι pre=κατα fut=καταθήσω
+ὄχλος | crowd | n
+ἄτακτος | disorderly, in disorder | adj2
+φονεύς | murderer |

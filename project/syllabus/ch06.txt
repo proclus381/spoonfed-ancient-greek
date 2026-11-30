@@ -90,3 +90,8 @@ C:ὦ πάππα | daddy!
 X:dat-poss | dative of possession: ἔστι μοι … “I have …”
 # Smyth inventory (added 2026-11-23): the book teaches it here (dative of limitation) but did not list it
 X:dat-resp | the dative of respect (limitation): “in, by, in respect of” (ὀνόματι Θησεύς “Theseus by name”, τῷ σώματι ἀσθενής “weak in body”); Smyth §1516
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+θεά | goddess | n
+καταλείπω | leave behind | v impf=0
+σῖγα | silently, quietly |

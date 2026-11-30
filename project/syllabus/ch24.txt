@@ -122,3 +122,10 @@ X:hopos-imper | ὅπως (μή) + future indicative on its own: an urgent reque
 X:ion-men-nun | Ionic μέν νυν = Attic μὲν οὖν “so, well then” (Herodotus)
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 φιλότης | friendship; (in address) ὦ φιλότης “my dear friend” |
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἔμπειρος | experienced (in, + gen.) | adj2
+παιδαγωγός | tutor (the slave who takes a boy to school) | n
+ῥυθμός | rhythm | n
+ἱππεύς | horseman; (pl.) cavalry |
+χείριστος | worst (superlative of κακός) | adj

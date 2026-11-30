@@ -38,6 +38,10 @@
 Ἡ τρίτη ναῦς ἦν μεγίστη. | The third ship was the biggest. | composed
 Τῷ τετάρτῳ ἔτει εἷλον τὴν πόλιν. | In the fourth year they took the city. | composed
 Ὁ πέμπτος υἱὸς ἦν νεώτατος. | The fifth son was the youngest. | composed
+Τῇ ἕκτῃ ἡμέρᾳ ἀφίκοντο εἰς τὴν πόλιν. | On the sixth day they reached the city. | composed
+Ἡ ἑβδόμη ναῦς οὐκ ἀφίκετο. | The seventh ship did not arrive. | composed
+Ὄγδοον ἤδη ἔτος πολεμοῦσιν. | They have been at war for eight years now. | composed
+Ἐνάτῃ ἡμέρᾳ ἀπέθανεν. | He died on the ninth day. | composed
 Τῷ δεκάτῳ ἔτει εἷλον οἱ Ἀχαιοὶ τὴν Τροίαν. | In the tenth year the Achaeans took Troy. | composed
 Οὐκ ἐδύναντο ἐν τοῖς στενοῖς ναυμαχεῖν. | They could not fight at sea in the narrows. | composed
 Ἐβουλόμην σοι βοηθεῖν, ἀλλ᾽ οὐκ ἐδυνάμην. | I wanted to help you, but I couldn't. | composed
@@ -130,6 +134,8 @@
 Οἱ ἀγαθοὶ τοκῆς τοὺς παῖδας εὖ τρέφουσιν. | Good parents bring up their children well. | composed
 Ἔθρεψε τοὺς παῖδας. | He brought up the children. | composed
 Ὁ πλοῦς ἕνδεκα ἡμερῶν ἦν. | The voyage took eleven days. | composed
+Ἡ ναῦς τῇ ἑνδεκάτῃ ἡμέρᾳ ἀφίκετο. | The ship arrived on the eleventh day. | composed
+Τὸ δωδέκατον ἔργον τῷ Ἡρακλεῖ χαλεπώτατον ἦν. | The twelfth labour was the hardest for Heracles. | composed
 Οἱ Αἰγινῆται θαλαττουργοῦσιν. | The Aeginetans work on the sea. | composed
 Ἡ ἁλιευτικὴ τέχνη ἐστὶ χαλεπή. | Fishing is a difficult craft. | composed
 Οἱ Ἀθηναῖοι τὴν ναυτικὴν εὖ ἐπίστανται. | The Athenians understand seamanship well. | composed | @ναυτικήν=ναυτική
@@ -154,3 +160,8 @@
 # ---- practice (ch.16 review)
 # ---- final review (ch.13–16)
 Ὦ ξεῖν᾽, ἀγγέλλειν Λακεδαιμονίοις ὅτι τῇδε κείμεθα τοῖς κείνων ῥήμασι πειθόμενοι. | Stranger, tell the Spartans that here we lie, obedient to their words. | Simonides in Hdt. 7.228.2 | +X:ion-xein
+Ὁ Φίλιππος σοφώτερός ἐστι τῶν ἡλίκων. | Philip is wiser than the boys his age. | composed
+Ἐπεὶ εἰς τὴν Ἀκρόπολιν ἀνῆλθον, τὴν θάλατταν εἶδον. | When they went up to the Acropolis, they saw the sea. | composed
+Οἱ θεοὶ τὴν δίκην φιλοῦσιν. | The gods love justice. | composed
+Αἴγινα ἐπίκειται τῷ Πειραιεῖ. | Aegina lies off the Piraeus. | composed
+Ὁ βασιλεὺς χρυσοῦν στέφανον ἔχει. | The king has a golden crown. | composed

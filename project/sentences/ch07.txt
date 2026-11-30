@@ -178,3 +178,4 @@
 # practice
 Αἱ νῆες ἀποπλέουσιν. | The ships are sailing away. | composed
 Μετὰ ταῦτα φεύγουσιν οἱ ἑταῖροι ἐκ τοῦ ἄντρου. | After this the companions escape from the cave. | composed
+Ἄφρων εἶ, ὦ παῖ· τί τὸν κύνα τύπτεις; | You're a fool, boy: why are you hitting the dog? | composed

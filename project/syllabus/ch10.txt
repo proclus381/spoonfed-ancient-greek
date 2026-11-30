@@ -36,3 +36,6 @@
 πρῴ | early | 
 X:impers | impersonal verbs: δεῖ ἡμᾶς ἰέναι “we must go”; ἔξεστί σοι μένειν “you may stay”
 C:κατὰ τὸ εἰκός | probably, as is likely
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+ἐξαιρέω | take out, remove | v impf=0

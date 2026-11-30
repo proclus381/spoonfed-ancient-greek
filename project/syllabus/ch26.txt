@@ -112,3 +112,11 @@ X:dat-ethic | the ethical dative: μοι, ἡμῖν showing the speaker's conce
 X:gen-measure | the genitive of measure and material: ὁδὸς τριῶν ἡμερῶν “a three days' journey”, τεῖχος ὀκτὼ σταδίων “a wall eight stades long”; Smyth §1323, §1325
 # for classical passages that the book quotes, in the author's own words (added 2026-11-23)
 X:ion-psil | Ionic has no aspiration in some words and before rough breathing: ἀπικνέομαι = ἀφικνέομαι, ἀπ᾽ οὗ = ἀφ᾽ οὗ (Herodotus)
+
+# end-of-book vocabulary (Vocabolario greco-italiano) the core lacked; first use in the books (added 2026-11-30)
+φόνος | murder, killing | n
+κάθαρσις | purification | nis
+χάρις | grace, charm; favour; gratitude | n3 gen=χάριτος g=f
+ψεύδομαι | lie, tell lies | v
+πότερος | which of the two? | adj
+ὁπότερος | which of the two (in indirect questions) | adj

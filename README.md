@@ -1,10 +1,10 @@
 # Spoonfed Ancient Greek
 
-**An Anki deck that teaches Ancient Greek one new thing at a time: 4,741 sentences in the order of *Athenaze*,
+**An Anki deck that teaches Ancient Greek one new thing at a time: 4,833 sentences in the order of *Athenaze*,
 each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
-<p align="center">Free · 4,741 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
+<p align="center">Free · 4,833 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -28,7 +28,7 @@ new cards a day (see *Deck options*).
 
 ## What's in the deck
 
-- **4,741 sentences, 9,482 cards.** Each sentence has a listening card and a cloze card.
+- **4,833 sentences, 9,666 cards.** Each sentence has a listening card and a cloze card.
 - **Purely n+1.** Each sentence brings exactly one new item: a word, an ending or form, a verb stem, a set
   phrase, a construction, or a later sense of a word.
 - **Follows the syllabus of *Athenaze* I–II (Italian edition, ch. 1–31) and *Meletemata*,** chapter by
@@ -182,7 +182,7 @@ When a word or form puzzles you, look it up:
 
 ## Audio
 
-- **One clip per sentence (4,741),** inside the apkg. They are read by the ElevenLabs voice
+- **One clip per sentence (4,833),** inside the apkg. They are read by the ElevenLabs voice
   *Giassiranis Dimitrios* in the modern pronunciation.
 - **Each clip's file name comes from the sentence's text.** When an update changes a sentence, only that
   sentence gets a new clip.
@@ -202,6 +202,7 @@ The scripts that built and checked the deck are included.
 | `tools/guid_check.py`, `tools/regress_notes.py`, `tools/items_dump.py` | note-ID safety and per-note regression |
 | `work/phase3/paradigms/catalog.py` | every grammatical cell the syllabus can produce, and whether a card teaches it |
 | `project/dictforms.tsv`, `project/derived_cells.tsv` | the dictionary entries on the cards; the cells that follow from a word's scheme or entry, which the checker reads as known ([docs/DICTIONARY_ENTRIES.md](docs/DICTIONARY_ENTRIES.md)) |
+| `work/endvocab/*.py` | checks the books' end vocabularies against the core and places each missing word in the chapter of its first use ([docs/END_VOCABULARY.md](docs/END_VOCABULARY.md)); needs your own copies of the books |
 | `work/hints/dump.py` | lists every cloze card's hidden text and hint from a built apkg, to check that no hint gives the answer away |
 | `work/phase3/paradigms/known_at.py`, `mk_inserts.py` | the vocabulary a new card may use at its place; insert operations |
 | `work/phase3/paradigms/group.py` | puts a paradigm's cards next to each other within a chapter |

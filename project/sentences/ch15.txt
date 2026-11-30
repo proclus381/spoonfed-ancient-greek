@@ -125,3 +125,5 @@
 Ὁ Θεμιστοκλῆς τοὺς Ἀθηναίους ἠξίου ἐν ταῖς ναυσὶ μάχεσθαι. | Themistocles was urging the Athenians to fight in their ships. | composed
 Πάντες ἐθαύμαζον, καὶ δὴ καὶ ὁ βασιλεύς. | Everyone was amazed, and the king in particular. | composed
 Ἡ γνώμη τοῦ στρατηγοῦ τοῖς ἄλλοις ἐδόκει δεξιὰ εἶναι. | The general's plan seemed clever to the others. | composed
+Αἱ νῆες τοῖς πολεμίοις ἐπέπλευσαν. | The ships sailed against the enemy. | composed
+Προσπλέουσι τῇ νήσῳ τρεῖς νῆες. | Three ships are sailing towards the island. | composed

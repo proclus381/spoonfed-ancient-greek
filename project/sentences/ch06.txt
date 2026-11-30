@@ -121,3 +121,6 @@
 Ἔστι τῷ αὐτουργῷ κύων, Ἄργος ὀνόματι. | The farmer has a dog called Argos. | composed | +X:dat-resp
 Τῇ μαχαίρᾳ διακόπτει τὸ λίνον. | He cuts through the thread with his knife. | composed
 Ἐν τῇ κρήνῃ τὸν πόδα ἔχει. | He has his foot in the spring. | composed
+Ἡ Δημήτηρ θεὰ μεγάλη ἐστίν. | Demeter is a great goddess. | composed
+Τὸν κύνα ἐν τῇ οἰκίᾳ καταλείπει. | He leaves the dog behind in the house. | composed
+Σῖγα βαδίζουσι πρὸς τὴν θύραν. | They walk quietly to the door. | composed

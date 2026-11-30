@@ -124,4 +124,8 @@
 Ἐπὶ τῆς στρατηγίδος ἔπλει. | He was sailing on the flagship. | composed
 Οἱ περίλοιποι τῶν στρατιωτῶν οἴκαδε ἐπανῆλθον. | The surviving soldiers returned home. | composed
 Ἐν τῇ νυκτὶ ἐξέπνευσεν. | He breathed his last in the night. | composed
+Αἱ νῆες τὴν νῆσον περιέπλεον. | The ships were sailing round the island. | composed
+Ὁ ἀδελφὸς τῷ στρατηγῷ συνέπλευσεν. | My brother sailed with the general. | composed
+Ὁ βασιλεὺς τοὺς φίλους συνεκάλεσεν. | The king called his friends together. | composed
+Ὁ ἄνεμος τὰς ναῦς ἐσκέδασεν. | The wind scattered the ships. | composed
 # ---- practice (ch.29 review)

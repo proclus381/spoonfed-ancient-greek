@@ -215,3 +215,7 @@
 # ---- practice (ch.28 review)
 Φιλοκαλοῦμέν τε γὰρ μετ᾽ εὐτελείας καὶ φιλοσοφοῦμεν ἄνευ μαλακίας. | For we love beauty without extravagance and love wisdom without softness. | Thuc. 2.40.1
 Ὃ τοῖς ἄλλοις ἀμαθία μὲν θράσος, λογισμὸς δὲ ὄκνον φέρει. | [Whereas] in others ignorance brings boldness, and reflection hesitation. | Thuc. 2.40.3
+Μεγάλη ἦν ἡ τοῦ στρατηγοῦ ἁμαρτία. | The general's mistake was a big one. | composed
+Τὴν θυγατέρα τῷ τοῦ φίλου υἱῷ ἐξέδωκεν. | He gave his daughter in marriage to his friend's son. | composed
+Ὁ παῖς ἤδη πολὺν χρόνον κέκραγεν. | The boy has been screaming for a long time now. | composed
+Ἐπὶ τῇ ἄκρᾳ ἦν τείχισμα τῶν Ἀθηναίων. | On the headland there was an Athenian fort. | composed
