@@ -5,6 +5,7 @@ each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
 <p align="center">Free · 4,833 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
+<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words. The first is Xenophon.</p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -167,6 +168,58 @@ When a word or form puzzles you, look it up:
   [Perseus](https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0007). The chapter 32 cards
   cite its paragraph numbers (§).
 
+## Expansions: reading the authors
+
+The expansion packs are optional extra decks, one author each. They come after the core deck and take you into
+reading that author in the original.
+
+- **The author's own words.** Every sentence is one the author wrote, taken from the standard edition. None is
+  composed.
+- **Still purely n+1.** Each sentence brings one new word or idiom of that author. Everything else in it comes from
+  the core deck or from earlier cards of the same pack.
+  - So **start a pack when you have finished the core deck.** It assumes all 32 chapters.
+- **The author's commonest words first.** Each card makes more of the author readable.
+- **Two levels per author.** Each is named for the kind of reading it makes possible. The figure is the share of
+  the author's running words (names aside) that you know after it:
+
+  | | You know | So, roughly | Read the author… |
+  |---|---|---|---|
+  | The core deck alone | 90% | one word in ten is new | slowly, with a dictionary |
+  | **Level 1 · Guided reading** | **95%** | one word in twenty | with a glossary or a commentary at hand |
+  | **Level 2 · Independent reading** | **98%** | one word in fifty, few enough to guess from context | on your own |
+
+  Do level 1 before level 2. Level 2's sentences assume level 1's words.
+- **The cards work like the core's.**
+  - There is a listening card and a cloze card.
+  - The cloze hint gives the meaning of the missing word (never the Greek), the grammar of the form and the
+    English of the sentence.
+  - The answer side shows the word's dictionary entry and where the sentence comes from (Xen. *An.* 4.7.24).
+- **Flags.** A few sentences are long or need their context.
+  - These carry the tag `flag::long` or `flag::hard`.
+  - For the hard ones, the card's note gives the context ("Cyrus and the bear").
+- **Audio:** every sentence, in the same voice as the core, inside the apkg.
+
+### Xenophon
+
+All 14 works: *Anabasis*, *Cyropaedia*, *Hellenica*, *Memorabilia*, *Oeconomicus*, *Symposium*, *Apology*,
+*Hiero*, *Agesilaus*, *Constitution of the Spartans*, *Ways and Means*, *The Cavalry Commander*,
+*On Horsemanship* and *On Hunting*.
+
+| Pack | Sentences | Cards | Download |
+|---|---|---|---|
+| Xenophon 1 · Guided reading (95%) | 465 | 930 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.0/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
+| Xenophon 2 · Independent reading (98%) | 1,671 | 3,342 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.0/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
+
+1. **Import** the apkg in Anki (File → Import). It adds the deck *Spoonfed Ancient Greek DLC::Xenophon 1 · Guided
+   reading (95%)* (or *2*) and changes nothing in the core deck.
+2. **Give the new deck the same options as the core** (see *Deck options*). New cards must come in deck order, and
+   new siblings must not be buried.
+
+The method (how sentences are chosen, checked and translated) is in
+[docs/EXPANSIONS.md](docs/EXPANSIONS.md).
+
+**Next:** Plato, then Herodotus and Homer.
+
 ## Pronunciation
 
 - **The deck's audio uses the modern pronunciation of Greek:** each letter is read with the sound it has
@@ -239,4 +292,8 @@ clip's file name and the text it reads. The released apkg has the clips inside.
   - **Deck content** (sentences, translations, notes, audio): CC BY-NC-SA 4.0. See
     [LICENSE-CONTENT.md](LICENSE-CONTENT.md). The deck was built with the treebank lexicon, which is
     CC BY-NC-SA, so the deck is shared on the same terms: credit, non-commercial, share alike.
+  - **Expansion packs:** CC BY-SA 4.0. Their Greek is the Perseus Digital Library's text of the author
+    (CC BY-SA 4.0), as lemmatised and parsed in the GLAUx corpus (A. Keersmaekers, KU Leuven,
+    [github.com/alekkeersmaekers/glaux](https://github.com/alekkeersmaekers/glaux), CC BY-SA 4.0). Its ShareAlike
+    terms carry over to the packs: their translations, glosses, notes and audio are under the same licence.
 - **Not affiliated** with the publishers of *Athenaze* or *Meletemata*.

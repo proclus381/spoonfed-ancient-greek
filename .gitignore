@@ -7,3 +7,6 @@ project/out/
 work/tmp/
 audio_kit/audio/
 audio_kit/audio_unused/
+# downloaded corpora (GLAUx for the expansion packs) and pack build output
+corpus/
+work/dlc/*/out/

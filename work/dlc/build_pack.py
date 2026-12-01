@@ -1,0 +1,246 @@
+"""Build a DLC pack (apkg) from the mined cards and their review (docs/DLC_PLAN.md §3.4).
+
+usage: .venv/bin/python work/dlc/build_pack.py PACK "Author" CARDS.tsv REVIEW.tsv [REVIEW.tsv ...] OUT_DIR [--max N]
+  CARDS.tsv: work/dlc/mine.py output (n, item, freq, ref, kind, score, form, tag, greek)
+  REVIEW.tsv: n, english, gloss, entry, flag, note (only cards with a review row are built)
+  Optional TAGFIX.tsv in the review: a note "tag fix: … (v3piia)" sets the form's tag.
+
+- The note type is the core's own ("Spoonfed Ancient Greek", same ID, fields, templates and CSS, read from
+  project/build.py), so a pack changes nothing in the core.
+- Deck "Spoonfed Ancient Greek DLC::<Author>". GUID = hash(pack, item): stable however the sentence changes.
+- Tags: dlc::<pack>, item::L_<lemma> (the key the sync add-on reads), flag::<flag> for cards marked in review.
+- Audio: the clip name the ai33 kit uses (athv_ + sha1 of the monotonic text); OUT_DIR/audio_manifest.tsv lists
+  them (OUT_DIR/audio_manifest_<level>.tsv). The user makes the clips with the kit:
+  `python3 audio_kit/generate.py all --manifest work/dlc/xen/out/audio_manifest_2.tsv`; then rebuild with
+  AUDIO_EMBED=audio_kit/audio to put them inside the apkg.
+- Listening card at the note's position, its Cloze card three notes later (as in the core)."""
+import ast
+import hashlib
+import html
+import os
+import re
+import shutil
+import sqlite3
+import sys
+import tempfile
+import unicodedata as ud
+import zipfile
+
+import genanki
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, 'project'))
+from mono import modern  # noqa: E402
+
+args = [a for i, a in enumerate(sys.argv[1:], 1) if not a.startswith('--') and sys.argv[i - 1] not in ('--max', '--level')]
+PACK, AUTHOR, CARDS = args[0], args[1], args[2]
+REVIEWS, OUT = args[3:-1], args[-1]
+MAX = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 10 ** 6
+LEVEL = int(sys.argv[sys.argv.index('--level') + 1]) if '--level' in sys.argv else 0
+# the levels of every pack, by the share of the author's words a reader then knows (docs/DLC_PLAN.md §14)
+LEVEL_NAME = {1: ('Guided reading', 95), 2: ('Independent reading', 98)}
+os.makedirs(OUT, exist_ok=True)
+nfc = lambda s: ud.normalize('NFC', s)  # noqa: E731
+
+# ------------------------------------------------------------------ the core's note type, unchanged
+src = open(os.path.join(ROOT, 'project', 'build.py'), encoding='utf-8').read()
+tree = ast.parse(src)
+consts = {}
+for node in tree.body:
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], 'id', '') in ('CSS', 'BACK_INFO'):
+        consts[node.targets[0].id] = ast.literal_eval(node.value)
+CSS, BACK_INFO = consts['CSS'], consts['BACK_INFO']
+MODEL = genanki.Model(
+    1846207541, 'Spoonfed Ancient Greek',
+    fields=[{'name': n} for n in ['Order', 'Greek', 'Audio', 'English', 'New', 'Notes',
+                                  'Cloze', 'ClozeAnswer', 'ClozeHint', 'Cloze2', 'Cloze2Answer', 'Cloze2Hint',
+                                  'Source', 'Chapter', 'TTS']],
+    templates=[
+        {'name': '1 Listening',
+         'qfmt': '<div class="listen">LISTEN</div>{{Audio}}',
+         'afmt': '{{Audio}}<hr id="answer"><div class="gr big">{{Greek}}</div>' + BACK_INFO},
+        {'name': '2 Cloze',
+         'qfmt': '<div class="gr big">{{Cloze}}</div>{{#ClozeHint}}<div class="ehint">{{ClozeHint}}</div>{{/ClozeHint}}',
+         'afmt': '<div class="gr big">{{ClozeAnswer}}</div><hr id="answer">{{Audio}}' + BACK_INFO},
+        {'name': '3 Cloze 2',
+         'qfmt': '{{#Cloze2}}<div class="gr big">{{Cloze2}}</div>'
+                 '{{#Cloze2Hint}}<div class="ehint">{{Cloze2Hint}}</div>{{/Cloze2Hint}}{{/Cloze2}}',
+         'afmt': '<div class="gr big">{{Cloze2Answer}}</div><hr id="answer">{{Audio}}' + BACK_INFO},
+    ], css=CSS, sort_field_index=0)
+assert "1846207541, 'Spoonfed Ancient Greek'," in src, 'the core note type changed: update build_pack.py'
+
+DECK_IDS = {'xen': 1846207610, 'pl': 1846207620, 'hdt': 1846207630, 'hom': 1846207640}
+if LEVEL:
+    lname, lpct = LEVEL_NAME[LEVEL]
+    DECK_NAME = 'Spoonfed Ancient Greek DLC::%s %d · %s (%d%%)' % (AUTHOR, LEVEL, lname, lpct)
+else:
+    DECK_NAME = 'Spoonfed Ancient Greek DLC::%s' % AUTHOR
+ABBR = {'xen': 'Xen. An.'}
+WORKS = {'0032-001': 'Xen. Hell.', '0032-002': 'Xen. Mem.', '0032-003': 'Xen. Oec.', '0032-004': 'Xen. Symp.',
+         '0032-005': 'Xen. Apol.', '0032-006': 'Xen. An.', '0032-007': 'Xen. Cyr.', '0032-008': 'Xen. Hier.',
+         '0032-009': 'Xen. Ages.', '0032-010': 'Xen. Lac.', '0032-011': 'Xen. Vect.', '0032-012': 'Xen. Eq. Mag.',
+         '0032-013': 'Xen. Eq.', '0032-014': 'Xen. Cyn.'}
+
+# ------------------------------------------------------------------ grammar of a form, for the hint
+TENSE = {'p': 'present', 'i': 'imperfect', 'a': 'aorist', 'f': 'future', 'r': 'perfect', 'l': 'pluperfect',
+         't': 'future perfect'}
+MOOD = {'i': '', 's': 'subjunctive', 'o': 'optative', 'm': 'command', 'n': 'infinitive', 'p': 'participle'}
+VOICE = {'a': '', 'm': 'middle', 'p': 'passive', 'e': 'middle/passive'}
+CASE = {'n': 'nom.', 'g': 'gen.', 'd': 'dat.', 'a': 'acc.', 'v': 'voc.'}
+NUM = {'s': 'sg.', 'p': 'pl.', 'd': 'dual'}
+GEN = {'m': 'masc.', 'f': 'fem.', 'n': 'neut.'}
+PERS = {'1s': 'I …', '2s': 'you (sg.) …', '3s': 'he / she / it …', '1p': 'we …', '2p': 'you (pl.) …',
+        '3p': 'they …'}
+
+
+def tag_label(tag):
+    pos, pers, num, tense, mood, voice, gen, case, deg = (tag + '---------')[:9]
+    if pos == 'v':
+        tv = ' '.join(x for x in (TENSE.get(tense, ''), VOICE.get(voice, '')) if x)
+        if mood == 'n':
+            return ', '.join(x for x in ('infinitive', tv) if x)
+        if mood == 'p':
+            return ', '.join(x for x in ('participle', tv, ' '.join(x for x in (CASE.get(case, ''), NUM.get(num, ''),
+                                                                             GEN.get(gen, '')) if x)) if x)
+        rest = ' '.join(x for x in (TENSE.get(tense, ''), MOOD.get(mood, ''), VOICE.get(voice, '')) if x)
+        return '%s — %s' % (PERS.get(pers + num, ''), rest) if pers + num in PERS else rest
+    if pos in 'napm' and case in CASE:
+        g = GEN.get(gen, '') if pos != 'n' else ''
+        d = {'c': ', comparative', 's': ', superlative'}.get(deg, '')
+        return ' '.join(x for x in (CASE[case], NUM.get(num, ''), g) if x) + d
+    return ''
+
+
+GREEK_RE = re.compile('[\u0370-\u03ff\u1f00-\u1fff]')
+
+
+def bare_w(w):
+    """accent-, breathing- and movable-ν-insensitive form, to tell an adverb from its adjective's lemma"""
+    b = ''.join(ch for ch in ud.normalize('NFD', w.lower()) if not ud.combining(ch)).replace('ς', 'σ')
+    return b[:-1] if b.endswith('ν') and b[:-1].endswith(('ι', 'ε')) else b
+
+
+def clean_gloss(g):
+    """the gloss for the hint, without the Greek it quotes (it would give the answer away)"""
+    out = re.sub(r'\s*\([^()]*[\u0370-\u03ff\u1f00-\u1fff][^()]*\)', '', g)
+    out = re.sub(r'[;,]?\s*[^;,]*[\u0370-\u03ff\u1f00-\u1fff][^;,]*', '', out).strip(' ;,')
+    return out or re.sub(r'\s*\S*[\u0370-\u03ff\u1f00-\u1fff]\S*', '', g).strip(' ;,')   # never Greek in a hint
+
+
+# ------------------------------------------------------------------ cards
+rows = [l.rstrip('\n').split('\t') for l in open(CARDS, encoding='utf-8')]
+head, rows = rows[0], rows[1:]
+cards = {int(r[0]): dict(zip(head, r)) for r in rows}
+review = {}
+by_key = {(c['item'], nfc(c['greek'])): n for n, c in cards.items()}
+for p in REVIEWS:
+    rr = [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8')]
+    for r in rr[1:]:
+        r += [''] * (len(rr[0]) - len(r))
+        d = dict(zip(rr[0], r))
+        if 'item' in d:                       # keyed by word and sentence: survives re-mining
+            n = by_key.get((d['item'], nfc(d['greek'])))
+            if n is not None:
+                review[n] = d
+        else:
+            review[int(d['n'])] = d
+WORD = re.compile(r"[Ͱ-Ͽἀ-῿̀-ͯ᾽']+")
+
+
+def mark(greek, form, kind):
+    """the new word in red (Greek field) / blanked (cloze) / red answer"""
+    m = None
+    if ' ' in form:                                  # an idiom: the whole phrase
+        m = re.search(re.escape(nfc(form)), nfc(greek), re.I)
+    for x in ([] if m else WORD.finditer(greek)):
+        if nfc(x.group(0)).lower() == nfc(form).lower():
+            m = x
+            break
+    if not m:
+        return None
+    a, b = m.span()
+    w = html.escape(greek[a:b])
+    inner = {'hl': '<span class="new">%s</span>' % w, 'blank': '<span class="cloze">[…]</span>',
+             'ans': '<span class="new">%s</span>' % w}[kind]
+    return html.escape(greek[:a]) + inner + html.escape(greek[b:])
+
+
+notes, keys, manifest, missing = [], {}, {}, []
+BASE = 100
+for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].get('level') or 1) == LEVEL))[:MAX]:
+    c, rv = cards[n], review[n]
+    tag = c['tag']
+    m = re.search(r'tag fix: .*\(([a-z][\w-]{8})\)', rv.get('note', ''))
+    if m:
+        tag = m.group(1)
+    greek = nfc(c['greek'])
+    hl, blank, ans = (mark(greek, c['form'], k) for k in ('hl', 'blank', 'ans'))
+    if hl is None:
+        missing.append(n)
+        continue
+    t = modern(greek)
+    fn = 'athv_%s.mp3' % hashlib.sha1(t.encode()).hexdigest()[:12]
+    manifest[fn] = t
+    gl = tag_label(tag)
+    if not gl and tag[:1] == 'd' and (bare_w(c['form']) != bare_w(c['item']) or tag[8:9] in ('c', 's')):
+        gl = {'c': 'comparative adverb', 's': 'superlative adverb'}.get(tag[8:9], 'adverb')   # ἐρρωμένως from ἐρρωμένος
+    hint = '(%s%s)<br>%s' % (html.escape(clean_gloss(rv['gloss'])), ' — ' + gl if gl else '', html.escape(rv['english']))
+    new = '<span class="gr">%s</span> — %s' % (html.escape(rv['entry']), html.escape(rv['gloss']))
+    notes_f = html.escape(re.sub(r'^tag fix: [^()]*\([a-z][\w-]{8}\)(; )?', '', rv.get('note', '')))   # the fix is for the hint only
+    work = os.path.splitext(c.get('file', ''))[0]
+    ref = '%s %s' % (WORKS.get(work) or ABBR.get(PACK, PACK), c['ref'])
+    key = c['item'] if c['item'].startswith('C:') else 'L:' + c['item']
+    item = key.replace(':', '_', 1).replace(' ', '_')
+    tags = ['dlc::' + PACK, 'item::' + item] + (['flag::' + rv['flag']] if rv.get('flag') and rv['flag'] != 'ok' else [])
+    g = genanki.guid_for('spoonfed-dlc', PACK, key)
+    note = genanki.Note(model=MODEL, guid=g, tags=tags,
+                        fields=['%s%04d' % (PACK, n), hl, '[sound:%s]' % fn, html.escape(rv['english']), new, notes_f,
+                                blank, ans, hint, '', '', '', html.escape(ref), '%s · words' % AUTHOR, greek])
+    if LEVEL:
+        note.tags.append('level::%d' % LEVEL)
+    notes.append(note)
+    i = len(notes) - 1
+    keys[g] = {0: BASE + i * 10, 1: BASE + (i + 3) * 10 + 5}
+
+name = 'Spoonfed_Ancient_Greek_DLC_%s%s.apkg' % (AUTHOR.replace(' ', '_'),
+                                                 '_%d_%s' % (LEVEL, LEVEL_NAME[LEVEL][0].replace(' ', '_')) if LEVEL else '')
+path = os.path.join(OUT, name)
+LEVEL_DESC = {
+    1: 'Level 1, <b>Guided reading</b>: after it you know about 95%% of the words of all of %s\'s works (the core deck '
+       'alone gives about 89%%). One word in twenty is still new: you can read him with a glossary or a commentary at hand.',
+    2: 'Level 2, <b>Independent reading</b>: after it you know about 98%% of the words of all of %s\'s works. One '
+       'word in fifty is new, few enough to guess from context: you can read him on your own, without a dictionary. '
+       'Do level 1 first.'}
+deck = genanki.Deck(DECK_IDS.get(PACK, 1846207699) + LEVEL, DECK_NAME,
+                    description='Spoonfed Ancient Greek DLC: %s, in his own words. Every sentence brings one new word or '
+                                'idiom; everything else comes from the core deck or earlier cards of this pack.%s'
+                                % (AUTHOR, ('<br><br>' + LEVEL_DESC[LEVEL] % AUTHOR) if LEVEL else ''))
+for nt in notes:
+    deck.add_note(nt)
+pkg = genanki.Package(deck)
+fonts = [os.path.join(ROOT, 'project', 'out', 'media', f) for f in os.listdir(os.path.join(ROOT, 'project', 'out', 'media'))
+         if f.startswith('_')]
+EMBED = os.environ.get('AUDIO_EMBED')                 # the kit's audio/ folder: put the clips made so far inside
+clips = [os.path.join(EMBED, f) for f in manifest if EMBED and os.path.exists(os.path.join(EMBED, f))]
+pkg.media_files = fonts + clips
+pkg.write_to_file(path)
+tmp = tempfile.mkdtemp()
+with zipfile.ZipFile(path) as z:
+    z.extractall(tmp)
+db = sqlite3.connect(os.path.join(tmp, 'collection.anki2'))
+rws = db.execute('select c.id, c.ord, n.guid from cards c join notes n on c.nid = n.id').fetchall()
+for pos, (cid, _, _) in enumerate(sorted(rws, key=lambda r: keys[r[2]].get(r[1], keys[r[2]][0])), 1):
+    db.execute('update cards set due=? where id=?', (pos, cid))
+db.commit()
+db.close()
+with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in os.listdir(tmp):
+        z.write(os.path.join(tmp, f), f)
+shutil.rmtree(tmp)
+with open(os.path.join(OUT, 'audio_manifest%s.tsv' % ('_%d' % LEVEL if LEVEL else '')), 'w', encoding='utf-8') as fh:
+    for fn, t in manifest.items():
+        fh.write('%s\t%s\n' % (fn, t))
+print('%s: %d notes, %d cards; audio: %d clips, %d characters; form not found: %s'
+      % (name, len(notes), len(rws), len(manifest), sum(len(t) for t in manifest.values()), missing))
+if EMBED:
+    print('audio inside the apkg: %d of %d clips' % (len(clips), len(manifest)))

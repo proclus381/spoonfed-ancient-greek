@@ -1,0 +1,128 @@
+# Expansion packs: how they are made
+
+An expansion pack is a deck of an author's own sentences. Each sentence brings exactly one new word or idiom, and
+everything else in it is already known from the core deck or from earlier cards of the pack. This page explains
+how the sentences are chosen, checked and translated, using the Xenophon pack as the example.
+
+## 1. Scope
+
+- **A pack covers all of an author's works,** never one work or one book. It prepares you to read the author, not
+  one text.
+  - For Xenophon, that means all 14 works, about 301,000 running words (names aside).
+- **Two levels,** named for the reading they make possible. They are measured by the share of the author's running
+  words that a reader knows:
+  - **level 1, Guided reading, up to 95%:** one word in twenty is new, so you read with a glossary or a
+    commentary;
+  - **level 2, Independent reading, up to 98%:** one word in fifty is new, few enough to guess from context.
+  - The thresholds follow reading research: Hu & Nation (2000); Laufer & Ravenhorst-Kalovski (2010).
+  - For Xenophon, the core deck alone covers 90.2% of his words, level 1 reaches 95% and level 2 reaches 98.0%.
+
+## 2. The text and its analysis
+
+- **The text** is the Perseus Digital Library's edition (CC BY-SA 4.0).
+- **The analysis** comes from the GLAUx corpus (A. Keersmaekers, KU Leuven): a lemma, a morphological tag and a
+  dependency parse for every word of every work.
+  - Most of it is automatic: lemmas are about 99% accurate, morphology about 97%. Where a work has a hand-made
+    treebank, GLAUx uses that.
+  - That is why every card is still read by hand (§5).
+  - The same method works for any author in GLAUx. Nothing depends on hand-made treebanks of a few works.
+
+## 3. Which sentences may become cards
+
+A card is a grammatical sentence that makes sense on its own.
+
+- **The units** are the treebank's sentences, which are cut at the full stop, the question mark and the high stop.
+  A unit can also be one main clause of such a sentence: the clause's finite verb with all its dependents, when
+  they stand together. Units have 3 to 20 words.
+- **These units are left out,** by rules that work for any author:
+  - an answer whose only verb is a parenthetical ἔφη, with the rest hanging on a verb left out («Πάνυ μὲν οὖν, ἔφη,
+    …»). When only ἐστί is left out, the answer stays;
+  - a subordinate clause with no main clause above it («Ὅτι, ἔφη, …»);
+  - a unit that starts after a cut («Ἔφη, …»), and reported speech with no verb of saying;
+  - a quotation cut in the middle;
+  - a unit with a gap or a crux in the edition.
+- **δέ and μέν … δέ stay** («Ὁ δὲ Κῦρος …»). They belong to the author's sentences.
+- **Several cards may share a sentence,** because each card's cloze blanks a different word.
+
+## 4. Choosing the cards
+
+- **What counts as known:** every word, form and phrase the core deck teaches, read by the core deck's own checker.
+- **The order:** the miner takes the author's most frequent unknown word that has a sentence in which it is the only
+  unknown word. That sentence becomes the next card, and the word becomes known. The miner then repeats, until the
+  level's coverage is reached.
+  - Among the sentences that qualify, it prefers:
+    - a whole sentence to a clause cut out of one;
+    - 5 to 12 words, about 8 if possible;
+    - no opening καί, ἀλλά, γάρ or οὖν that points back to a sentence the card doesn't show.
+- **Idioms** become items of their own only when their meaning cannot be worked out from their words: ἄλλως τε
+  καί, ὡς ἐπὶ τὸ πολύ, χάριν οἶδα.
+- **Spelling variants** count as one word:
+  - -ττ- and -σσ-, -ρρ- and -ρσ-;
+  - γιγν- and γιν-, ξυν- and συν-;
+  - εἰσ- and ἐσ-;
+  - contracted and uncontracted forms (ἁπλοῦς and ἁπλόος);
+  - and two spellings of one lemma.
+
+## 5. The review
+
+Every card was read and checked by hand. Each card got:
+
+- an **English translation** of the sentence;
+- a **gloss** of the new word, in the sense it has in that sentence;
+- the word's **dictionary entry** (genitive and article, adjective endings, or principal parts), as in the core
+  deck;
+- a **flag:**
+  - `ok`;
+  - `long`;
+  - `hard`: the sentence needs its context, which the card's note gives ("Cyrus and the bear").
+
+The review also:
+
+- **rejected units** that the rules in §3 miss, such as elliptic answers, clauses cut out of a purpose clause, or
+  terms unclear out of context. These are listed in `work/dlc/xen/exclude.tsv`.
+- **corrected wrong lemmas:**
+  - Some were automatic misparses: ἐπιλήσομαι filed under ἐπιλήθω instead of ἐπιλανθάνομαι, and ὤτοιν under ἄατος
+    instead of οὖς.
+  - Others were two spellings of one word.
+  - A word that turned out to be a core word leaves the pack.
+
+## 6. The cards in Anki
+
+- **The note type is the core deck's own, unchanged.** A pack adds a deck and changes nothing in the core.
+- **The cloze hint** gives three things:
+  - the gloss, without any Greek;
+  - the grammar of the missing form, from its tag in the sentence (case and number, or tense, mood and person);
+  - the English of the sentence.
+  - A hint never contains the answer.
+- **Tags:**
+  - `dlc::xen`;
+  - `item::L_<lemma>` or `item::C_<idiom>`;
+  - `level::1` or `level::2`;
+  - `flag::long` / `flag::hard`.
+- **Note IDs** are a hash of the pack and the item. Rebuilding the pack keeps them stable, so updates import over
+  the old version with your review history.
+  - A note may move between the two levels when a pack is rebuilt. It keeps its ID, so importing the other level
+    updates it in place.
+- **Audio:** the ElevenLabs voice of the core deck, in the modern pronunciation. The clip's file name is a hash of
+  the sentence, as in the core.
+
+## 7. Rebuilding a pack
+
+The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/glaux/xml/`) and Python with
+`requirements.txt`.
+
+```bash
+.venv/bin/python work/dlc/core_known.py          # what the core deck teaches → work/tmp/core_known.pkl
+work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.tsv, xen.stats.txt
+.venv/bin/python work/dlc/build_pack.py xen Xenophon work/dlc/xen/xen.cards.tsv \
+    work/dlc/xen/review_level1.tsv work/dlc/xen/review_level2.tsv work/dlc/xen/out --level 1
+```
+
+| File | What it is |
+|---|---|
+| `work/dlc/mine.py` | the miner: units, the filters of §3, n+1 selection, levels by coverage, lemma corrections |
+| `work/dlc/core_known.py` | lists every item the core deck teaches, for the miner |
+| `work/dlc/review_tool.py` | `show` lists cards still to review; `merge` adds a batch of reviews |
+| `work/dlc/build_pack.py` | builds a level's apkg and its audio manifest; `AUDIO_EMBED=<clips folder>` puts the audio inside |
+| `work/dlc/xen/review_level1.tsv`, `review_level2.tsv` | the review: translation, gloss, entry, flag and note for each card |
+| `work/dlc/xen/exclude.tsv`, `idioms.tsv` | the rejected units; the idioms that may become items |
