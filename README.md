@@ -5,7 +5,7 @@ each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
 <p align="center">Free · 4,833 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
-<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words. The first is Xenophon.</p>
+<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words: Xenophon and Plato.</p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -178,6 +178,8 @@ reading that author in the original.
 - **Still purely n+1.** Each sentence brings one new word or idiom of that author. Everything else in it comes from
   the core deck or from earlier cards of the same pack.
   - So **start a pack when you have finished the core deck.** It assumes all 32 chapters.
+- **Packs in any order.** Every pack is built on the core deck alone, so you can start with Plato and do Xenophon
+  after, or the other way round (see *Doing more than one pack*).
 - **The author's commonest words first.** Each card makes more of the author readable.
 - **Two levels per author.** Each is named for the kind of reading it makes possible. The figure is the share of
   the author's running words (names aside) that you know after it:
@@ -207,18 +209,58 @@ All 14 works: *Anabasis*, *Cyropaedia*, *Hellenica*, *Memorabilia*, *Oeconomicus
 
 | Pack | Sentences | Cards | Download |
 |---|---|---|---|
-| Xenophon 1 · Guided reading (95%) | 465 | 930 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.0/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
-| Xenophon 2 · Independent reading (98%) | 1,671 | 3,342 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.0/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
+| Xenophon 1 · Guided reading (95%) | 462 | 924 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.1/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
+| Xenophon 2 · Independent reading (98%) | 1,672 | 3,344 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.1/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
 
-1. **Import** the apkg in Anki (File → Import). It adds the deck *Spoonfed Ancient Greek DLC::Xenophon 1 · Guided
-   reading (95%)* (or *2*) and changes nothing in the core deck.
+**Version 1.1** imports over 1.0 and keeps your review history. It fixes a few lemmas and replaces one sentence
+that was a fragment. Three notes of 1.0 are no longer in the pack: *φάος* and *κατοράω*, whose words the core deck
+already teaches (φῶς, καθοράω), and the old level-2 note of *διανοέομαι*, which level 1 now teaches. Importing never
+deletes notes, so you can keep them or delete them.
+
+### Plato
+
+All 36 works of the Thrasyllan canon, from the *Euthyphro* to the *Letters*, the *Republic* and the *Laws*
+included. The dialogues that may not be Plato's are in too: *Alcibiades II*, *Hipparchus*, *Lovers*, *Theages*,
+*Clitophon*, *Minos* and *Epinomis*. References are to Stephanus pages (Pl. *Rep.* 431e).
+
+| Pack | Sentences | Cards | Download |
+|---|---|---|---|
+| Plato 1 · Guided reading (95%) | 387 | 774 | [`…Plato_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.0/Spoonfed_Ancient_Greek_DLC_Plato_1_Guided_reading.apkg) |
+| Plato 2 · Independent reading (98%) | 1,661 | 3,322 | [`…Plato_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.0/Spoonfed_Ancient_Greek_DLC_Plato_2_Independent_reading.apkg) |
+
+Plato's dialogue brings its own idioms, each a card of its own: ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά, πολλοῦ δεῖ
+and others. Many replies only make sense with the question before them: those cards carry `flag::hard` and their
+note says who speaks and about what.
+
+### Installing a pack
+
+1. **Import** the apkg in Anki (File → Import). It adds a deck such as *Spoonfed Ancient Greek DLC::Plato 1 · Guided
+   reading (95%)* and changes nothing in the core deck.
 2. **Give the new deck the same options as the core** (see *Deck options*). New cards must come in deck order, and
    new siblings must not be buried.
+
+### Doing more than one pack
+
+Authors share words: about three quarters of Plato's level 1 is also in Xenophon's packs. Every note whose word
+another pack also teaches is tagged with that pack and its level: `also::xen::1`, `also::xen::2`, `also::pl::1`,
+`also::pl::2`.
+
+When you have finished one author and start another, suspend what you already know. In the Browse window, search
+for example
+
+```
+deck:"Spoonfed Ancient Greek DLC::Plato*" tag:also::xen
+```
+
+then select all and suspend (Cards → Toggle Suspend). `tag:also::xen` finds what either Xenophon level teaches;
+`tag:also::xen::1` finds only what its level 1 teaches, if that is as far as you went. The cards that remain are
+still purely n+1: every word they use comes from the core, from the pack's own earlier cards, or from the author
+you did first.
 
 The method (how sentences are chosen, checked and translated) is in
 [docs/EXPANSIONS.md](docs/EXPANSIONS.md).
 
-**Next:** Plato, then Herodotus and Homer.
+**Next:** Homer, then Herodotus.
 
 ## Pronunciation
 

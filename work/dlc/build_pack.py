@@ -75,11 +75,14 @@ if LEVEL:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s %d · %s (%d%%)' % (AUTHOR, LEVEL, lname, lpct)
 else:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s' % AUTHOR
-ABBR = {'xen': 'Xen. An.'}
+ABBR = {'xen': 'Xen. An.', 'pl': 'Pl.'}
+PLATO = ['Euthphr.', 'Ap.', 'Cri.', 'Phd.', 'Cra.', 'Tht.', 'Soph.', 'Plt.', 'Prm.', 'Phlb.', 'Symp.', 'Phdr.', 'Alc. 1', 'Alc. 2', 'Hipparch.', 'Amat.', 'Thg.', 'Chrm.', 'La.', 'Lys.', 'Euthd.', 'Prt.', 'Grg.', 'Men.', 'Hp. mai.', 'Hp. mi.', 'Ion', 'Menex.', 'Clit.', 'Rep.', 'Ti.', 'Criti.', 'Min.', 'Leg.', 'Epin.', 'Ep.']
+WORKS_PL = {'0059-%03d' % (i + 1): 'Pl. ' + w for i, w in enumerate(PLATO)}   # Stephanus refs: Pl. Rep. 431e
 WORKS = {'0032-001': 'Xen. Hell.', '0032-002': 'Xen. Mem.', '0032-003': 'Xen. Oec.', '0032-004': 'Xen. Symp.',
          '0032-005': 'Xen. Apol.', '0032-006': 'Xen. An.', '0032-007': 'Xen. Cyr.', '0032-008': 'Xen. Hier.',
          '0032-009': 'Xen. Ages.', '0032-010': 'Xen. Lac.', '0032-011': 'Xen. Vect.', '0032-012': 'Xen. Eq. Mag.',
          '0032-013': 'Xen. Eq.', '0032-014': 'Xen. Cyn.'}
+WORKS.update(WORKS_PL)
 
 # ------------------------------------------------------------------ grammar of a form, for the hint
 TENSE = {'p': 'present', 'i': 'imperfect', 'a': 'aorist', 'f': 'future', 'r': 'perfect', 'l': 'pluperfect',
@@ -165,6 +168,18 @@ def mark(greek, form, kind):
     return html.escape(greek[:a]) + inner + html.escape(greek[b:])
 
 
+OTHER = {}                       # item -> level in each other pack: work/dlc/<p>/<p>.cards.tsv (any pack, any order)
+for d in sorted(os.listdir(os.path.join(ROOT, 'work', 'dlc'))):
+    f = os.path.join(ROOT, 'work', 'dlc', d, d + '.cards.tsv')
+    if d != PACK and os.path.exists(f):
+        rows = [l.split('\t') for l in open(f, encoding='utf-8').read().splitlines() if l.strip()]
+        h = rows[0]
+        OTHER[d] = {r[h.index('item')]: (r[h.index('level')] if 'level' in h else '') or '1' for r in rows[1:]}
+GUID_KEEP = {}                  # work/dlc/<pack>/guid_keep.tsv: new item key → the key a released version had, whose
+f = os.path.join(ROOT, 'work', 'dlc', PACK, 'guid_keep.tsv')   # note ID the item keeps (renamed or merged lemmas)
+if os.path.exists(f):
+    GUID_KEEP = dict(l.split('\t')[:2] for l in open(f, encoding='utf-8').read().splitlines()
+                     if l.strip() and not l.startswith('#'))
 notes, keys, manifest, missing = [], {}, {}, []
 BASE = 100
 for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].get('level') or 1) == LEVEL))[:MAX]:
@@ -192,7 +207,8 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     key = c['item'] if c['item'].startswith('C:') else 'L:' + c['item']
     item = key.replace(':', '_', 1).replace(' ', '_')
     tags = ['dlc::' + PACK, 'item::' + item] + (['flag::' + rv['flag']] if rv.get('flag') and rv['flag'] != 'ok' else [])
-    g = genanki.guid_for('spoonfed-dlc', PACK, key)
+    tags += ['also::%s::%s' % (o, OTHER[o][c['item']]) for o in sorted(OTHER) if c['item'] in OTHER[o]]   # §3.3
+    g = genanki.guid_for('spoonfed-dlc', PACK, GUID_KEEP.get(key, key))
     note = genanki.Note(model=MODEL, guid=g, tags=tags,
                         fields=['%s%04d' % (PACK, n), hl, '[sound:%s]' % fn, html.escape(rv['english']), new, notes_f,
                                 blank, ans, hint, '', '', '', html.escape(ref), '%s · words' % AUTHOR, greek])

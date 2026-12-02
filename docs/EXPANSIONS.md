@@ -2,7 +2,7 @@
 
 An expansion pack is a deck of an author's own sentences. Each sentence brings exactly one new word or idiom, and
 everything else in it is already known from the core deck or from earlier cards of the pack. This page explains
-how the sentences are chosen, checked and translated, using the Xenophon pack as the example.
+how the sentences are chosen, checked and translated, using the Xenophon and Plato packs as the examples.
 
 ## 1. Scope
 
@@ -16,6 +16,8 @@ how the sentences are chosen, checked and translated, using the Xenophon pack as
   - **level 2, Independent reading, up to 98%:** one word in fifty is new, few enough to guess from context.
   - The thresholds follow reading research: Hu & Nation (2000); Laufer & Ravenhorst-Kalovski (2010).
   - For Xenophon, the core deck alone covers 90.2% of his words, level 1 reaches 95% and level 2 reaches 98.0%.
+  - Plato's pack covers the 36 works of the Thrasyllan canon, about 559,000 running words. The core covers 89.5%
+    of them.
 
 ## 2. The text and its analysis
 
@@ -36,9 +38,13 @@ A card is a grammatical sentence that makes sense on its own.
   they stand together. Units have 3 to 20 words.
 - **These units are left out,** by rules that work for any author:
   - an answer whose only verb is a parenthetical ἔφη, with the rest hanging on a verb left out («Πάνυ μὲν οὖν, ἔφη,
-    …»). When only ἐστί is left out, the answer stays;
-  - a subordinate clause with no main clause above it («Ὅτι, ἔφη, …»);
+    …»). When only ἐστί is left out, the answer stays. Plato's «ἦν δ᾽ ἐγώ» and «ἦ δ᾽ ὅς» count like ἔφη: the
+    analysis files their ἦν under εἰμί, so the miner reads it as ἠμί;
+  - a subordinate clause with no main clause above it («Ὅτι, ἔφη, …»). This includes a unit whose only finite
+    verbs are third-person subjunctives, unless the form shows that the analysis misread an indicative
+    (προσελαύνει);
   - a unit that starts after a cut («Ἔφη, …»), and reported speech with no verb of saying;
+  - a unit cut before its end, which ends in ἤ, καί, ἀλλά, ὥσπερ or οἷον;
   - a quotation cut in the middle;
   - a unit with a gap or a crux in the edition.
 - **δέ and μέν … δέ stay** («Ὁ δὲ Κῦρος …»). They belong to the author's sentences.
@@ -55,7 +61,9 @@ A card is a grammatical sentence that makes sense on its own.
     - 5 to 12 words, about 8 if possible;
     - no opening καί, ἀλλά, γάρ or οὖν that points back to a sentence the card doesn't show.
 - **Idioms** become items of their own only when their meaning cannot be worked out from their words: ἄλλως τε
-  καί, ὡς ἐπὶ τὸ πολύ, χάριν οἶδα.
+  καί, ὡς ἐπὶ τὸ πολύ, χάριν οἶδα; in Plato also ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά.
+  - A match may not cross punctuation, and an idiom may fix the case, number or gender of a word: πολλοῦ δεῖ
+    ("far from it") is an idiom, πολλῶν δεῖ is not.
 - **Spelling variants** count as one word:
   - -ττ- and -σσ-, -ρρ- and -ρσ-;
   - γιγν- and γιν-, ξυν- and συν-;
@@ -98,18 +106,28 @@ The review also:
   - `dlc::xen`;
   - `item::L_<lemma>` or `item::C_<idiom>`;
   - `level::1` or `level::2`;
-  - `flag::long` / `flag::hard`.
+  - `flag::long` / `flag::hard`;
+  - `also::<pack>::<level>` when another pack teaches the same item, e.g. `also::xen::1` on a Plato note.
 - **Note IDs** are a hash of the pack and the item. Rebuilding the pack keeps them stable, so updates import over
   the old version with your review history.
   - A note may move between the two levels when a pack is rebuilt. It keeps its ID, so importing the other level
     updates it in place.
+- **Packs in any order.** Every pack is mined against the core deck alone. So whichever author comes first, the
+  other's cards stay n+1 once the items it shares with the first are suspended (`tag:also::<pack>`): each word
+  a remaining card uses comes from the core, from the pack's own earlier cards, or from the first author.
+  - Item keys must mean the same in every pack, so the lemma corrections are shared by all packs.
+- **Updates keep cards.**
+  - The items of a released version are listed in `work/dlc/<pack>/released.txt`. The next version keeps them
+    even past its coverage target, so an update never takes away a card that is still correct.
+  - An item whose lemma is corrected keeps its old note ID through `work/dlc/<pack>/guid_keep.tsv`, so its review
+    history is kept.
 - **Audio:** the ElevenLabs voice of the core deck, in the modern pronunciation. The clip's file name is a hash of
   the sentence, as in the core.
 
 ## 7. Rebuilding a pack
 
-The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/glaux/xml/`) and Python with
-`requirements.txt`.
+The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/glaux/xml/` for Xenophon,
+`corpus/glaux_pl/xml/` for Plato) and Python with `requirements.txt`.
 
 ```bash
 .venv/bin/python work/dlc/core_known.py          # what the core deck teaches → work/tmp/core_known.pkl
@@ -126,3 +144,5 @@ work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.ts
 | `work/dlc/build_pack.py` | builds a level's apkg and its audio manifest; `AUDIO_EMBED=<clips folder>` puts the audio inside |
 | `work/dlc/xen/review_level1.tsv`, `review_level2.tsv` | the review: translation, gloss, entry, flag and note for each card |
 | `work/dlc/xen/exclude.tsv`, `idioms.tsv` | the rejected units; the idioms that may become items |
+| `work/dlc/xen/released.txt`, `guid_keep.tsv` | the items of the last release (kept by the next); renamed items' old keys |
+| `work/dlc/pl/…` | the same files for Plato (`work/dlc/pl/mine.sh`) |

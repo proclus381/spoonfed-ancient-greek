@@ -80,7 +80,7 @@ VARIANT = [('σσ', 'ττ'), ('ρσ', 'ρρ'), ('γιν', 'γιγν'), ('ξυν'
 
 def norm_lemma(lemma):
     """the treebank's lemma as the core spells it, or the treebank's own"""
-    l = nfc(re.sub(r'\d+$', '', lemma or '')).strip()
+    l = nfc(re.sub(r'\d+$', '', lemma or '')).strip().lstrip(';;·,.')   # «;τίς»: a tokenisation slip
     if l in CORE or l in EXTRA:
         return l
     b = bare(l)
@@ -114,13 +114,22 @@ def norm_lemma(lemma):
     return l
 
 
-ALIAS = {'ἀείρω': 'αἴρω', 'ἀνιόομαι': 'ἀνιάω', 'ἐπιλήθω': 'ἐπιλανθάνομαι', 'ἀπεράω': 'ἀπεῖπον', 'ἄατος': 'οὖς', 'ἐκπλήγνυμι': 'ἐκπλήσσω', 'ὁσόισπηρ': 'ὅσοσπερ', 'οἵαπερ': 'οἷόσπερ', 'σκοπάρχης': 'σκόπαρχος', 'περιλέγω': 'περιέπω', 'ἀείδω': 'ᾄδω', 'γνάθων': 'γνάθος', 'κατασκηνόω': 'κατασκηνάω', 'περιστρατοπεδεύω': 'περιστρατοπεδεύομαι', 'κνημός': 'κνήμη', 'ἀνιάομαι': 'ἀνιάω', 'πέλτης': 'πέλτη', 'σκηνάω': 'σκηνέω', 'ὑφάω': 'ὑφίημι', 'ἐλαία': 'ἐλάα', 'καλοκαγαθία': 'καλοκἀγαθία', 'ὕβριστος': 'ὑβριστής', 'διήκω': 'διίημι', 'μουντονευμ': 'Ὄνειον', 'δαπανόω': 'δαπανάω', 'ἁπλῶς': 'ἁπλόος', 'ἐπιμέλω': 'ἐπιμελέομαι', 'σκευόφορος': 'σκευοφόρος', 'πη': 'πῃ', 'μείς': 'μήν', 'κρατύς': 'κρείττων', 'ἐλαχύς': 'ἐλάχιστος', 'ἦκα': 'ἥκιστα', 'πρέσβυς': 'πρεσβύτερος',
+ALIAS = {'ἀείρω': 'αἴρω',
+         # Plato (2026-12-01)
+         'ἀπέχθομαι': 'ἀπεχθάνομαι', 'διανάω': 'διανοέομαι', 'παντοδαπής': 'παντοδαπός', 'ἐπιμιμνήσκομαι': 'ἐπιμιμνῄσκομαι', 'συνδέομαι': 'συνδέω', 'παιδοποιΐα': 'παιδοποιία', 'προσρέπω': 'προτρέπω', 'ἀγάζω': 'ἄγαμαι', 'ἱερεία': 'ἱέρεια', 'ἄσχημος': 'ἀσχήμων', 'πάλα': 'πάλη', 'διπλός': 'διπλόος', 'ἐρέω': 'ἔρομαι', 'πάρεργον': 'πάρεργος', 'σκυτότομος': 'σκυτοτόμος', 'καταχράω': 'καταχράομαι', 'διϊσχυρίζομαι': 'διισχυρίζομαι', 'ὅστε': 'ἅτε', 'τρίγων': 'τρίγωνος', 'τρίγωνον': 'τρίγωνος', 'ἄντομαι': 'ἐάν', 'καθά': 'καθάπερ', 'φάος': 'φῶς', 'πός': 'πότερος', 'νυνδί': 'νυνδή', 'διανοέω': 'διανοέομαι', 'διανοόω': 'διανοέομαι', 'ἐπαίω': 'ἐπαΐω', 'ἰσχίον': 'ἴσχιον', 'κατοράω': 'καθοράω', 'ἀμφιαμφισβητέω': 'ἀμφισβητέω', 'περιανέω': 'περαίνω', 'περιάνω': 'περαίνω', 'διαπεριάνω': 'διαπεραίνω', 'διείλω': 'διαιρέω', 'περιειστήκω': 'περιίστημι', 'ἀφετέος': 'ἀφίημι', 'ῥητέος': 'λέγω', 'διομολογητέος': 'διομολογέω', 'παραδεκτέος': 'παραδέχομαι', 'ἀπολογέω': 'ἀπολογέομαι', 'ἀναθετέω': 'ἀνατίθημι', 'μοῦσαι': 'μοῦσα', '’κεῖνος': 'ἐκεῖνος', '’κ́ες': 'ἐκεῖνος', 'ἀπάχθομαι': 'ἀπεχθάνομαι', 'ἀμῶς': 'ἁμῶς',
+         'ἀνιόομαι': 'ἀνιάω', 'ἐπιλήθω': 'ἐπιλανθάνομαι', 'ἀπεράω': 'ἀπεῖπον', 'ἄατος': 'οὖς', 'ἐκπλήγνυμι': 'ἐκπλήσσω', 'ὁσόισπηρ': 'ὅσοσπερ', 'οἵαπερ': 'οἷόσπερ', 'σκοπάρχης': 'σκόπαρχος', 'περιλέγω': 'περιέπω', 'ἀείδω': 'ᾄδω', 'γνάθων': 'γνάθος', 'κατασκηνόω': 'κατασκηνάω', 'περιστρατοπεδεύω': 'περιστρατοπεδεύομαι', 'κνημός': 'κνήμη', 'ἀνιάομαι': 'ἀνιάω', 'πέλτης': 'πέλτη', 'σκηνάω': 'σκηνέω', 'ὑφάω': 'ὑφίημι', 'ἐλαία': 'ἐλάα', 'καλοκαγαθία': 'καλοκἀγαθία', 'ὕβριστος': 'ὑβριστής', 'διήκω': 'διίημι', 'μουντονευμ': 'Ὄνειον', 'δαπανόω': 'δαπανάω', 'ἁπλῶς': 'ἁπλόος', 'ἐπιμέλω': 'ἐπιμελέομαι', 'σκευόφορος': 'σκευοφόρος', 'πη': 'πῃ', 'μείς': 'μήν', 'κρατύς': 'κρείττων', 'ἐλαχύς': 'ἐλάχιστος', 'ἦκα': 'ἥκιστα', 'πρέσβυς': 'πρεσβύτερος',
          'πύλη': 'πύλαι', 'ἵλαος': 'ἵλεως', 'κἄν': 'καί', 'σταθμόν': 'σταθμός', 'οἴομαι': 'οἶμαι', 'ἑαυτοῦ': 'ἑαυτόν', 'ἐμαυτοῦ': 'ἐμαυτόν', 'σεαυτοῦ': 'σεαυτόν', 'ἡμεῖς': 'ἐγώ',
          'ὑμεῖς': 'σύ'}
+KEEP = set()                                           # --keep FILE: items of a released version (one per line):
+for p in opt('--keep'):                                # they stay in the pack past the target, so an update never
+    for l in open(p, encoding='utf-8'):                # takes away a card that is still correct
+        if l.strip() and not l.startswith('#'):
+            k = nfc(l.strip())
+            KEEP.add(k if k.startswith('C:') else ALIAS.get(k, k))
 
 
 def is_name(lemma, tag):
-    return lemma[:1].isupper()
+    return lemma[:1].isupper() or lemma[:1].istitle()      # ᾍδης: ᾍ is a titlecase letter
 
 
 APOS = str.maketrans({'ʼ': '᾽', '’': '᾽', "'": '᾽', '᾿': '᾽'})
@@ -140,6 +149,10 @@ def load(path):
             d['lemma'] = norm_lemma(d.get('lemma', ''))
             d['postag'] = (d.get('postag') or '---------').ljust(9, '-')
             words.append(d)
+        for i, d in enumerate(words[:-2]):              # «ἦν δ᾽ ἐγώ», «ἦ δ᾽ ὅς»: ἠμί (GLAUx reads ἦν as εἰμί)
+            if d['form'] in ('ἦν', 'ἦ') and words[i + 1]['form'] == 'δ᾽' and \
+                    words[i + 2]['form'] in ('ἐγώ', 'ἐγὼ', 'ὅς', 'ὃς', 'ἥ', 'ἣ'):
+                d['lemma'] = d['lemma_raw'] = 'ἠμί'
         ref = ((words[0].get('div_section') or words[0].get('div_stephanus_section')) if words else '') \
               or s.get('subdoc') or s.get('id')            # Plato: the Stephanus section (327a)
         out.append((ref, words, os.path.basename(path)))
@@ -160,12 +173,17 @@ def core_reads(form):
     return _AL[form]
 
 
+CONTEXT_LEMMAS = {'ἠμί'}                           # ἦ / ἦν read as ἠμί only before δ᾽ ὅς / δ᾽ ἐγώ
+
+
 def known_tok(w, taught):
     if punct(w):
         return True
     l = w['lemma']
     if l in CORE or l in EXTRA or l in taught or is_name(l, w['postag']):
         return True
+    if l in CONTEXT_LEMMAS:                             # set by a context rule: the form alone would mislead
+        return False
     return any(a in CORE or a in taught for a in core_reads(w['form']))
 
 
@@ -174,19 +192,28 @@ def finite_main(w):
     return t[0] == 'v' and t[4] in 'isom' and w.get('relation', '') in ('PRED', 'PRED_CO')
 
 
+IND_ENDINGS = ('ει', 'ουσι', 'ουσιν', 'εται', 'ονται')   # 3rd-person endings a subjunctive never has
+
+
+def subjunctive(w):
+    """tagged subjunctive, and not an indicative form the tagger misread (προσελαύνει tagged v3sasa---)"""
+    b = ''.join(c for c in ud.normalize('NFD', w['form'].lower()) if not ud.combining(c))
+    return w['postag'][4] == 's' and not b.endswith(IND_ENDINGS)
+
+
 def raw_lemma(w):
     return nfc(re.sub(r'\d+$', '', w.get('lemma_raw') or w['lemma']))
 
 
 def idioms_in(words):
     """→ [(key, start, end)] of the idioms a word sequence contains (by the treebank's own lemmas)"""
-    ws = [w for w in words if not punct(w) and not w['form'].endswith('-')]
+    ws = [w for w in words if not w['form'].endswith('-')]     # punctuation kept: a match may not cross it
     L = [raw_lemma(w) for w in ws]
     out = []
 
     def fits(el, w, l):
-        lem, _, case = el.partition('@')
-        return l == lem and (not case or w['postag'][7] == case)
+        lem, _, cn = el.partition('@')                  # lemma@c, @cn, @cng: that case, number, gender ('-': any)
+        return not punct(w) and l == lem and all(ch == '-' or w['postag'][i] == ch for ch, i in zip(cn, (7, 2, 6)))
     for key, seqs in IDIOMS:
         for seq in seqs:
             for i in range(len(L) - len(seq) + 1):
@@ -218,26 +245,35 @@ def text_of(words):
         if f.startswith('-') and len(f) > 1:            # οὔ -τ᾽ → οὔτ᾽ (the treebank splits οὔτε, οὐδέ)
             out += f[1:]
             continue
-        if i and not re.match(r'^[.,;·:;·»”)]', f) and not out.endswith(('«', '“', '(')):
+        if f == '"':                                    # straight quotes: an opening one leans on the next word,
+            q = out.count('"') % 2                      # a closing one on the word before
+            out += (' "' if out and not q and not out.endswith(('«', '“', '(')) else '"')
+            continue
+        if i and not re.match(r'^[.,;·:;·»”)]', f) and not out.endswith(('«', '“', '(')) and \
+                not (out.endswith('"') and out.count('"') % 2):
             out += ' '
         out += f
     out = re.sub(r'\s+([,.;·:;])', r'\1', re.sub(r'\s{2,}', ' ', out))
     out = out.strip()                                   # a crasis split at the start leaves a space
+    out = re.sub(r'^[—–]\s*', '', out)                  # the dash some editions put at a change of speaker
+    out = re.sub(r',\s*([;;·.!])$', r'\1', out)          # «εἶναι,;»
     m = re.search(r'(\S+?)([.;·;!»”]*)$', out)         # a unit cut before the sentence's end: σκιὰς → σκιάς
     if m and '\u0300' in ud.normalize('NFD', m.group(1)):
         out = out[:m.start()] + ud.normalize('NFC', ud.normalize('NFD', m.group(1)).replace('\u0300', '\u0301')) + m.group(2)
-    if out:
-        first = out[0].upper()
-        out = (out[0].title() if len(first) > 1 else first) + out[1:]   # ᾐ → ᾘ, not ἨΙ
+    k = next((j for j, ch in enumerate(out) if ch.isalpha()), None)   # the first letter, after any opening quote
+    if k is not None:
+        first = out[k].upper()
+        out = out[:k] + (out[k].title() if len(first) > 1 else first) + out[k + 1:]   # ᾐ → ᾘ, not ἨΙ
     if not re.search(r'[.;;·!»”]$', out):
         out = out.rstrip(',') + '.'
     return out.replace(' ;', ';')
 
 
-SAID_CUT = re.compile(r'^(Ἔφη|Ἔφην|Φησί|Φησίν|Ἔφασαν|Ἦ δ᾽ ὅς),')   # the treebank's sentence starts after a cut
+SAID_CUT = re.compile(r'^(Ἔφη|Ἔφην|Φησί|Φησίν|Ἔφασαν|Ἦ δ᾽ ὅς|Ἦν δ᾽ ἐγώ),')   # the treebank's sentence starts after a cut
 REPORTED = re.compile(r'(^|, )(φάναι|εἰπεῖν)( [^ ,;·.]+){0,2},')     # «Ὁμολογῶ, φάναι τὸν Σωκράτην, …»: reported
 SUBORD = {'ὅτι', 'διότι', 'ἐπεί', 'ἐπειδή', 'ὅτε', 'ὁπότε', 'ὅταν', 'ὁπόταν', 'ἵνα', 'ὅπως', 'εἰ', 'ἐάν', 'ἤν',
-          'πρίν', 'ἕως', 'ἐπάν', 'ἐπειδάν', 'ἐπήν', 'ὅπου', 'μέχρι'}   # not ὅθεν: a relative connective
+          'πρίν', 'ἕως', 'ἐπάν', 'ἐπειδάν', 'ἐπήν', 'ὅπου', 'μέχρι', 'ἡνίκα', 'ὁπηνίκα'}   # not ὅθεν: a relative connective
+SAY = {'φημί', 'ἠμί'}                                  # verbs of saying used parenthetically (ἔφη, ἦν δ᾽ ἐγώ)
 DROPPED = collections.Counter()
 
 
@@ -261,9 +297,14 @@ def bad_unit(ws, all_ids):
             elided[h].append(w.get('relation') or '')
     content = [rs for rs in elided.values() if not (any(r.startswith('PNOM') for r in rs)
                                                     and not any(r.startswith('OBJ') for r in rs))]
-    if fin and all(w['lemma'] == 'φημί' for w in fin) and content:
+    if fin and all(w['lemma'] in SAY for w in fin) and (content or all(w['lemma'] == 'ἠμί' for w in fin)):
         return 'elliptic answer'      # only a parenthetical ἔφη; the rest hangs on an elided verb that is not ἐστί
     np = [w for w in ws if not punct(w)]
+    if np and np[-1]['form'] in ('ἤ', 'ἢ', 'καί', 'καὶ', 'ἀλλά', 'ἀλλὰ', 'ἀλλ᾽', 'ὥσπερ', 'οἷον'):
+        return 'cut or reported speech'               # cut before its end: «… διαφερόντως ἤ.»
+    mains = [w for w in ws if finite_main(w) and w['lemma'] not in SAY]
+    if mains and all(subjunctive(w) and w['postag'][1] == '3' for w in mains):
+        return 'subordinate clause alone'             # a 3rd-person subjunctive is never a main verb in Attic
     if np and np[0]['lemma'] in SUBORD:                 # opens with a subordinate clause: is a main clause above it?
         h = int(np[0].get('head') or 0)
         top = h if np[0].get('relation') == 'AuxC' else int((byid.get(h) or {}).get('head') or 0)
@@ -271,7 +312,7 @@ def bad_unit(ws, all_ids):
         while top in byid and top not in seen:
             seen.add(top)
             w = byid[top]
-            if w['postag'][0] == 'v' and w['lemma'] != 'φημί':
+            if w['postag'][0] == 'v' and w['lemma'] not in SAY:
                 return None
             top = int(w.get('head') or 0)
         return 'subordinate clause alone'
@@ -394,7 +435,9 @@ taught, cards, used, curve = set(), [], set(), []
 cov = core_cov
 while len(cards) < MAX:
     cands = [l for l, us in single.items() if us and l not in taught and FREQ[l] >= FLOOR]
-    if not cands or 100 * cov / tok_total >= TARGET:
+    if 100 * cov / tok_total >= TARGET:
+        cands = [l for l in cands if l in KEEP]        # past the target: only what a released version had
+    if not cands:
         break
     best_units = {l: min((UNITS[i] for i in single[l] if UNITS[i]['text'] not in used),
                          key=lambda u: (nfc(u['text']) not in PREFER.get(l, ()), score(u), abs(u['n'] - 8), u['text']),
@@ -416,8 +459,10 @@ while len(cards) < MAX:
     else:
         w = next(w for w in u['words'] if w['lemma'] == item or item in core_reads(w['form']))
         form, tag = w['form'], w['postag']
+    sp = collections.Counter(w.get('speaker') or '' for w in u['words'] if not punct(w)).most_common(1)
     cards.append(dict(item=item, freq=FREQ[item], ref=u['ref'], kind=u['kind'], text=u['text'], form=form,
-                      tag=tag, file=u['file'], score=round(score(u), 1), level=level))
+                      tag=tag, file=u['file'], score=round(score(u), 1), level=level,
+                      speaker=sp[0][0] if sp else ''))   # GLAUx's speaker: in a narrated dialogue, the narrator
     if len(cards) % 250 == 0:
         curve.append((len(cards), 100 * cov / tok_total))
     for i in by_lemma.get(item, ()):
@@ -427,11 +472,11 @@ while len(cards) < MAX:
     single.pop(item, None)
 
 with open(OUT + '.cards.tsv', 'w', encoding='utf-8') as fo:
-    fo.write('n\titem\tfreq\tref\tkind\tscore\tform\ttag\tgreek\tfile\tlevel\n')
+    fo.write('n\titem\tfreq\tref\tkind\tscore\tform\ttag\tgreek\tfile\tlevel\tspeaker\n')
     for i, c in enumerate(cards, 1):
-        fo.write('%d\t%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%d\n' % (i, c['item'], c['freq'], c['ref'], c['kind'],
-                                                                 c['score'], c['form'], c['tag'], c['text'], c['file'],
-                                                                 c['level']))
+        fo.write('%d\t%s\t%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%d\t%s\n' % (i, c['item'], c['freq'], c['ref'], c['kind'],
+                                                                     c['score'], c['form'], c['tag'], c['text'],
+                                                                     c['file'], c['level'], c['speaker']))
 TOKS = []
 for p in FREQ_FILES:
     for ref, words, fn in load(p):
