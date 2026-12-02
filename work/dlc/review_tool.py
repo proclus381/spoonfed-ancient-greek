@@ -47,8 +47,9 @@ if cmd == 'show':
             if (c['item'], nfc(c['greek'])) in by_key:
                 continue
             known = by_item.get(c['item'])
-            print('%s [%s|%s|%s] %s %s %s%s' % (c['n'], c['item'], c['form'], c['tag'], os.path.splitext(c['file'])[0][-3:],
-                                              c['ref'], c['greek'], ('   P: %s = %s' % known) if known else ''))
+            print('%s [%s|%s|%s] %s %s %s%s%s' % (c['n'], c['item'], c['form'], c['tag'], os.path.splitext(c['file'])[0][-3:],
+                                                c['ref'], c['greek'], ('   P: %s = %s' % known) if known else '',
+                                                ('  || ' + c['forms']) if c.get('forms') else ''))   # Homer: epic needs
 elif cmd == 'merge':
     batch = rows(sys.argv[3])
     byn = {c['n']: c for c in cards}

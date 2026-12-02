@@ -1,4 +1,4 @@
-# items of dlc-xenophon-1.1 (2026-12-02): mine.sh passes them as --keep, so a later version keeps their cards
+# items of dlc-xenophon-1.2 (2026-12-02; the same as 1.1): mine.sh passes them as --keep, so a later version keeps their cards
 πάλιν
 μά
 ἀντί

@@ -2,7 +2,7 @@
 
 An expansion pack is a deck of an author's own sentences. Each sentence brings exactly one new word or idiom, and
 everything else in it is already known from the core deck or from earlier cards of the pack. This page explains
-how the sentences are chosen, checked and translated, using the Xenophon and Plato packs as the examples.
+how the sentences are chosen, checked and translated, using the Xenophon, Plato and Homer packs as the examples.
 
 ## 1. Scope
 
@@ -18,6 +18,8 @@ how the sentences are chosen, checked and translated, using the Xenophon and Pla
   - For Xenophon, the core deck alone covers 90.2% of his words, level 1 reaches 95% and level 2 reaches 98.0%.
   - Plato's pack covers the 36 works of the Thrasyllan canon, about 559,000 running words. The core covers 89.5%
     of them.
+  - Homer's pack covers the *Iliad* and the *Odyssey*, about 187,000 running words. The core covers only 62% of
+    them, because Homer's forms are not Attic (§4, *Homer's forms*).
 
 ## 2. The text and its analysis
 
@@ -28,6 +30,8 @@ how the sentences are chosen, checked and translated, using the Xenophon and Pla
     treebank, GLAUx uses that.
   - That is why every card is still read by hand (§5).
   - The same method works for any author in GLAUx. Nothing depends on hand-made treebanks of a few works.
+  - For Homer, GLAUx's analysis is the hand-made Perseus Ancient Greek Dependency Treebank. References are to book
+    and line (Hom. *Il.* 17.471), and a card shows Homer's line breaks.
 
 ## 3. Which sentences may become cards
 
@@ -44,9 +48,15 @@ A card is a grammatical sentence that makes sense on its own.
     verbs are third-person subjunctives, unless the form shows that the analysis misread an indicative
     (προσελαύνει);
   - a unit that starts after a cut («Ἔφη, …»), and reported speech with no verb of saying;
-  - a unit cut before its end, which ends in ἤ, καί, ἀλλά, ὥσπερ or οἷον;
-  - a quotation cut in the middle;
-  - a unit with a gap or a crux in the edition.
+  - a unit that starts with an unaccented enclitic or a postpositive particle: μέν, γάρ, οὖν, δέ, and in Homer
+    νυ, ῥα, ἄρ(α), κε(ν);
+  - a unit cut before its end, which ends in ἤ, καί, ἀλλά, ὥσπερ or οἷον, or in a subordinating conjunction such as
+    ἐπεί, ὅτε, ὄφρα, ἵνα, εἰ or ἠΰτε;
+  - a quotation cut in the middle. A lone quotation mark at the edge of a unit is dropped instead, because Homer's
+    speeches run over many sentences;
+  - a unit with a gap, a crux or an athetised word in the edition.
+- **Names:** a capitalised word inside a sentence is a name, whatever its lemma in the analysis (Ξάνθε is the
+  horse, not ξανθός).
 - **δέ and μέν … δέ stay** («Ὁ δὲ Κῦρος …»). They belong to the author's sentences.
 - **Several cards may share a sentence,** because each card's cloze blanks a different word.
 
@@ -64,6 +74,18 @@ A card is a grammatical sentence that makes sense on its own.
   καί, ὡς ἐπὶ τὸ πολύ, χάριν οἶδα; in Plato also ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά.
   - A match may not cross punctuation, and an idiom may fix the case, number or gender of a word: πολλοῦ δεῖ
     ("far from it") is an idiom, πολλῶν δεῖ is not.
+- **Homer's forms.** The core deck is Attic, so a Homeric form counts as known only if it is Attic too. Otherwise
+  the pack teaches it:
+  - **A form is Attic** when the core's own analyser reads it, or Xenophon's works or the Attic treebanks use it as
+    the same word in the same cell, or the review has listed it (`work/dlc/hom/attic_forms.tsv`).
+  - **Otherwise the miner turns the form back into an Attic one,** one or two steps at a time: add the augment,
+    contract, -οιο → -ου, η → ᾱ, -εσσι → -σι, -μεν(αι) → -ειν, -σσ- → -σ-, -ῆος → -έως, and so on. Each step is a
+    feature, and each feature is an item of its own, taught once: `F:epic.οιο`, `F:epic.no-augment` and 16 more.
+  - **When no step explains it,** the form is one of its word's own epic forms, and the card teaches them as one
+    item: `E:ἄν` for κε(ν), `E:ναῦς` for νηός, `E:πόλις` for πτόλις. Its hint says "(epic forms)", and the entry
+    starts from the Attic word.
+  - **New words** need only the features their ending shows plainly (-οιο, -φι, -εσσι, -μεν(αι), -οιιν).
+  - **Elided forms** are tried with each vowel they may have lost.
 - **Spelling variants** count as one word:
   - -ττ- and -σσ-, -ρρ- and -ρσ-;
   - γιγν- and γιν-, ξυν- and συν-;
@@ -93,6 +115,8 @@ The review also:
     instead of οὖς.
   - Others were two spellings of one word.
   - A word that turned out to be a core word leaves the pack.
+  - For Homer, `work/dlc/hom/lemma_fix.tsv` corrects single forms (πυρόν is πυρός "wheat", not πῦρ), so the
+    sentence stays usable.
 
 ## 6. The cards in Anki
 
@@ -103,11 +127,12 @@ The review also:
   - the English of the sentence.
   - A hint never contains the answer.
 - **Tags:**
-  - `dlc::xen`;
-  - `item::L_<lemma>` or `item::C_<idiom>`;
+  - `dlc::xen`, `dlc::pl` or `dlc::hom`;
+  - `item::L_<lemma>`, `item::C_<idiom>`, and for Homer `item::F_<feature>` or `item::E_<lemma>`;
   - `level::1` or `level::2`;
   - `flag::long` / `flag::hard`;
-  - `also::<pack>::<level>` when another pack teaches the same item, e.g. `also::xen::1` on a Plato note.
+  - `also::<pack>::<level>` when another pack teaches the same item, e.g. `also::xen::1` on a Plato note or
+    `also::hom::2` on a Xenophon note.
 - **Note IDs** are a hash of the pack and the item. Rebuilding the pack keeps them stable, so updates import over
   the old version with your review history.
   - A note may move between the two levels when a pack is rebuilt. It keeps its ID, so importing the other level
@@ -127,7 +152,7 @@ The review also:
 ## 7. Rebuilding a pack
 
 The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/glaux/xml/` for Xenophon,
-`corpus/glaux_pl/xml/` for Plato) and Python with `requirements.txt`.
+`corpus/glaux_pl/xml/` for Plato, `corpus/glaux_hom/xml/` for Homer) and Python with `requirements.txt`.
 
 ```bash
 .venv/bin/python work/dlc/core_known.py          # what the core deck teaches → work/tmp/core_known.pkl
@@ -146,3 +171,4 @@ work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.ts
 | `work/dlc/xen/exclude.tsv`, `idioms.tsv` | the rejected units; the idioms that may become items |
 | `work/dlc/xen/released.txt`, `guid_keep.tsv` | the items of the last release (kept by the next); renamed items' old keys |
 | `work/dlc/pl/…` | the same files for Plato (`work/dlc/pl/mine.sh`) |
+| `work/dlc/hom/…` | the same files for Homer (`work/dlc/hom/mine.sh`), plus `attic_forms.tsv` and `lemma_fix.tsv` |

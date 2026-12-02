@@ -5,7 +5,7 @@ each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
 <p align="center">Free · 4,833 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
-<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words: Xenophon and Plato.</p>
+<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words: Xenophon, Plato and Homer.</p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -175,8 +175,8 @@ reading that author in the original.
 
 - **The author's own words.** Every sentence is one the author wrote, taken from the standard edition. None is
   composed.
-- **Still purely n+1.** Each sentence brings one new word or idiom of that author. Everything else in it comes from
-  the core deck or from earlier cards of the same pack.
+- **Still purely n+1.** Each sentence brings one new word or idiom of that author (in Homer, also an epic form or
+  ending). Everything else in it comes from the core deck or from earlier cards of the same pack.
   - So **start a pack when you have finished the core deck.** It assumes all 32 chapters.
 - **Packs in any order.** Every pack is built on the core deck alone, so you can start with Plato and do Xenophon
   after, or the other way round (see *Doing more than one pack*).
@@ -209,8 +209,11 @@ All 14 works: *Anabasis*, *Cyropaedia*, *Hellenica*, *Memorabilia*, *Oeconomicus
 
 | Pack | Sentences | Cards | Download |
 |---|---|---|---|
-| Xenophon 1 · Guided reading (95%) | 462 | 924 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.1/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
-| Xenophon 2 · Independent reading (98%) | 1,672 | 3,344 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.1/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
+| Xenophon 1 · Guided reading (95%) | 462 | 924 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.2/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
+| Xenophon 2 · Independent reading (98%) | 1,672 | 3,344 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.2/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
+
+**Version 1.2** adds the `also::hom` tags for the Homer pack; nothing else changes. Like every update, it imports
+over the old version and keeps your review history.
 
 **Version 1.1** imports over 1.0 and keeps your review history. It fixes a few lemmas and replaces one sentence
 that was a fragment. Three notes of 1.0 are no longer in the pack: *φάος* and *κατοράω*, whose words the core deck
@@ -225,12 +228,33 @@ included. The dialogues that may not be Plato's are in too: *Alcibiades II*, *Hi
 
 | Pack | Sentences | Cards | Download |
 |---|---|---|---|
-| Plato 1 · Guided reading (95%) | 387 | 774 | [`…Plato_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.0/Spoonfed_Ancient_Greek_DLC_Plato_1_Guided_reading.apkg) |
-| Plato 2 · Independent reading (98%) | 1,661 | 3,322 | [`…Plato_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.0/Spoonfed_Ancient_Greek_DLC_Plato_2_Independent_reading.apkg) |
+| Plato 1 · Guided reading (95%) | 387 | 774 | [`…Plato_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.1/Spoonfed_Ancient_Greek_DLC_Plato_1_Guided_reading.apkg) |
+| Plato 2 · Independent reading (98%) | 1,661 | 3,322 | [`…Plato_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.1/Spoonfed_Ancient_Greek_DLC_Plato_2_Independent_reading.apkg) |
 
 Plato's dialogue brings its own idioms, each a card of its own: ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά, πολλοῦ δεῖ
 and others. Many replies only make sense with the question before them: those cards carry `flag::hard` and their
 note says who speaks and about what.
+
+**Version 1.1** adds the `also::hom` tags for the Homer pack; nothing else changes. It imports over 1.0 and keeps
+your review history.
+
+### Homer
+
+The *Iliad* and the *Odyssey*, all 48 books. References are to book and line (Hom. *Il.* 17.471), and a sentence
+that runs over several lines keeps Homer's line breaks.
+
+| Pack | Sentences | Cards | Download |
+|---|---|---|---|
+| Homer 1 · Guided reading (95%) | 1,849 | 3,698 | [`…Homer_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.0/Spoonfed_Ancient_Greek_DLC_Homer_1_Guided_reading.apkg) |
+| Homer 2 · Independent reading (98%) | 1,648 | 3,296 | [`…Homer_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.0/Spoonfed_Ancient_Greek_DLC_Homer_2_Independent_reading.apkg) |
+
+The core deck is Attic, and the core alone covers only 62% of Homer's words. So the pack teaches what is epic, one
+thing per card:
+
+- **18 epic features** as cards of their own: -οιο, -φι(ν), -εσσι, -μεν(αι), -άων, -ηος, η for ᾱ, the
+  unaugmented past and more.
+- **The epic forms of about 320 words you already know,** such as κε(ν) for ἄν, νηός for νεώς and πτόλις for
+  πόλις. Their hint says "(epic forms)", and the dictionary entry starts from the Attic word.
 
 ### Installing a pack
 
@@ -241,9 +265,10 @@ note says who speaks and about what.
 
 ### Doing more than one pack
 
-Authors share words: about three quarters of Plato's level 1 is also in Xenophon's packs. Every note whose word
-another pack also teaches is tagged with that pack and its level: `also::xen::1`, `also::xen::2`, `also::pl::1`,
-`also::pl::2`.
+Authors share words: about three quarters of Plato's level 1 is also in Xenophon's packs. Homer shares less with
+the prose authors, but a few hundred of his words are in their packs too. Every note whose word another pack also
+teaches is tagged with that pack and its level: `also::xen::1`, `also::xen::2`, `also::pl::1`, `also::pl::2`,
+`also::hom::1`, `also::hom::2`.
 
 When you have finished one author and start another, suspend what you already know. In the Browse window, search
 for example
@@ -252,7 +277,8 @@ for example
 deck:"Spoonfed Ancient Greek DLC::Plato*" tag:also::xen
 ```
 
-then select all and suspend (Cards → Toggle Suspend). `tag:also::xen` finds what either Xenophon level teaches;
+then select all and suspend (Cards → Toggle Suspend). After two authors, search for both: `(tag:also::xen OR
+tag:also::pl)`. `tag:also::xen` finds what either Xenophon level teaches;
 `tag:also::xen::1` finds only what its level 1 teaches, if that is as far as you went. The cards that remain are
 still purely n+1: every word they use comes from the core, from the pack's own earlier cards, or from the author
 you did first.
@@ -260,7 +286,7 @@ you did first.
 The method (how sentences are chosen, checked and translated) is in
 [docs/EXPANSIONS.md](docs/EXPANSIONS.md).
 
-**Next:** Homer, then Herodotus.
+**Next:** Herodotus.
 
 ## Pronunciation
 
@@ -337,5 +363,6 @@ clip's file name and the text it reads. The released apkg has the clips inside.
   - **Expansion packs:** CC BY-SA 4.0. Their Greek is the Perseus Digital Library's text of the author
     (CC BY-SA 4.0), as lemmatised and parsed in the GLAUx corpus (A. Keersmaekers, KU Leuven,
     [github.com/alekkeersmaekers/glaux](https://github.com/alekkeersmaekers/glaux), CC BY-SA 4.0). Its ShareAlike
-    terms carry over to the packs: their translations, glosses, notes and audio are under the same licence.
+    terms carry over to the packs: their translations, glosses, notes and audio are under the same licence. For
+    Homer, GLAUx's analysis is the Perseus Ancient Greek Dependency Treebank (G. Celano, G. Crane and others).
 - **Not affiliated** with the publishers of *Athenaze* or *Meletemata*.

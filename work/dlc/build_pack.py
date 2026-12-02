@@ -75,7 +75,7 @@ if LEVEL:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s %d · %s (%d%%)' % (AUTHOR, LEVEL, lname, lpct)
 else:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s' % AUTHOR
-ABBR = {'xen': 'Xen. An.', 'pl': 'Pl.'}
+ABBR = {'xen': 'Xen. An.', 'pl': 'Pl.', 'hom': 'Hom.'}
 PLATO = ['Euthphr.', 'Ap.', 'Cri.', 'Phd.', 'Cra.', 'Tht.', 'Soph.', 'Plt.', 'Prm.', 'Phlb.', 'Symp.', 'Phdr.', 'Alc. 1', 'Alc. 2', 'Hipparch.', 'Amat.', 'Thg.', 'Chrm.', 'La.', 'Lys.', 'Euthd.', 'Prt.', 'Grg.', 'Men.', 'Hp. mai.', 'Hp. mi.', 'Ion', 'Menex.', 'Clit.', 'Rep.', 'Ti.', 'Criti.', 'Min.', 'Leg.', 'Epin.', 'Ep.']
 WORKS_PL = {'0059-%03d' % (i + 1): 'Pl. ' + w for i, w in enumerate(PLATO)}   # Stephanus refs: Pl. Rep. 431e
 WORKS = {'0032-001': 'Xen. Hell.', '0032-002': 'Xen. Mem.', '0032-003': 'Xen. Oec.', '0032-004': 'Xen. Symp.',
@@ -83,6 +83,7 @@ WORKS = {'0032-001': 'Xen. Hell.', '0032-002': 'Xen. Mem.', '0032-003': 'Xen. Oe
          '0032-009': 'Xen. Ages.', '0032-010': 'Xen. Lac.', '0032-011': 'Xen. Vect.', '0032-012': 'Xen. Eq. Mag.',
          '0032-013': 'Xen. Eq.', '0032-014': 'Xen. Cyn.'}
 WORKS.update(WORKS_PL)
+WORKS.update({'0012-001': 'Hom. Il.', '0012-002': 'Hom. Od.'})              # book.line: Hom. Il. 1.1
 
 # ------------------------------------------------------------------ grammar of a form, for the hint
 TENSE = {'p': 'present', 'i': 'imperfect', 'a': 'aorist', 'f': 'future', 'r': 'perfect', 'l': 'pluperfect',
@@ -107,7 +108,7 @@ def tag_label(tag):
                                                                              GEN.get(gen, '')) if x)) if x)
         rest = ' '.join(x for x in (TENSE.get(tense, ''), MOOD.get(mood, ''), VOICE.get(voice, '')) if x)
         return '%s — %s' % (PERS.get(pers + num, ''), rest) if pers + num in PERS else rest
-    if pos in 'napm' and case in CASE:
+    if pos in 'napml' and case in CASE:              # l: the article (epic τοί, ταί)
         g = GEN.get(gen, '') if pos != 'n' else ''
         d = {'c': ', comparative', 's': ', superlative'}.get(deg, '')
         return ' '.join(x for x in (CASE[case], NUM.get(num, ''), g) if x) + d
@@ -189,7 +190,10 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     if m:
         tag = m.group(1)
     greek = nfc(c['greek'])
-    hl, blank, ans = (mark(greek, c['form'], k) for k in ('hl', 'blank', 'ans'))
+    shown = nfc(c.get('verse') or '') or greek            # verse: a line break where each verse line ends (Homer)
+    hl, blank, ans = (mark(shown, c['form'], k) for k in ('hl', 'blank', 'ans'))
+    if hl is not None and shown != greek:
+        hl, blank, ans = (x.replace(' ¦ ', '<br>').replace(' ¦', '<br>') for x in (hl, blank, ans))
     if hl is None:
         missing.append(n)
         continue
@@ -204,7 +208,7 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     notes_f = html.escape(re.sub(r'^tag fix: [^()]*\([a-z][\w-]{8}\)(; )?', '', rv.get('note', '')))   # the fix is for the hint only
     work = os.path.splitext(c.get('file', ''))[0]
     ref = '%s %s' % (WORKS.get(work) or ABBR.get(PACK, PACK), c['ref'])
-    key = c['item'] if c['item'].startswith('C:') else 'L:' + c['item']
+    key = c['item'] if c['item'][:2] in ('C:', 'F:', 'E:', 'X:') else 'L:' + c['item']   # F: feature, E: a word's epic forms
     item = key.replace(':', '_', 1).replace(' ', '_')
     tags = ['dlc::' + PACK, 'item::' + item] + (['flag::' + rv['flag']] if rv.get('flag') and rv['flag'] != 'ok' else [])
     tags += ['also::%s::%s' % (o, OTHER[o][c['item']]) for o in sorted(OTHER) if c['item'] in OTHER[o]]   # §3.3
