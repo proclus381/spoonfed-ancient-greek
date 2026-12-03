@@ -2,7 +2,7 @@
 """Build the companion deck (original sentences, Athenaze I syllabus order).
     python3 build.py              → out/Athenaze_Companion.apkg  (+ out/preview.html, out/cards.tsv)
 Cards come from sentences/chNN.txt in chapter order; check2.py works out what is new on each card."""
-import glob, hashlib, html, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, zipfile
+import glob, hashlib, html, json, os, re, shutil, sqlite3, sys, tempfile, zipfile
 import unicodedata as ud
 import genanki
 import check2 as K
@@ -15,7 +15,6 @@ FONTS = os.path.join(ROOT, 'fonts')
 
 DECK_NAME = 'Spoonfed Ancient Greek'
 DECK_ID = 1846207501
-RATE = 135
 
 # ------------------------------------------------------------------ cards
 PATHS = sorted(glob.glob(os.path.join(ROOT, 'sentences', 'ch[0-9][0-9].txt')))
@@ -689,33 +688,9 @@ def split_end(tok, n):
 
 
 # ------------------------------------------------------------------ media
-GREEK_RX = re.compile('[Ͱ-Ͽἀ-῿]')
-
-
-def tts_text(s):
-    s = re.sub(r'<[^>]+>', '', s)
-    for a, b in (('«', ''), ('»', ''), ('“', ''), ('”', ''), ('·', ','), ('·', ','), (';', '?'), (';', '?'),
-                 ('—', ','), ('–', ','), ('᾽', ''), ("'", ''), ('’', '')):
-        s = s.replace(a, b)
-    return s.replace('ζ', 'δζ').replace('Ζ', 'Δζ')
-
-
-def phonemes(text):
-    out = ''
-    for part in re.split(r'([,.;?!]+)', text):
-        if GREEK_RX.search(part):
-            x = subprocess.run(['espeak-ng', '-v', 'grc', '-q', '-x', part], capture_output=True,
-                               text=True, check=True).stdout
-            x = ' '.join(x.split()).replace('e:', 'eI')
-            out += f'[[{x}]]'
-        else:
-            out += part + ' '
-    return out
-
-
 CLOZE2 = os.environ.get('CLOZE2', '0') == '1'      # Cloze 2 off by default (user's decision 2026-11-24); CLOZE2=1 brings it back
-AUDIO_MODE = os.environ.get('AUDIO_MODE', 'espeak')   # 'ext': human-voice files made outside (ai33 kit)
-# AUDIO_EMBED=DIR (with AUDIO_MODE=ext): put the clips from DIR (audio_kit/audio) into the package, as the release
+# Audio: the human-voice clips made outside (the ai33 kit in audio_kit/), named by a hash of the text.
+# AUDIO_EMBED=DIR: put the clips from DIR (audio_kit/audio) into the package, as the release
 # Spoonfed_Ancient_Greek.apkg has them; every clip must be there
 AUDIO_EMBED = os.environ.get('AUDIO_EMBED', '')
 EXT_MANIFEST = {}
@@ -729,20 +704,8 @@ def audio_ext(gr):
     return fn
 
 
-def audio(gr, rate=RATE):
-    if AUDIO_MODE == 'ext':
-        return audio_ext(gr)
-    t = tts_text(gr)
-    h = hashlib.sha1(f'v2|{t}|{rate}'.encode()).hexdigest()[:12]
-    fn = f'athc_{h}.mp3'
-    path = os.path.join(MEDIA, fn)
-    if not os.path.exists(path):
-        wav = path[:-4] + '.wav'
-        subprocess.run(['espeak-ng', '-v', 'grc', '-s', str(rate), '-g', '4', '-w', wav, phonemes(t)], check=True)
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-af', 'loudnorm=I=-18:TP=-2',
-                        '-ar', '24000', '-ac', '1', '-b:a', '48k', path], check=True)
-        os.remove(wav)
-    return fn
+def audio(gr):
+    return audio_ext(gr)
 
 
 for f in ('Regular', 'Bold', 'Italic'):
@@ -1148,12 +1111,11 @@ def preview(path):
 
 if __name__ == '__main__':
     last = CARDS[-1]['chapter']
-    name = 'Athenaze_Companion_ch01-%02d%s.apkg' % (last, '_humanvoice' if AUDIO_MODE == 'ext' else '')
+    name = 'Athenaze_Companion_ch01-%02d_humanvoice.apkg' % last
     if AUDIO_EMBED:
         name = 'Spoonfed_Ancient_Greek.apkg'
     for f in os.listdir(OUT):
-        if f.endswith('.apkg') and f != 'Spoonfed_Ancient_Greek.apkg' and not AUDIO_EMBED and \
-                (('_humanvoice' in f) == (AUDIO_MODE == 'ext')):
+        if f.endswith('.apkg') and f.startswith('Athenaze_Companion_') and not AUDIO_EMBED:
             os.remove(os.path.join(OUT, f))
     n_cards = write_pkg(os.path.join(OUT, name))
     preview(os.path.join(OUT, 'preview.html'))

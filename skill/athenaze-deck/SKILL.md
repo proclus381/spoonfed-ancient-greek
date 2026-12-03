@@ -82,7 +82,7 @@ Problem lines end with `<-- 2 NEW`, `nothing new`, `unknown form …`, `too earl
 
 **Build:**
 
-    cd project && AUDIO_MODE=ext ../.venv/bin/python build.py   # the deck with the ElevenLabs clip names
+    cd project && ../.venv/bin/python build.py   # the deck with the ElevenLabs clip names
 
 The clips (`athv_*.mp3`) are not in the repository. `project/out/audio_manifest.tsv` lists each clip and its
 text.

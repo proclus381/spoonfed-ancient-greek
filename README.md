@@ -345,7 +345,7 @@ The scripts that built and checked the deck are included.
 | `project/check2.py` | the n+1 checker. For every card it lists the items it brings and any problems: two new items, nothing new, unknown forms, items before their chapter. `tools/chk.sh` runs it on the whole deck. |
 | `project/schemes.py` | sorts each noun, adjective and participle into its inflection scheme (Smyth §), so that the checker keys every cell |
 | `project/morph.py`, `morph2.py`, `parts.py` | the paradigm generator the checker analyses forms with |
-| `project/build.py` | builds the apkg (genanki); `AUDIO_MODE=ext AUDIO_EMBED=<clips folder>` puts the audio inside |
+| `project/build.py` | builds the apkg (genanki); `AUDIO_EMBED=<clips folder>` puts the audio inside |
 | `tools/deck_edit.py` | edits the deck safely: INSERT, REPLACE (keeps the note's ID), MOVE, EXTRAS (hints), DELETE |
 | `tools/guid_check.py`, `tools/regress_notes.py`, `tools/items_dump.py` | note-ID safety and per-note regression |
 | `work/phase3/paradigms/catalog.py` | every grammatical cell the syllabus can produce, and whether a card teaches it |
@@ -360,7 +360,7 @@ The scripts that built and checked the deck are included.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 tools/chk.sh                                     # the checker: 0 problems is the target
-cd project && AUDIO_MODE=ext ../.venv/bin/python build.py   # → out/Athenaze_Companion_ch01-32_humanvoice.apkg
+cd project && ../.venv/bin/python build.py   # → out/Athenaze_Companion_ch01-32_humanvoice.apkg
 ```
 
 The built apkg refers to the clips (`athv_*.mp3`) but does not contain them. `out/audio_manifest.tsv` lists each
