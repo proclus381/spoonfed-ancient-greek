@@ -1,6 +1,10 @@
 """Build a DLC pack (apkg) from the mined cards and their review (docs/DLC_PLAN.md §3.4).
 
-usage: .venv/bin/python work/dlc/build_pack.py PACK "Author" CARDS.tsv REVIEW.tsv [REVIEW.tsv ...] OUT_DIR [--max N]
+usage: .venv/bin/python work/dlc/build_pack.py PACK "Author" CARDS.tsv REVIEW.tsv [REVIEW.tsv ...] OUT_DIR
+           [--level N | --both] [--max N]
+  --level N: one level's apkg (…_<Author>_1_Guided_reading.apkg), its deck "DLC::<Author> 1 · Guided reading (95%)".
+  --both: one apkg for the pack (…_<Author>.apkg), the levels as subdecks: "DLC::<Author>::1 · Guided reading (95%)"
+          and "DLC::<Author>::2 · Independent reading (98%)", under a parent deck "DLC::<Author>".
   CARDS.tsv: work/dlc/mine.py output (n, item, freq, ref, kind, score, form, tag, greek)
   REVIEW.tsv: n, english, gloss, entry, flag, note (only cards with a review row are built)
   Optional TAGFIX.tsv in the review: a note "tag fix: … (v3piia)" sets the form's tag.
@@ -37,6 +41,7 @@ PACK, AUTHOR, CARDS = args[0], args[1], args[2]
 REVIEWS, OUT = args[3:-1], args[-1]
 MAX = int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 10 ** 6
 LEVEL = int(sys.argv[sys.argv.index('--level') + 1]) if '--level' in sys.argv else 0
+BOTH = '--both' in sys.argv                            # one apkg, the levels as subdecks (2026-12-03)
 # the levels of every pack, by the share of the author's words a reader then knows (docs/DLC_PLAN.md §14)
 LEVEL_NAME = {1: ('Guided reading', 95), 2: ('Independent reading', 98)}
 os.makedirs(OUT, exist_ok=True)
@@ -47,26 +52,20 @@ src = open(os.path.join(ROOT, 'project', 'build.py'), encoding='utf-8').read()
 tree = ast.parse(src)
 consts = {}
 for node in tree.body:
-    if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], 'id', '') in ('CSS', 'BACK_INFO'):
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], 'id', '') in ('CSS', 'BACK_INFO', 'UNUSED'):
         consts[node.targets[0].id] = ast.literal_eval(node.value)
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], 'id', '') == 'FIELDS':
+        FIELDS_NODE = node.value                         # the core's fields and their editor settings
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], 'id', '') == 'MODEL':
+        TEMPLATES_NODE = next(k.value for k in node.value.keywords if k.arg == 'templates')   # the core's templates
 CSS, BACK_INFO = consts['CSS'], consts['BACK_INFO']
+FIELDS = eval(compile(ast.Expression(FIELDS_NODE), 'build.py', 'eval'), {'UNUSED': consts['UNUSED']})
+TEMPLATES = eval(compile(ast.Expression(TEMPLATES_NODE), 'build.py', 'eval'), {'BACK_INFO': BACK_INFO})
 MODEL = genanki.Model(
     1846207541, 'Spoonfed Ancient Greek',
-    fields=[{'name': n} for n in ['Order', 'Greek', 'Audio', 'English', 'New', 'Notes',
-                                  'Cloze', 'ClozeAnswer', 'ClozeHint', 'Cloze2', 'Cloze2Answer', 'Cloze2Hint',
-                                  'Source', 'Chapter', 'TTS']],
-    templates=[
-        {'name': '1 Listening',
-         'qfmt': '<div class="listen">LISTEN</div>{{Audio}}',
-         'afmt': '{{Audio}}<hr id="answer"><div class="gr big">{{Greek}}</div>' + BACK_INFO},
-        {'name': '2 Cloze',
-         'qfmt': '<div class="gr big">{{Cloze}}</div>{{#ClozeHint}}<div class="ehint">{{ClozeHint}}</div>{{/ClozeHint}}',
-         'afmt': '<div class="gr big">{{ClozeAnswer}}</div><hr id="answer">{{Audio}}' + BACK_INFO},
-        {'name': '3 Cloze 2',
-         'qfmt': '{{#Cloze2}}<div class="gr big">{{Cloze2}}</div>'
-                 '{{#Cloze2Hint}}<div class="ehint">{{Cloze2Hint}}</div>{{/Cloze2Hint}}{{/Cloze2}}',
-         'afmt': '<div class="gr big">{{Cloze2Answer}}</div><hr id="answer">{{Audio}}' + BACK_INFO},
-    ], css=CSS, sort_field_index=0)
+    fields=[dict(f) for f in FIELDS],                    # the core's own, settings included
+    templates=[dict(t) for t in TEMPLATES],              # read from build.py, so they never drift apart
+    css=CSS, sort_field_index=0)
 assert "1846207541, 'Spoonfed Ancient Greek'," in src, 'the core note type changed: update build_pack.py'
 
 DECK_IDS = {'xen': 1846207610, 'pl': 1846207620, 'hdt': 1846207630, 'hom': 1846207640}
@@ -75,6 +74,7 @@ if LEVEL:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s %d · %s (%d%%)' % (AUTHOR, LEVEL, lname, lpct)
 else:
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s' % AUTHOR
+SUBDECK = {lv: 'Spoonfed Ancient Greek DLC::%s::%d · %s (%d%%)' % (AUTHOR, lv, nm, pc) for lv, (nm, pc) in LEVEL_NAME.items()}
 ABBR = {'xen': 'Xen. An.', 'pl': 'Pl.', 'hom': 'Hom.'}
 PLATO = ['Euthphr.', 'Ap.', 'Cri.', 'Phd.', 'Cra.', 'Tht.', 'Soph.', 'Plt.', 'Prm.', 'Phlb.', 'Symp.', 'Phdr.', 'Alc. 1', 'Alc. 2', 'Hipparch.', 'Amat.', 'Thg.', 'Chrm.', 'La.', 'Lys.', 'Euthd.', 'Prt.', 'Grg.', 'Men.', 'Hp. mai.', 'Hp. mi.', 'Ion', 'Menex.', 'Clit.', 'Rep.', 'Ti.', 'Criti.', 'Min.', 'Leg.', 'Epin.', 'Ep.']
 WORKS_PL = {'0059-%03d' % (i + 1): 'Pl. ' + w for i, w in enumerate(PLATO)}   # Stephanus refs: Pl. Rep. 431e
@@ -181,7 +181,13 @@ f = os.path.join(ROOT, 'work', 'dlc', PACK, 'guid_keep.tsv')   # note ID the ite
 if os.path.exists(f):
     GUID_KEEP = dict(l.split('\t')[:2] for l in open(f, encoding='utf-8').read().splitlines()
                      if l.strip() and not l.startswith('#'))
+SYN_HINT = {}                   # work/dlc/<pack>/cloze_glosses.tsv: a word whose gloss would fit a synonym gets a hint
+f = os.path.join(ROOT, 'work', 'dlc', PACK, 'cloze_glosses.tsv')   # gloss that names its own shade (DLC_PLAN §28)
+if os.path.exists(f):
+    SYN_HINT = dict(l.split('\t')[:2] for l in open(f, encoding='utf-8').read().splitlines()
+                    if l.strip() and not l.startswith('#'))
 notes, keys, manifest, missing = [], {}, {}, []
+note_level, manifest_level = {}, {1: {}, 2: {}}
 BASE = 100
 for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].get('level') or 1) == LEVEL))[:MAX]:
     c, rv = cards[n], review[n]
@@ -200,10 +206,13 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     t = modern(greek)
     fn = 'athv_%s.mp3' % hashlib.sha1(t.encode()).hexdigest()[:12]
     manifest[fn] = t
+    lv = int(c.get('level') or 1)
+    manifest_level[lv][fn] = t
     gl = tag_label(tag)
     if not gl and tag[:1] == 'd' and (bare_w(c['form']) != bare_w(c['item']) or tag[8:9] in ('c', 's')):
         gl = {'c': 'comparative adverb', 's': 'superlative adverb'}.get(tag[8:9], 'adverb')   # ἐρρωμένως from ἐρρωμένος
-    hint = '(%s%s)<br>%s' % (html.escape(clean_gloss(rv['gloss'])), ' — ' + gl if gl else '', html.escape(rv['english']))
+    hg = SYN_HINT.get('L:' + c['item']) or clean_gloss(rv['gloss'])
+    hint = '(%s%s)<br>%s' % (html.escape(hg), ' — ' + gl if gl else '', html.escape(rv['english']))
     new = '<span class="gr">%s</span> — %s' % (html.escape(rv['entry']), html.escape(rv['gloss']))
     notes_f = html.escape(re.sub(r'^tag fix: [^()]*\([a-z][\w-]{8}\)(; )?', '', rv.get('note', '')))   # the fix is for the hint only
     work = os.path.splitext(c.get('file', ''))[0]
@@ -216,28 +225,43 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     note = genanki.Note(model=MODEL, guid=g, tags=tags,
                         fields=['%s%04d' % (PACK, n), hl, '[sound:%s]' % fn, html.escape(rv['english']), new, notes_f,
                                 blank, ans, hint, '', '', '', html.escape(ref), '%s · words' % AUTHOR, greek])
-    if LEVEL:
-        note.tags.append('level::%d' % LEVEL)
+    if LEVEL or BOTH:
+        note.tags.append('level::%d' % (LEVEL or lv))
     notes.append(note)
+    note_level[g] = lv
     i = len(notes) - 1
     keys[g] = {0: BASE + i * 10, 1: BASE + (i + 3) * 10 + 5}
 
 name = 'Spoonfed_Ancient_Greek_DLC_%s%s.apkg' % (AUTHOR.replace(' ', '_'),
                                                  '_%d_%s' % (LEVEL, LEVEL_NAME[LEVEL][0].replace(' ', '_')) if LEVEL else '')
+m = re.search(r'covered by the core: ([\d.]+)%', open(os.path.join(os.path.dirname(CARDS), PACK + '.stats.txt'),
+                                                       encoding='utf-8').read()) \
+    if os.path.exists(os.path.join(os.path.dirname(CARDS), PACK + '.stats.txt')) else None
+CORE = ' (the core deck alone gives about %d%%)' % round(float(m.group(1))) if m else ''   # Homer 62%, Xenophon 90%
 path = os.path.join(OUT, name)
 LEVEL_DESC = {
-    1: 'Level 1, <b>Guided reading</b>: after it you know about 95%% of the words of all of %s\'s works (the core deck '
-       'alone gives about 89%%). One word in twenty is still new: you can read him with a glossary or a commentary at hand.',
+    1: 'Level 1, <b>Guided reading</b>: after it you know about 95%% of the words of all of %s\'s works' + CORE.replace('%', '%%') +
+       '. One word in twenty is still new: you can read him with a glossary or a commentary at hand.',
     2: 'Level 2, <b>Independent reading</b>: after it you know about 98%% of the words of all of %s\'s works. One '
        'word in fifty is new, few enough to guess from context: you can read him on your own, without a dictionary. '
        'Do level 1 first.'}
+DESC = ('Spoonfed Ancient Greek DLC: %s, in his own words. Every sentence brings one new word or idiom; everything '
+        'else comes from the core deck or earlier cards of this pack. Where a word\'s meaning would fit a synonym you '
+        'know, the Cloze hint names its own shade; if you wrote a synonym that fits the sentence, grade <i>Hard</i>, not '
+        '<i>Again</i>.' % AUTHOR)
 deck = genanki.Deck(DECK_IDS.get(PACK, 1846207699) + LEVEL, DECK_NAME,
-                    description='Spoonfed Ancient Greek DLC: %s, in his own words. Every sentence brings one new word or '
-                                'idiom; everything else comes from the core deck or earlier cards of this pack.%s'
-                                % (AUTHOR, ('<br><br>' + LEVEL_DESC[LEVEL] % AUTHOR) if LEVEL else ''))
-for nt in notes:
-    deck.add_note(nt)
-pkg = genanki.Package(deck)
+                    description=DESC + (('<br><br>' + LEVEL_DESC[LEVEL] % AUTHOR) if LEVEL else
+                                        ('<br><br>' + '<br><br>'.join(LEVEL_DESC[lv] % AUTHOR for lv in (1, 2))) if BOTH else ''))
+if BOTH:                                              # the parent deck holds no cards; each level is a subdeck
+    sub = {lv: genanki.Deck(DECK_IDS.get(PACK, 1846207699) + lv, SUBDECK[lv],
+                            description=DESC + '<br><br>' + LEVEL_DESC[lv] % AUTHOR) for lv in (1, 2)}
+    for nt in notes:
+        sub[note_level[nt.guid]].add_note(nt)
+    pkg = genanki.Package([deck] + [sub[lv] for lv in (1, 2) if sub[lv].notes])
+else:
+    for nt in notes:
+        deck.add_note(nt)
+    pkg = genanki.Package(deck)
 fonts = [os.path.join(ROOT, 'project', 'out', 'media', f) for f in os.listdir(os.path.join(ROOT, 'project', 'out', 'media'))
          if f.startswith('_')]
 EMBED = os.environ.get('AUDIO_EMBED')                 # the kit's audio/ folder: put the clips made so far inside
@@ -249,7 +273,8 @@ with zipfile.ZipFile(path) as z:
     z.extractall(tmp)
 db = sqlite3.connect(os.path.join(tmp, 'collection.anki2'))
 rws = db.execute('select c.id, c.ord, n.guid from cards c join notes n on c.nid = n.id').fetchall()
-for pos, (cid, _, _) in enumerate(sorted(rws, key=lambda r: keys[r[2]].get(r[1], keys[r[2]][0])), 1):
+for pos, (cid, _, _) in enumerate(sorted(rws, key=lambda r: (note_level[r[2]] if BOTH else 0,   # level 2 after all of 1
+                                                             keys[r[2]].get(r[1], keys[r[2]][0]))), 1):
     db.execute('update cards set due=? where id=?', (pos, cid))
 db.commit()
 db.close()
@@ -260,6 +285,11 @@ shutil.rmtree(tmp)
 with open(os.path.join(OUT, 'audio_manifest%s.tsv' % ('_%d' % LEVEL if LEVEL else '')), 'w', encoding='utf-8') as fh:
     for fn, t in manifest.items():
         fh.write('%s\t%s\n' % (fn, t))
+if BOTH:                                              # the kit still takes one manifest per level
+    for lv in (1, 2):
+        with open(os.path.join(OUT, 'audio_manifest_%d.tsv' % lv), 'w', encoding='utf-8') as fh:
+            for fn, t in manifest_level[lv].items():
+                fh.write('%s\t%s\n' % (fn, t))
 print('%s: %d notes, %d cards; audio: %d clips, %d characters; form not found: %s'
       % (name, len(notes), len(rws), len(manifest), sum(len(t) for t in manifest.values()), missing))
 if EMBED:

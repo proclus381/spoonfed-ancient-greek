@@ -26,6 +26,58 @@ if bad:
         print(c['n'], c['gr'], c['problems'])
     sys.exit('fix the problems first')
 
+# Constructions (X: items) are declared on the card line without word positions, so the Cloze fell back to another,
+# older word of the sentence (the user, 2026-12-03: "the cloze often points at a random word and you don't have to
+# fill in completely what entails that grammar lesson"). construction_spans.tsv names, per card, the words that make
+# up the construction; the Cloze blanks all of them, and construction_hints.tsv gives a hint that names it.
+XHINT_C = {}
+for line in open(os.path.join(ROOT, 'construction_hints.tsv'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        k, v = line.rstrip('\n').split('\t')[:2]
+        XHINT_C[k] = v
+# Synonyms: a word Cloze whose dictionary gloss would fit an earlier word too (ὁράω and βλέπω "see") shows a gloss
+# that names the word's own shade instead, and at most an earlier rival that shares none of its letters ("see,
+# perceive (not βλέπω)"). Never Greek initials (the user, 2026-12-03).
+SYN_HINT = {}
+for line in open(os.path.join(ROOT, 'cloze_glosses.tsv'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        k, v = line.rstrip('\n').split('\t')[:2]
+        SYN_HINT[k] = v
+XSPAN_MISS = []
+for line in open(os.path.join(ROOT, 'construction_spans.tsv'), encoding='utf-8'):
+    if not line.strip() or line.startswith('#'):
+        continue
+    item, start, words = line.rstrip('\n').split('\t')[:3]
+    start, words = K.nfc(start), [K.nfc(w) for w in words.split()]
+    hits = [c for c in CARDS if c['gr'].startswith(start) and item in c['items']]
+    if len(hits) != 1:
+        XSPAN_MISS.append('%s %s: %d cards' % (item, start, len(hits)))
+        continue
+    c = hits[0]
+    toks_n = [K.nfc(t[2]) for t in c['toks']]
+    best = {}                                        # the words in order, with the fewest breaks between them
+    for k, w in enumerate(words):                    # (ὁ δέ, not the first ὁ of the sentence)
+        nxt = {}
+        for j, t in enumerate(toks_n):
+            if t != w:
+                continue
+            if k == 0:
+                nxt[j] = (0, [j])
+                continue
+            opts = [(cost + (j != prev + 1), path + [j]) for prev, (cost, path) in best.items() if prev < j]
+            if opts:
+                nxt[j] = min(opts)
+        best = nxt
+        if not best:
+            break
+    idx = min(best.values())[1] if best else []
+    if len(idx) != len(words):
+        XSPAN_MISS.append('%s %s: word not found' % (item, start))
+        continue
+    c['items'][item] = idx
+if XSPAN_MISS:
+    sys.exit('construction_spans.tsv: ' + '; '.join(XSPAN_MISS))
+
 # ------------------------------------------------------------------ labels
 CASEA = {'nom': 'nom.', 'gen': 'gen.', 'dat': 'dat.', 'acc': 'acc.', 'voc': 'voc.'}
 NUMA = {'s': 'sg.', 'p': 'pl.', 'd': 'dual'}
@@ -717,6 +769,7 @@ CSS = r"""
 .nightMode .gloss, .night_mode .gloss { color: #c8bfa9; }
 .nightMode .note, .night_mode .note { color: #9a927e; }
 .nightMode .ehint, .night_mode .ehint { color: #b5ad9c; }
+.nightMode .src, .night_mode .src, .nightMode .listen, .night_mode .listen { color: #8f8875; }
 """
 
 BACK_INFO = """<div class="en">{{English}}</div>
@@ -724,11 +777,33 @@ BACK_INFO = """<div class="en">{{English}}</div>
 {{#Notes}}<div class="note">{{Notes}}</div>{{/Notes}}
 {{#Source}}<div class="src">{{Source}}</div>{{/Source}}"""
 
+# The fields, with the settings Anki shows in its editor (2026-12-03). Their names and order must never change:
+# Anki updates a user's note type on import only while every field and template keeps its name and place.
+# Otherwise it adds a second note type and stops updating the user's notes (rslib apkg import, equal_schema).
+# Description, collapsed and excludeFromSearch are not part of that check, so they reach existing users.
+# work/dlc/build_pack.py reads this list, so the expansion packs carry the same note type.
+UNUSED = 'Unused: kept only so that deck updates keep working. Leave it empty.'
+FIELDS = [
+    {'name': 'Order', 'description': 'Position in the deck (the sort field).'},
+    {'name': 'Greek', 'description': 'The sentence, with what it teaches in red.'},
+    {'name': 'Audio', 'description': 'The sentence read aloud.'},
+    {'name': 'English', 'description': 'The translation.'},
+    {'name': 'New', 'description': 'Dictionary entry and meaning of what the sentence teaches.'},
+    {'name': 'Notes', 'description': 'A note on the context (the expansion packs use it).'},
+    {'name': 'Cloze', 'description': 'Front of the Cloze card: the sentence with a blank.'},
+    {'name': 'ClozeAnswer', 'description': 'Back of the Cloze card: the answer in red.'},
+    {'name': 'ClozeHint', 'description': 'The Cloze hint: meaning, grammar and the English of the sentence.'},
+    {'name': 'Cloze2', 'description': UNUSED, 'collapsed': True, 'excludeFromSearch': True},
+    {'name': 'Cloze2Answer', 'description': UNUSED, 'collapsed': True, 'excludeFromSearch': True},
+    {'name': 'Cloze2Hint', 'description': UNUSED, 'collapsed': True, 'excludeFromSearch': True},
+    {'name': 'Source', 'description': 'Where a quoted passage comes from.'},
+    {'name': 'Chapter', 'description': 'The Athenaze chapter, or the Smyth supplement.'},
+    {'name': 'TTS', 'description': 'The bare sentence, for text-to-speech add-ons.', 'collapsed': True},
+]
+
 MODEL = genanki.Model(
     1846207541, 'Spoonfed Ancient Greek',
-    fields=[{'name': n} for n in ['Order', 'Greek', 'Audio', 'English', 'New', 'Notes',
-                                  'Cloze', 'ClozeAnswer', 'ClozeHint', 'Cloze2', 'Cloze2Answer', 'Cloze2Hint',
-                                  'Source', 'Chapter', 'TTS']],
+    fields=[dict(f) for f in FIELDS],
     templates=[
         {'name': '1 Listening',
          'qfmt': '<div class="listen">LISTEN</div>{{Audio}}',
@@ -893,11 +968,16 @@ def cloze_for(c, item):
         gl = tag_label(ct).replace(' — ', ' ').strip(' —') if ct else ''
         return (render(c['gr'], c['toks'], {i: ('blank', 0)}), render(c['gr'], c['toks'], {i: ('ans', 0)}),
                 '(%s, %s%s)<br>%s' % (html.escape(hint_lemma(lemma, word)), part, ' — ' + gl if gl else '', en))
+    if item.startswith('X:') and item not in K.XLEMMA and item in XHINT_C:   # a construction: all its words
+        marks_b = {i: ('blank', 0) for i in idx}
+        marks_a = {i: ('ans', 0) for i in idx}
+        hint = '(%s)<br>%s' % (html.escape(XHINT_C[item], quote=False), en)
+        return render(c['gr'], c['toks'], marks_b), render(c['gr'], c['toks'], marks_a), hint
     if item.startswith(('L:', 'C:')) or item in K.XLEMMA:   # a sense item blanks the whole word, like a new word
         hint = gloss(item)
         if item.startswith('L:') and (hint == '(name)' or not hint):
             return None
-        hint = clean_gloss(hint)
+        hint = SYN_HINT.get(item) or clean_gloss(hint)
         gl = tag_label(common_tag(word, chosen[0], tag)) if (item.startswith('L:') or item in K.XLEMMA) and tag else ''
         marks_b = {i: ('blank', 0) for i in idx}
         marks_a = {i: ('ans', 0) for i in idx}
@@ -940,7 +1020,7 @@ for n, c in enumerate(CARDS):
     hl = {}
     for x in c['new']:
         for i in c['items'].get(x, []):
-            cut = 0 if x.startswith(('L:', 'C:', 'S:')) or K.is_bundled(x, c['new'], c['items']) else ending_of(x, c['toks'][i][2])
+            cut = 0 if x.startswith(('L:', 'C:', 'S:', 'X:')) or K.is_bundled(x, c['new'], c['items']) else ending_of(x, c['toks'][i][2])
             hl.setdefault(i, ('hl', cut))
             if cut == 0:
                 hl[i] = ('hl', 0)
@@ -967,7 +1047,9 @@ for n, c in enumerate(CARDS):
     if lk and lk[0] == c['gr'] and lk[1] == ','.join(sorted(c['new'])):
         LOCKSTAT['locked'] += 1
         l1, l2 = lk[2] or None, lk[3] or None
-        if l1 and l1 in c['items'] and cloze_for(c, l1):
+        if c1 and c1.startswith('X:') and c1 in c['new'] and c1 in XHINT_C and l1 != c1:
+            LOCKSTAT['c1 changed'] += 1                  # the construction itself, no longer a fallback word
+        elif l1 and l1 in c['items'] and cloze_for(c, l1):
             LOCKSTAT['c1 kept' if l1 == c1 else 'c1 changed'] += 1
             c1 = l1
         if l2 is None or (l2 in c['items'] and l2 != c1 and cloze_for(c, l2)
@@ -1000,7 +1082,9 @@ their authors' own words, with the reference under the answer.<br><br>
 Every sentence brings exactly <b>one</b> new thing, shown in <span style="color:#b03a2e"><b>red</b></span>.
 Everything else in it has come before.<br><br>
 <b>Listening</b>: hear the sentence, understand it, then check the text and translation.<br>
-<b>Cloze</b>: recall the missing word or ending from the hint. It comes a few cards after its listening card.<br><br>
+<b>Cloze</b>: recall the missing word, ending or construction from the hint. It comes a few cards after its listening card.
+Where the hint's meaning would fit a synonym you know, it names the word's own shade. If you wrote a
+synonym that fits the sentence, grade <i>Hard</i>, not <i>Again</i>.<br><br>
 <b>Deck options</b>:
 <ul>
 <li>New card gather order <i>Deck</i>, sort order <i>Order gathered</i>. Never shuffle.</li>

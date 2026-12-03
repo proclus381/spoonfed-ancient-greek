@@ -94,6 +94,10 @@ text.
   form there.
 - `project/forms_dual.txt` holds dual forms. They are added to a form's other readings.
 - `project/syllabus/chNN.txt`: the words and items of each chapter.
+- `project/construction_spans.tsv` and `construction_hints.tsv`: a new construction (`X:`) card needs a line in
+  both (the words its Cloze blanks, and the hint that names it), or the build stops.
+- `project/cloze_glosses.tsv`: a new word whose gloss would fit an earlier word gets a hint gloss here that names
+  its own shade, never Greek initials (`docs/DICTIONARY_ENTRIES.md` §4).
 - `docs/PARADIGM_COVERAGE.md` and `docs/WORD_ORDER_PLAN.md`: the design and the measures.
 - `docs/END_VOCABULARY.md`: every word of the books' end vocabularies has a card, in the chapter of its first use
   in the books (`work/endvocab/`). A word the generator declines wrongly gets its forms in `project/forms_extra.txt`.

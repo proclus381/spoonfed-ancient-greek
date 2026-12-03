@@ -121,11 +121,25 @@ The review also:
 ## 6. The cards in Anki
 
 - **The note type is the core deck's own, unchanged.** A pack adds a deck and changes nothing in the core.
+  - The build reads the fields, the card templates and the CSS from the core's `project/build.py`, so a pack's
+    note type is always the core's.
+- **One file per pack.** The two levels are subdecks of `Spoonfed Ancient Greek DLC::<Author>`:
+  `…::1 · Guided reading (95%)` and `…::2 · Independent reading (98%)`. All of level 1 comes before level 2.
 - **The cloze hint** gives three things:
   - the gloss, without any Greek;
   - the grammar of the missing form, from its tag in the sentence (case and number, or tense, mood and person);
   - the English of the sentence.
   - A hint never contains the answer.
+  - **Synonyms.** Where the gloss would fit another word just as well (ἔγχος, ἐγχείη and δόρυ are all "spear"),
+    the hint names the word's own shade instead: "(epic)", "(compound)", "(the simple verb)", "(of an army)",
+    or a rival the learner knows, "(not φημί)". `work/dlc/<pack>/cloze_glosses.tsv` holds these glosses: 1,129
+    Xenophon words, 1,143 Plato words, 2,053 Homer words.
+    - The rivals are the core's words, the pack's own words and the other packs' words whose gloss shares a whole
+      sense (`work/dlc/syn_rivals.py`).
+    - A rival named in a hint is a core word or a word the pack teaches earlier, never one that only another
+      pack teaches, and it shares no stem with the answer (`work/dlc/syn_audit.py` checks this). Never Greek
+      initials.
+    - The deck descriptions say: if you wrote a synonym that fits the sentence, grade *Hard*, not *Again*.
 - **Tags:**
   - `dlc::xen`, `dlc::pl` or `dlc::hom`;
   - `item::L_<lemma>`, `item::C_<idiom>`, and for Homer `item::F_<feature>` or `item::E_<lemma>`;
@@ -158,7 +172,7 @@ The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/g
 .venv/bin/python work/dlc/core_known.py          # what the core deck teaches → work/tmp/core_known.pkl
 work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.tsv, xen.stats.txt
 .venv/bin/python work/dlc/build_pack.py xen Xenophon work/dlc/xen/xen.cards.tsv \
-    work/dlc/xen/review_level1.tsv work/dlc/xen/review_level2.tsv work/dlc/xen/out --level 1
+    work/dlc/xen/review_level1.tsv work/dlc/xen/review_level2.tsv work/dlc/xen/out --both
 ```
 
 | File | What it is |
@@ -166,7 +180,10 @@ work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.ts
 | `work/dlc/mine.py` | the miner: units, the filters of §3, n+1 selection, levels by coverage, lemma corrections |
 | `work/dlc/core_known.py` | lists every item the core deck teaches, for the miner |
 | `work/dlc/review_tool.py` | `show` lists cards still to review; `merge` adds a batch of reviews |
-| `work/dlc/build_pack.py` | builds a level's apkg and its audio manifest; `AUDIO_EMBED=<clips folder>` puts the audio inside |
+| `work/dlc/build_pack.py` | builds the pack's apkg (`--both`: both levels as subdecks; `--level N`: one level) and its audio manifests; `AUDIO_EMBED=<clips folder>` puts the audio inside |
+| `work/dlc/syn_rivals.py`, `syn_audit.py` | the synonym rivals of a pack's words; the check of the hint glosses |
+| `work/dlc/core_syn_items.py` | the core's word clozes and their rivals, which `syn_rivals.py` reads |
+| `work/dlc/xen/cloze_glosses.tsv` | the hint glosses of the words with synonyms (the same file in `pl/` and `hom/`) |
 | `work/dlc/xen/review_level1.tsv`, `review_level2.tsv` | the review: translation, gloss, entry, flag and note for each card |
 | `work/dlc/xen/exclude.tsv`, `idioms.tsv` | the rejected units; the idioms that may become items |
 | `work/dlc/xen/released.txt`, `guid_keep.tsv` | the items of the last release (kept by the next); renamed items' old keys |

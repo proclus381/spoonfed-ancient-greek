@@ -134,6 +134,25 @@ Two fixes: no hint may give the answer away, and every hint must say enough to t
 - **What is left:** a few cells have two correct Attic forms, such as τοιοῦτο / τοιοῦτον, βούλει / βούλῃ and ἦ / ἦν.
   The card asks for one of them, and both are right.
 
+### Constructions and synonyms (2026-12-03, release 1.3)
+
+- **A construction card blanks the whole construction.** Before, a card that teaches a construction (a genitive
+  absolute, οὐ μόνον … ἀλλὰ καί, ὁ δέ) blanked one of its words at random, so the Cloze did not test what the card
+  teaches.
+  - `project/construction_spans.tsv` lists, for each construction card, the words that make up the construction.
+    The Cloze blanks all of them: neighbouring words make one gap, others several.
+  - `project/construction_hints.tsv` names the construction without its Greek: "(genitive absolute)".
+  - 167 notes changed.
+- **A word with synonyms gets a hint that tells it apart.** A dictionary gloss can fit an earlier word just as well:
+  ὁράω and βλέπω both "see". Out of context, the learner could not tell which word the card wants.
+  - `project/cloze_glosses.tsv` gives 761 such words a gloss that names their own shade: "(poetic)",
+    "(compound)", "(+ subjunctive)", "(indirect question)", "(the usual spelling)".
+  - It may name an earlier rival ("see, perceive (not βλέπω)"), but never Greek initials, and never a rival that
+    shares the answer's stem (not "not πότερος" for ὁπότερος).
+  - It replaces the dictionary gloss in the Cloze hint only; the back of the card keeps the dictionary entry.
+  - The deck description says: if you wrote a synonym that fits the sentence, grade *Hard*, not *Again*.
+  - 701 notes changed. The expansion packs have the same kind of hints (`docs/EXPANSIONS.md`).
+
 ## Files
 
 | Path | What it is |
@@ -145,6 +164,9 @@ Two fixes: no hint may give the answer away, and every hint must say enough to t
 | `work/dictforms/finalize.py` | merges `dict_auto.tsv` and `overrides.tsv` into `project/dictforms.tsv` |
 | `work/dictforms/derive.py` | writes `derived_cells.tsv` and `not_derived.tsv` |
 | `work/dictforms/new_cards*.ops` | the `deck_edit.py` operations of the 6 new cards |
+| `project/construction_spans.tsv` | per construction card: the words its Cloze blanks (read by `build.py`) |
+| `project/construction_hints.tsv` | per construction: the Cloze hint that names it |
+| `project/cloze_glosses.tsv` | per word with synonyms: the gloss its Cloze hint shows instead of the dictionary gloss |
 
 **For a new syllabus word:**
 

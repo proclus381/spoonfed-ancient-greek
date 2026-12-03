@@ -1,0 +1,763 @@
+# item	the meaning the Cloze hint shows instead of the dictionary gloss: it singles the word out from its synonyms (2026-12-03)
+# Never the answer's own letters. A rival may be named ("not ἐκ") only if the deck teaches it before this card.
+L:μάλα	very (the plain word; its comparative means ‘more’)
+L:ἄνθρωπος	human being, person
+L:καί	and (the plain word, also ‘also, even’)
+L:γάρ	for (explaining; second word in its clause)
+L:καθίζω	sit down; seat (active)
+L:ἀλλά	but (strong contrast, first word of its clause)
+L:σκάπτω	dig, hoe (with a mattock)
+L:μικρός	small (the usual spelling)
+L:ἀγρός	field, farm; the country
+L:γεωργός	farmer (the general word)
+L:οἶκος	house, home, household
+L:ἐκ	out of (from inside)
+L:δέ	and, but (linking sentences; second word in its clause)
+L:οὖν	so, therefore (drawing a conclusion; second word in its clause)
+L:φιλέω	love, like (as a friend); kiss
+L:καλός	beautiful, fine (also ‘good’)
+L:χρόνος	time (duration)
+L:πόνος	toil, hard work
+L:βίος	life, way of life, livelihood
+L:στενάζω	groan, sigh
+L:λύω	untie, loose (the simple verb)
+L:καθεύδω	sleep, be asleep
+L:καλέω	call, summon
+L:ἀργός	idle, lazy (not working)
+L:πάρειμι	be present, be here (‘be’ + ‘beside’)
+L:νῦν	now (at this time)
+L:ποιέω	make, do
+L:βλέπω	look (use one's eyes)
+L:ῥάβδος	stick, rod
+L:συλλαμβάνω	lend a hand, help (literally ‘take hold together’)
+L:ἔπειτα	then, next (in a sequence of events)
+L:ὄπισθεν	behind (the usual word)
+L:μένω	stay, remain (the simple verb)
+L:οὐδέ	nor, not even (single, not paired)
+L:τύπτω	beat, strike (repeatedly)
+L:ἄγω	lead, drive (living things)
+L:ἀροτρεύω	plough (with the plough; prose)
+L:πληθύνω	multiply, make many
+L:εἰσάγω	lead in (living things)
+L:προσχωρέω	go up to, approach; go over to (a side)
+L:ἀναβαίνω	go up, climb (step up)
+L:παῖς	child (boy or girl)
+L:ἀπό	away from (from beside; not ἐκ)
+L:τε	and (enclitic, after the word it joins)
+L:πάσχω	suffer, experience (have something done to one)
+L:ἀνόητος	foolish, unthinking
+L:αὖθις	again, once more
+L:ἐπεί	when, since (of a fact)
+L:ἐξετάζω	examine closely, inspect, test
+L:συλλέγω	collect, gather (things)
+L:κακός	bad (the general word)
+L:φόβος	fear, panic
+L:σεαυτόν	yourself (the full form)
+L:ἐκεῖ	there (in that place)
+L:εἰσπίπτω	fall into, burst into (a place)
+L:κόρη	girl, young woman; daughter
+L:κρήνη	fountain, spring (with a basin)
+L:πρόβατον	sheep (the prose word)
+L:χόρτος	fodder, hay
+L:οἰκία	house (the building; not οἶκος)
+L:γυνή	woman, wife (the usual word)
+L:ἀνήρ	man (male), husband (not ἄνθρωπος)
+L:ἄστυ	town, the built-up city (Athens)
+L:ἀνατέλλω	rise (of the sun; prose)
+L:ὁδός	road, way, journey
+L:ὥσπερ	just as, like
+L:ταχέως	quickly, fast
+L:ἑορτή	festival, feast-day
+L:θάλαττα	sea (the usual word)
+L:πλοῖον	boat, vessel (any craft)
+L:θεωρέω	watch, view (as a spectator)
+L:δέσποινα	mistress (of the house, of slaves)
+L:ὀλίγος	little; (pl.) few
+L:ἀγανακτέω	be annoyed, be indignant
+L:ὅτε	when, at the time when (not ἐπεί)
+L:λαλέω	chatter, talk
+L:θόρυβος	uproar, din (of people)
+L:γῆ	earth, land (the ground)
+L:χώρα	country, territory (not γῆ)
+L:ὥρα	hour, season; the right time (not χρόνος)
+L:ἐντυγχάνω	meet (by chance), come upon (+ dat.)
+L:ἄθλιος	wretched, miserable
+L:τοιοῦτος	such, of this kind (pointing back)
+L:μακράν	a long way, far
+L:δή	indeed, really (emphatic particle; not νῦν)
+L:ὡς	as; how! (in exclamations)
+L:ἀληθῶς	truly, really (in truth)
+L:ἐνταῦθα	here, there; then (this very place)
+L:πόθεν	from where? (direct question)
+L:χαλεπαίνω	be angry, be harsh (not ἀγανακτέω)
+L:οὐρανός	sky, heaven
+L:αὐτίκα	at once, on the spot
+L:δακρύω	shed tears, weep
+L:βοή	shout, cry (a loud voice)
+L:καπηλεῖον	tavern, a retailer's shop
+L:οἰκοδομέω	build (a house)
+L:Ἀκρόπολις	the Acropolis (of Athens)
+L:ὁράω	see, perceive (not βλέπω)
+L:ποῦ	where? (direct question)
+L:ψόφος	noise, sound (of a thing; not θόρυβος)
+L:σιγάω	be silent, hush
+L:ὄρος	mountain
+L:ἀγαθός	good, brave (not καλός)
+L:φυλάττω	guard, keep safe
+L:ὑλακτέω	bark (of a dog)
+L:φεύγω	flee, run away (the simple verb)
+L:ὁρμάω	rush, start (active)
+L:οὔτε	neither … nor (in pairs; not οὐδέ)
+L:ἀγαπάω	be fond of; be content (not φιλέω)
+L:βακτηρία	walking stick, staff (not ῥάβδος)
+L:ῥᾴθυμος	easy-going, careless (not ἀργός)
+L:βάλλω	throw, hit (with a missile)
+L:ἀποφεύγω	get away from, escape (compound)
+L:ἐμπίπτω	fall upon, attack (+ dat.)
+L:μῦθος	story, tale, myth
+L:ἐπιθυμέω	desire, long for (+ gen.)
+L:παύω	make (someone) stop (active)
+L:βούλομαι	want, wish (by choice)
+L:φοβέομαι	be afraid, fear (prose)
+L:πορεύομαι	go, travel, march (on a journey)
+L:πόλις	city, city-state (not ἄστυ)
+L:ἀφικνέομαι	arrive, reach (a place)
+L:παρθένος	maiden, unmarried girl (not κόρη)
+L:πέμπω	send
+L:βασιλεύω	be king, reign
+L:βοηθέω	come to help, run to the rescue (+ dat.)
+L:οἰκτίρω	pity, feel sorry for
+L:ναῦς	ship, warship (not πλοῖον)
+L:βασίλεια	queen (a king's wife)
+L:ὀνομάζω	name, call by name (not καλέω)
+L:ἐκφεύγω	get out of, escape (compound)
+L:ἀπέρχομαι	go away, depart
+L:γε	at least, at any rate (enclitic)
+L:ἕπομαι	follow (+ dat.)
+L:μηδέ	and not, not even (in commands, wishes, conditions)
+L:τρόπος	way, manner (how something is done; not ὁδός)
+L:οὐδαμῶς	in no way, by no means
+L:ἔρχομαι	come, go (the usual word)
+L:προχωρέω	go forward, advance; make progress
+L:ἐάω	let, allow (+ acc. and inf.)
+L:λαμβάνομαι	take hold of, grasp (+ gen.)
+L:κλάζω	scream, clang, howl (not ὑλακτέω)
+L:περαίνω	finish, bring to an end
+L:καταλείπω	leave behind
+L:σῖγα	silently, hush!
+L:λαμπάς	torch
+L:ἡγεμών	leader, guide
+L:αἱρέω	take, seize, capture
+L:αἰγιαλός	beach, shore (where ships are drawn up)
+L:ἐγγύς	near (+ gen.)
+L:φθόγγος	voice, sound (of a voice or instrument)
+L:ἄντρον	cave, grotto (poetic)
+L:ἔνδον	inside, at home
+L:οὐδείς	no one, nobody (not one)
+L:θεός	god
+L:θερμαίνω	heat, warm
+L:καίω	burn, light (a fire; active)
+L:φῶς	light (of day, of a fire)
+L:κρύπτω	hide (the simple verb)
+L:πᾶς	all, every, whole (the usual word)
+L:πρῶτον	first, at first
+L:ἁρπάζω	snatch, carry off (by force; not αἱρέω)
+L:κόπτω	knock, strike, cut
+L:ἀποκρίνομαι	answer, reply (prose)
+L:ἐνθάδε	here (in this place; not ἐνταῦθα)
+L:πῶς	how? (direct question)
+L:σοφός	wise, skilled
+L:ἐξαίρω	lift up, raise up
+L:λιμήν	harbour, port
+L:ἐχθρός	hostile; personal enemy
+L:εὐδία	fair weather, calm
+L:ἄφρων	senseless, mindless (not ἀνόητος)
+L:παύομαι	stop, cease (doing something; not παύω)
+L:ἐξηγέομαι	explain, expound
+L:μῆλον	sheep, flock (poetic; not πρόβατον)
+L:ἀφνειός	rich, wealthy (poetic)
+L:ἐκεῖσε	to that place, thither (motion towards)
+L:διότι	because (heading its clause; not γάρ)
+L:ἰσχύς	strength, might (of body)
+L:γυμνάζω	train, exercise (someone; active)
+L:κατακλίνομαι	lie down, recline (at table)
+L:ὁρμάομαι	set out, start (middle)
+L:πολίτης	citizen (of a city-state)
+L:ἀποβλέπω	gaze steadily at (compound)
+L:γυμνάζομαι	train oneself, exercise (middle)
+L:ὅμιλος	crowd, throng (poetic)
+L:ἀνέλκω	haul up (a ship)
+L:πλούσιος	rich (the usual word; not ἀφνειός)
+L:κόσμος	world; good order; ornament
+L:παιδοποιέω	beget children (active)
+L:τεκνοποιέομαι	have children (middle)
+L:τρέφω	rear, bring up, feed
+L:καθίζομαι	sit down (middle of ‘seat’)
+L:ὠθίζομαι	push, jostle one another
+L:ὠνέομαι	buy (present, imperfect, future)
+L:ἱερόν	sanctuary, temple precinct
+L:πόρρω	far off, far away (not μακράν)
+L:ἀνέχω	hold up, lift up
+L:συλλέγομαι	gather, assemble (middle)
+L:ὑπηρέτης	servant, assistant
+L:σκάφιον	bowl, basin
+L:ἀπολύω	release, set free (compound)
+L:ἄριστος	best, very good (superlative of ‘good’)
+L:τελευταῖος	last (in order)
+L:κηρύττω	proclaim (as a herald)
+L:ἥσυχος	quiet, calm
+L:αὐξάνω	make grow, increase (in size; not πληθύνω)
+L:ὄναρ	dream (indeclinable)
+L:δοκέω	seem; think (+ infinitive)
+L:εἰσκαλέω	call in, invite in
+L:διηγέομαι	narrate in full, relate (step by step)
+L:θρᾶνος	bench
+L:ὑμνέω	praise in song, hymn
+L:δεῖ	one must (it is needed)
+L:συμφορά	misfortune, disaster (what befalls)
+L:ἐφεξῆς	in a row, one after another (not ἔπειτα)
+L:πόθος	longing (for what is absent)
+L:ἡσυχία	quiet, stillness (not the peace after war)
+L:ποθέω	miss, long for (what is absent; not ἐπιθυμέω)
+L:εὐεργετέω	do good to, be a benefactor of
+L:μισέω	hate (the prose word)
+L:φαίνομαι	appear, be seen; (+ participle) be clearly (not δοκέω)
+L:διαπράττω	get done, accomplish by effort (not περαίνω)
+L:πρό	before, in front of (+ gen.)
+L:εὐθύς	at once, straight away (not αὐτίκα)
+L:καίομαι	be on fire, burn (middle; not καίω)
+L:τλήμων	wretched, long-suffering
+L:καταχέω	pour down over
+L:ἐξαιρέω	take out, remove
+L:αἰτέω	ask for, request (something)
+L:κομίζω	bring, carry, convey (things; not ἄγω)
+L:σκοπέω	look at, consider (not θεωρέω)
+L:λόγος	word, speech, account (not μῦθος)
+L:ἅλις	enough, plenty (+ gen.)
+L:τάλας	poor, wretched (in exclamations; not ἄθλιος)
+L:τότε	then, at that time (not ἔπειτα)
+L:πάθημα	suffering, what one suffers
+L:ὠφελέω	benefit, be useful to (+ acc.; not βοηθέω)
+L:φωνή	voice, speech (not φθόγγος)
+L:ἀργύριον	silver, money (cash)
+L:θαρρύνω	encourage, cheer up
+L:χρῆμα	thing; (pl.) property, money (not ἀργύριον)
+L:οἶμαι	think, suppose (“I think”; not δοκέω)
+L:πάθος	experience; emotion (not πάθημα)
+L:σπήλαιον	cave, cavern (prose; not ἄντρον)
+L:λυπέομαι	be grieved, be sad
+L:εὔφρων	cheerful, kindly
+L:θεράπων	attendant, squire (poetic; not ὑπηρέτης)
+L:πλανάομαι	wander, stray (prose)
+L:τόπος	place, spot
+L:ὅπου	where (relative or indirect)
+L:ὕλη	wood, forest; timber
+L:λούω	wash (the body); (mid.) bathe (not πλύνω)
+L:ἄνασσα	queen, lady (poetic; not βασίλεια)
+L:ἀμφίπολος	maidservant, handmaid (poetic)
+L:θεράπαινα	maidservant (prose; not ἀμφίπολος)
+L:ἱκετεύω	supplicate, beg as a suppliant
+L:ἐλεέω	have mercy on, pity (not οἰκτίρω)
+L:πόσις	husband (poetic; not ἀνήρ)
+L:εὐμενῶς	kindly, graciously
+L:γεραιός	aged, old (of persons; poetic)
+L:ὀρθός	straight, upright; right, correct
+L:περιμένω	wait for, await
+L:οἰνοπώλιον	wine shop (not καπηλεῖον)
+L:πλεῖστος	most (superlative of ‘many’)
+L:ἐρωτάω	ask (a question; not αἰτέω)
+L:ἰάομαι	heal, cure (of a doctor)
+L:ἐνύπνιον	dream, vision in sleep (not ὄναρ)
+L:ὄψις	sight, appearance, vision
+L:εἰσφέρω	carry in (things; not εἰσάγω)
+L:ταχύς	quick, swift
+L:φιλία	friendship (prose)
+L:ᾄδω	sing (not ὑμνέω)
+L:μέλος	song, tune; limb
+L:ῥίπτω	throw, hurl, toss (not βάλλω)
+L:στρατιά	army, expedition (prose)
+L:πλῆθος	number, size; the masses
+L:θάνατος	death
+L:μηδείς	no one, nothing (in commands, wishes, conditions)
+L:πολέμιος	hostile; the enemy (in war; not ἐχθρός)
+L:ἐλευθερία	freedom, liberty
+L:ἀμύνω	ward off; defend, help (not συλλαμβάνω)
+L:παραγίγνομαι	arrive, turn up, be present (not ἀφικνέομαι)
+L:ὕβρις	insolence, outrage
+L:νομίζω	consider, believe; believe in (not οἶμαι)
+L:δόξα	reputation, glory; opinion
+L:τέχνη	art, craft, skill
+L:δύναμις	power, ability, force (not ἰσχύς)
+L:ὑπείκω	yield, submit (compound)
+L:κατασκευάζω	equip, build, prepare
+L:ἔθνος	nation, people, tribe (not πλῆθος)
+L:ἅπας	all, the whole (strengthened)
+L:ψυχή	soul, spirit (not βίος)
+L:ἀποκαλύπτω	uncover, unveil
+L:σημεῖον	sign, signal, mark
+L:ῥώμη	bodily strength, vigour (not ἰσχύς)
+L:περιγίγνομαι	survive; overcome, prevail over (+ gen.)
+L:δέομαι	need; beg, ask (+ gen.)
+L:στόλος	expedition, armada
+L:καταστρέφομαι	subdue, conquer (middle)
+L:ἀστός	citizen, townsman (not πολίτης)
+L:συνέρχομαι	come together, meet (not συλλέγομαι)
+L:στρατός	army, host (masculine)
+L:σφόδρα	exceedingly, vehemently (not μάλα)
+L:πρόσκειμαι	press hard, beset (+ dat.)
+L:οὗτος	this (the one just mentioned)
+L:πόρος	means, way out; resources (not τρόπος)
+L:ταύτῃ	this way, by this route; here
+L:τῇδε	here, in this place (not ταύτῃ)
+L:προσβάλλω	attack, assault (+ dat.)
+L:ἀμείνων	better, abler
+L:βελτίων	better (morally; not ἀμείνων)
+L:βέλτιστος	best, most excellent (morally; not ἄριστος)
+L:χράομαι	use, make use of (+ dat.)
+L:μνῆμα	memorial, tomb
+L:φράζω	tell, point out (not ἐξηγέομαι)
+L:ἕως	until; while, as long as (conjunction)
+L:ὅδε	this (here; the following; not οὗτος)
+L:ἀγγέλλω	report, announce (as a messenger; not κηρύττω)
+L:κράτιστος	strongest, best (in might; not ἄριστος)
+L:ῥῆμα	word, saying (something said)
+L:πλησιάζω	come near, draw close to (+ dat.; not προσχωρέω)
+L:παίω	strike, hit (a blow; not βάλλω)
+L:κραυγή	outcry, clamour, screaming (not βοή)
+L:κάκιστος	worst (superlative of ‘bad’)
+L:ἥττων	weaker, inferior; less
+L:ἐμβλέπω	look straight at, look in the face (+ dat.; not σκοπέω)
+L:σιωπάω	keep silent, say nothing (not σιγάω)
+L:πότε	when? (direct question)
+L:πονηρός	wicked, villainous (not κακός)
+L:ἐλάττων	smaller, fewer (not ἥττων)
+L:ὁμόνοια	concord, being of one mind
+L:ὅπως	how (indirect question); in order that
+L:στράτευμα	army, armed force
+L:ἵστημι	set up, make stand (the simple verb)
+L:ἀνίστημι	raise up; (intr.) stand up (compound)
+L:φυγή	flight, exile
+L:διαγιγνώσκω	distinguish, tell apart
+L:γνώμη	judgement, opinion, resolve (not δόξα)
+L:διαφθείρω	destroy, ruin, corrupt
+L:ἐχθαίρω	hate (poetic; not μισέω)
+L:νοῦς	mind, sense, intelligence
+L:δεξιός	clever, dexterous; right-hand (not σοφός)
+L:κέρας	horn; wing (of an army or fleet)
+L:δηλόω	make clear, show (by explaining)
+L:ἀξιόω	think worthy; claim, ask (not δέομαι)
+L:ἐλευθερόω	set free (from slavery)
+L:κλύω	hear, listen to (poetic)
+L:θήκη	tomb, burial place
+L:ὄχθος	mound, bank, hill (not ὄρος)
+L:ἥκιστα	least, not at all (superlative; not οὐδαμῶς)
+L:ἄρχω	rule (+ gen.); begin (active)
+L:ἕκαστος	each (of many)
+L:εὐλογία	praise, fair speech
+L:δουλόω	enslave (the simple verb)
+L:καταδουλόω	subdue, reduce to slavery (compound)
+L:πληρόω	fill; man (ships)
+L:ῥῖγος	cold, frost (shivering)
+L:εἴκω	yield, give way (the simple verb)
+L:μέχρι	as far as, until (+ gen.; not ἕως)
+L:κατακεῖμαι	lie, be lying down (the state)
+L:ἀρόω	plough, till (poetic; not ἀροτρεύω)
+L:ἄρχομαι	begin (one's own action; middle; not ἄρχω)
+L:ἐπίσταμαι	know how to, understand (a skill)
+L:εἰρήνη	peace (after war; not ἡσυχία)
+L:πόντος	the sea, the deep (poetic; not θάλαττα)
+L:ἐπιγίγνομαι	come after, follow on; come upon (not ἕπομαι)
+L:οὐδαμοῦ	nowhere
+L:ἔμπαλιν	back, backwards; the other way
+L:ψῦχος	cold, chill (not ῥῖγος)
+L:σῆμα	sign; grave mound (poetic; not θήκη)
+L:ἐλάχιστος	smallest, least (superlative of ‘small’; not ἥκιστα)
+L:στρουθός	sparrow, small bird
+L:ὄρνις	bird (the general word; not στρουθός)
+L:καθαιρέω	pull down, take down (not διαφθείρω)
+L:θυμός	spirit, heart; passion
+L:ἀπαλλαγή	release, riddance (not φυγή)
+L:προσδέχομαι	await, expect (to receive)
+L:ἐντός	within (+ gen.; not ἔνδον)
+L:ὅρμος	anchorage, mooring (not λιμήν)
+L:στέλλομαι	set out, be dispatched (not πορεύομαι)
+L:ὀρύττω	dig (a trench or hole; not σκάπτω)
+L:τοκεύς	parent, begetter (poetic)
+L:πρίαμαι	buy (in the aorist; not ὠνέομαι)
+L:εὐσεβής	pious, reverent (towards the gods)
+L:φέγγος	light, gleam (poetic; not φῶς)
+L:ἀνέρχομαι	go up (compound of ‘come’; not ἀναβαίνω)
+L:τυγχάνω	hit (a mark), get, obtain (+ gen.); (+ participle) happen to
+L:ἐπανέρχομαι	come back, return
+L:πρότερον	before, earlier (not πρῶτον)
+L:κακοδαίμων	ill-starred, unlucky (not τλήμων)
+L:γονεύς	parent (prose; not τοκεύς)
+L:δυστυχία	bad luck, misfortune (not συμφορά)
+L:αὐτόθι	right there, on the spot (not ἐκεῖ)
+L:ἱερός	holy, sacred (to a god)
+L:θαυμάσιος	wonderful, marvellous
+L:ἡδέως	gladly, with pleasure
+L:ἀναιρέω	take up; (of an oracle) ordain, answer (not ἀποκρίνομαι)
+L:θεῖος	divine, of the gods
+L:ἐμβάλλω	throw in; ram (+ dat.; not τύπτω)
+L:ἐπιθυμία	desire, appetite (not πόθος)
+L:ἀντιβολέω	entreat, implore (comic; not ἱκετεύω)
+L:πάνυ	altogether, quite; (in answers) certainly (not μάλα)
+L:ἐγκοιμάομαι	sleep in a temple (to be healed)
+L:ἐπέρχομαι	come upon, attack (not προσβάλλω)
+L:σαυτόν	yourself (the contracted form)
+L:πηδάω	leap, jump
+L:κατέρχομαι	come down; return from exile
+L:κοιμάω	put to sleep; (mid.) go to sleep (not καθεύδω)
+L:θαῦμα	wonder, marvel
+L:χρή	one ought, it is right (not δεῖ)
+L:ἐπιτρέπω	entrust, hand over; allow (not ἐάω)
+L:τηνικαῦτα	at that very time (not τότε)
+L:ἀκέομαι	heal, mend, repair (not ἰάομαι)
+L:ἀμείβομαι	answer, reply (poetic; not ἀποκρίνομαι)
+L:καθαρός	clean, pure
+L:ὅσιος	sanctioned by divine law, holy (not ἱερός)
+L:ἠρέμα	gently, softly (not σῖγα)
+L:τρέπω	turn; put to flight
+L:σεμνός	revered, solemn, august
+L:εὐμενής	well-disposed, gracious (not εὔφρων)
+L:τίθημι	put, place; make
+L:ἐπιτίθημι	put on; (mid.) attack (+ dat.; not πρόσκειμαι)
+L:λόφος	ridge, crest (also of a helmet; not ὄρος)
+L:ἀνίσχω	rise; hold up (poetic; not ἀνατέλλω)
+L:ἔνθα	there, where (poetic; not ἐκεῖ)
+L:οἴκημα	room, dwelling, building
+L:πλησίον	near, close by (+ gen.; not ἐγγύς)
+L:τεκμήριον	proof, evidence (not σημεῖον)
+L:διαλύω	break up, dissolve; reconcile
+L:ἅπτομαι	touch, fasten on (+ gen.; not λαμβάνομαι)
+L:κτάομαι	acquire, gain (for oneself)
+L:ἀνατίθημι	dedicate, set up (an offering)
+L:μνημεῖον	monument, memorial (a building)
+L:ἐγκαθεύδω	sleep in (a place; compound of ‘sleep’)
+L:εὔθυμος	in good spirits
+L:λογίζομαι	calculate, reckon (not νομίζω)
+L:βόσκω	feed, graze (animals; not τρέφω)
+L:δαίμων	divine power, spirit (not θεός)
+L:ἀπείργω	keep away, shut out (compound)
+L:θάλαμος	inner room, bedroom (poetic)
+L:ἀκτή	shore, headland (rocky; not αἰγιαλός)
+L:ἡδύς	sweet, pleasant (the usual word)
+L:συνουσία	company, being together
+L:τέρας	portent, monster (not θαῦμα)
+L:βία	force, violence (not ὕβρις)
+L:παρακαλέω	summon; encourage, exhort
+L:ἐπιμένω	stay on, wait (compound)
+L:παραδίδωμι	hand over, surrender (to someone)
+L:κράτος	power, might, rule
+L:κρατέω	be master of, conquer (+ gen.; not βασιλεύω)
+L:περιοράω	overlook, stand by and let happen (not ἐάω)
+L:οὐκοῦν	then, therefore (in questions expecting ‘yes’)
+L:θάλπω	warm, cherish (poetic; not θερμαίνω)
+L:δρυμός	thicket, copse (not ὕλη)
+L:σκιρτάω	skip, frisk (of young animals; not πηδάω)
+L:ἅλλομαι	leap, spring (not πηδάω)
+L:ἀπαντάω	go to meet, meet face to face (+ dat.; not ἐντυγχάνω)
+L:συμπράττω	work together with, assist (+ dat.; not βοηθέω)
+L:παρατίθημι	set before, serve (food; active)
+L:παράκειμαι	be set before, lie beside (+ dat.)
+L:κοιτών	bedroom (prose; not θάλαμος)
+L:δᾴς	pine torch (poetic; not λαμπάς)
+L:νεανίσκος	young man, youth (prose)
+L:ζάω	live, be alive
+L:κλαίω	weep, wail; weep for (not δακρύω)
+L:ἀμελέω	neglect, not care for (+ gen.)
+L:φονεύω	murder, slay
+L:οἰκέτης	house-slave, domestic (not ὑπηρέτης)
+L:ἐκλύω	release, deliver (from trouble; not ἐλευθερόω)
+L:ἀφορμάω	set out (from a place)
+L:σκάφος	hull; boat (not πλοῖον)
+L:τέμνω	cut, cut down (not κόπτω)
+L:παλαιός	old, ancient (of things and times; not γεραιός)
+L:ἔξοδος	way out, exit; going out (not στόλος)
+L:χρηστός	useful, honest, decent (not ἀγαθός)
+L:πυνθάνομαι	learn by asking, inquire (not κλύω)
+L:νέμω	distribute; pasture (not βόσκω)
+L:εὐνοϊκῶς	with goodwill, benevolently
+L:ἄρουρα	ploughland, tilled land (poetic; not ἀγρός)
+L:μέτειμι	go after, go to fetch
+L:ἀσμένως	gladly, willingly (not ἡδέως)
+L:παραινέω	advise, exhort (+ dat. and inf.)
+L:γοῦν	at any rate (drawing a conclusion)
+L:δῆτα	indeed, then (strengthening a question or answer; not ἀληθῶς)
+L:ἐντεῦθεν	from there, thence; thereupon
+L:ὄχλος	crowd, mob, rabble (not ὅμιλος)
+L:δῶμα	house, palace (poetic)
+L:καθίστημι	set, appoint; put into a state (not τίθημι)
+L:ἀναμιμνήσκομαι	remember, recall (middle)
+L:ἐλεεινός	pitiable, piteous (the full spelling)
+L:φύλαξ	guard (a person)
+L:αἰσχύνη	shame, disgrace
+L:ἔσχατος	furthest, extreme; last (not τελευταῖος)
+L:συνίστημι	bring together; introduce (+ dat.; not συνέρχομαι)
+L:μαντεύομαι	prophesy; consult an oracle
+L:προμαντεύομαι	foretell, prophesy beforehand
+L:προέρχομαι	go forward (compound of ‘come’; not προχωρέω)
+L:βαλανεῖον	bath-house (a public bath)
+L:λουτρόν	bath, water for washing (not βαλανεῖον)
+L:πλήττω	strike, hit (a blow; not τύπτω)
+L:ἀλάομαι	wander, roam (poetic; not πλανάομαι)
+L:ὀργή	anger, wrath (not θυμός)
+L:βιόω	live, pass one's life (not ζάω)
+L:αἰών	lifetime; an age
+L:σύμπας	all together, the sum of
+L:προηγέομαι	go first, lead the way
+L:ἁγνός	chaste, ritually pure (not καθαρός)
+L:ἐξαμάω	reap, mow down
+L:θερίζω	reap, harvest (in summer; not ἐξαμάω)
+L:μυρρίνη	myrtle branch, myrtle sprig
+L:ἐναλλάξ	alternately, crosswise
+L:ἀνάκτορον	palace; the inner shrine at Eleusis (not δῶμα)
+L:πότνια	lady (a title of goddesses; not δέσποινα)
+L:κοῦρος	boy, youth (poetic; not νεανίσκος)
+L:ὅλως	altogether, on the whole; (with a negative) at all (not πάνυ)
+L:ἵημι	send, throw, let go (the simple verb)
+L:ἀφίημι	let go, release, send away; give up
+L:συνθήκη	agreement, compact; (pl.) treaty (not ὁμόνοια)
+L:ἑκάτερος	each (of two)
+L:ἐπαγγέλλω	proclaim; (mid.) promise, offer (compound)
+L:πρόκειμαι	lie before; be offered (as a prize)
+L:προάγω	lead forward, lead on
+L:ἡλικία	age, time of life; one's years (not αἰών)
+L:τοιόσδε	such as this, as follows
+L:ὅταν	whenever (+ subjunctive)
+L:ἐπειδάν	when, once, after (+ subjunctive; not ὅταν)
+L:οἴκησις	dwelling, habitation (not δῶμα)
+L:ἀνθίσταμαι	stand against, resist (+ dat.)
+L:φυλακή	guard, watch; garrison (the duty)
+L:δείκνυμι	point out, show (not δηλόω)
+L:πηγή	spring, source (of a river; not κρήνη)
+L:βοτάνη	grass, pasture; herb (not χόρτος)
+L:συγγίγνομαι	keep company with, be with (+ dat.; not συνέρχομαι)
+L:ἀναδίδωμι	give forth, yield (crops)
+L:ἔνδοθεν	from within
+L:ἔξωθεν	from outside; outside
+L:δείδω	fear, dread (poetic; not φοβέομαι)
+L:τηλικοῦτος	so great; so old (of age)
+L:ἀποβάλλω	throw away; lose (by one's own fault)
+L:ἐνθένδε	from here, hence (not ἐντεῦθεν)
+L:ὀλιγοχρόνιος	lasting a short time
+L:μεθίημι	let go of, release; give up
+L:ἐκτός	outside (+ gen.)
+L:ἀγωγός	guide (who leads the way); water-channel
+L:χωρέω	make room, hold (contain); go
+L:ἐνδίδωμι	give in, yield, surrender
+L:στρατόπεδον	camp; army in camp
+L:τοσόσδε	so great, so much as this (in number or size; not τηλικοῦτος)
+L:εἰστίθημι	put in, put on board
+L:καθέζομαι	sit, be seated; (of an army) encamp
+L:τάττω	draw up (troops), station, assign
+L:ἰδέα	form, look; kind, sort (not ὄψις)
+L:ἐμμένω	abide by, stand by (+ dat.)
+L:χῶρος	place, piece of ground (poetic; not τόπος)
+L:ἐνάγω	urge on, induce (not προάγω)
+L:ἐξαμαρτάνω	go wrong, make a mistake, err
+L:ἐγκαλέω	bring a charge against, blame (+ dat. of the person)
+L:ζημιόω	punish (by a fine or penalty)
+L:ἐπιστήμη	knowledge, understanding (not τέχνη)
+L:ᾗπερ	by the very way that, just where
+L:ἀποκρύπτω	hide away (compound; something from someone)
+L:δημιουργός	craftsman, public worker
+L:δαιμόνιος	divine, uncanny; (in address) my good fellow
+L:ἐξουσία	power, licence, freedom to act (not ἐλευθερία)
+L:ἐπιβιόω	live on, survive (not περιγίγνομαι)
+L:ὁπότε	when (in indirect questions); whenever
+L:παιδεύω	educate, bring up
+L:φοιτάω	go regularly, frequent
+L:μελετάω	practise, rehearse; study
+L:διάλογος	dialogue, conversation (not συνουσία)
+L:νουθετέω	admonish, warn
+L:συνίημι	understand (what is said; not ἐπίσταμαι)
+L:διάνοια	thought, intention, meaning (not νοῦς)
+L:βάθρον	step, base, bench (not θρᾶνος)
+L:κακουργέω	do mischief, do harm (not ἐξαμαρτάνω)
+L:χρήσιμος	useful, serviceable
+L:ἥδομαι	enjoy, be pleased (+ dat. or participle)
+L:ὀργάω	be eager, long (for)
+L:ἀσκέω	exercise, train (the body; not μελετάω)
+L:πανήγυρις	festal assembly, national festival (not ἑορτή)
+L:σμικρός	small (the older spelling)
+L:τερπνός	delightful, pleasant (not ἡδύς)
+L:ἐμπίμπλημι	fill (with + gen.; not πληρόω)
+L:πτερόν	feather, wing (of a bird; not κέρας)
+L:αἰθήρ	upper air, bright sky (not οὐρανός)
+L:ἐφήμερος	lasting a day; creature of a day (not ὀλιγοχρόνιος)
+L:ὠφέλημα	benefit, advantage
+L:κοῦφος	light (in weight)
+L:φιλότης	friendship, love (poetic; not φιλία)
+L:ἱππεύς	horseman; (pl.) cavalry
+L:χείριστος	worst (in quality; not κάκιστος)
+L:πάμπολυς	very much, very great (not πλεῖστος)
+L:συχνός	long; many, frequent
+L:προαιρέομαι	choose in preference, prefer
+L:κρίνω	judge, decide (not διαγιγνώσκω)
+L:πάγχυ	altogether, entirely (poetic; not πάνυ)
+L:πάντως	in every way, by all means; surely (not γοῦν)
+L:ἀντίον	opposite, facing (+ gen.)
+L:καταστρέφω	overturn, upset (active)
+L:κυρέω	hit upon; happen to be (poetic)
+L:εὐδαιμονία	happiness, prosperity (prose)
+L:ζωή	life (being alive; not βίος)
+L:φαίνω	bring to light, show (not δηλόω)
+L:προθυμέομαι	be eager, be ready (+ inf.)
+L:ἐφίστημι	set over; be in charge of (+ dat.)
+L:κάθαρσις	purification (the act)
+L:χρῄζω	need, want (+ gen.; not δέομαι)
+L:ἐπικυρέω	light upon, meet with (+ dat.; compound)
+L:περιαιρέω	take off (from around), take away
+L:ὁπόθεν	from where (indirect question)
+L:ὅθεν	from where (relative), whence
+L:ἔπος	word (poetic); (pl.) verses, epic poetry (not ῥῆμα)
+L:συμβουλεύω	advise, counsel (+ dat.; not παραινέω)
+L:ἀπόλλυμι	destroy, ruin, lose; perish
+L:ἀποφαίνω	display, declare (not δείκνυμι)
+L:προσδοκάω	expect, look for (think likely)
+L:μόρος	fate, doom (not θάνατος)
+L:ἐξαρτύω	fit out, equip (ships; not κατασκευάζω)
+L:ἐλεινός	pitiable (the contracted spelling)
+L:συνταράττω	throw into confusion (not καταστρέφω)
+L:γλυκύς	sweet (to taste; not ἡδύς)
+L:μοχθηρός	wretched; (morally) worthless (not πονηρός)
+L:ἀταραξία	calm, freedom from disturbance (of mind)
+L:ὅποι	to where (indirect); wherever (motion; not ὅπου)
+L:ἐκεῖθεν	from there, thence (not ἐντεῦθεν)
+L:εὐτυχῶς	luckily, successfully
+L:τεχνίτης	craftsman, artisan (not δημιουργός)
+L:πέλαγος	the open sea, the high sea (not πόντος)
+L:ἔξω	outside (+ gen.; not ἐκτός)
+L:ψεύδομαι	lie, tell lies
+L:πότερος	which of the two? (direct question)
+L:ὁπότερος	which of the two (indirect question)
+L:ἱππικόν	cavalry (the force; not ἱππεύς)
+L:ἀπεῖπον	forbid; renounce, give up (not ἀφίημι)
+L:μαντεῖον	oracle (the seat of prophecy)
+L:χρηστήριον	oracle (not μαντεῖον)
+L:φρήν	heart, wits (poetic; not νοῦς)
+L:καταλύω	put an end to, overthrow, dissolve
+L:ἀντιόομαι	oppose, resist (+ dat.; poetic; not ἀνθίσταμαι)
+L:ἐπιχειρέω	attempt; attack (+ dat.; not ἐπιτίθημι)
+L:μέμφομαι	blame, find fault with (not ἐγκαλέω)
+L:τιμωρέω	avenge; (mid.) punish (not ζημιόω)
+L:φωνέω	speak, utter, call out
+L:διασκεδάννυμι	scatter abroad, disperse (compound)
+L:προστάττω	order, command (+ dat.; not ἀπονέμω)
+L:κτείνω	kill (not φονεύω)
+L:ὀπίσω	backwards, back (not ἔμπαλιν)
+L:ἄχρηστος	useless, unusable
+L:θρῴσκω	leap (poetic; not πηδάω)
+L:φροντίς	thought, care, worry (not διάνοια)
+L:ταραχή	confusion, disorder (tumult)
+L:ἐργασία	work, working (of a trade; not πόνος)
+L:θεσπίζω	prophesy, declare (of an oracle; not μαντεύομαι)
+L:ἐπιβαίνω	go onto, board, mount (+ gen.)
+L:προλέγω	foretell, say beforehand
+L:διαπέμπω	send off in different directions
+L:δέος	fear, dread (apprehension; not φόβος)
+L:φθέγγομαι	utter (a sound), speak out (not φωνέω)
+L:καταπαύω	bring to a stop, put an end to (compound)
+L:ἀναμιμνήσκω	remind (someone of something)
+L:ἀκρόπολις	citadel (of any city)
+L:ἀπολείπω	go away and leave, desert
+L:βλώσκω	come, go (poetic; not ἔρχομαι)
+L:αἰθρία	clear sky (not εὐδία)
+L:νηνεμία	windless calm (of the air)
+L:ὄλβος	happiness, wealth (poetic; not εὐδαιμονία)
+L:ἐπικρατέω	prevail, gain the mastery (compound; + gen.)
+L:ἔρρω	go away (to ruin), be gone (in curses)
+L:παρίσταμαι	stand beside, stand by (+ dat.)
+L:πορθέω	sack, ravage (a city)
+L:ἀνερωτάω	question, inquire (compound)
+L:ἐγγίγνομαι	arise in, be born in (compound; + dat.)
+L:ἄδην	to one's fill (not ἅλις)
+L:σπουδαῖος	serious, earnest; worthy
+L:συναιρέω	bring together; (in "to put it briefly") sum up
+L:τεύχω	make, fashion (poetic; not ποιέω)
+L:αὖ	in turn, on the other hand
+L:φαῦλος	poor, cheap, mean (of low quality; not κακός)
+L:ἐγκωμιάζω	praise, eulogize
+L:ἄλοχος	wife, bedfellow (poetic; not γυνή)
+L:διαμνημονεύω	keep in memory, recall; mention
+L:πέλας	near, close by (poetic; with the article: neighbours)
+L:μέγαρον	great hall (of a palace)
+L:μένος	might, force; fury (poetic; not κράτος)
+L:μέριμνα	care, anxious thought (poetic; not φροντίς)
+L:ἀπράγμων	minding one's own business, uninvolved
+L:ἀχρεῖος	useless, good for nothing (of people)
+L:ἐκλογίζομαι	reckon up, calculate (compound)
+L:ὀρέγομαι	reach out for, stretch out to (+ gen.)
+L:παραμελέω	neglect, pass over (compound)
+L:ὀξέως	sharply, keenly (not ταχέως)
+L:ἐκδίδωμι	give (a daughter) in marriage; give out
+L:διαιτάομαι	lead one's life, live (a way of life; not ζάω)
+L:κατασκεδάννυμι	scatter over, sprinkle over
+L:ἐγκατασκήπτω	fall upon, break out among (of a disease)
+L:καρδία	heart (the organ)
+L:νεώς	temple (the building; Attic declension; not ἱερόν)
+L:λεώς	people, folk (Attic declension)
+L:ἀνωφελής	unprofitable, of no use (not ἄχρηστος)
+L:λεπτός	thin, lean; fine
+L:συνάγω	gather together, assemble (people; not συλλέγω)
+L:φθόρος	destruction, ruin (not θάνατος)
+L:ἀποστέλλω	send away, dispatch (not διαπέμπω)
+L:εἴργω	shut in, confine; keep off
+L:τηρέω	watch, keep an eye on (not φυλάττω)
+L:φρουρέω	keep guard (as a sentry; not φυλάττω, not τηρέω)
+L:ὀλιγωρέω	make little of, slight (+ gen.)
+L:στέλλω	make ready, equip; send (not πέμπω)
+L:εὐρυχωρία	open space, plenty of room
+L:ἀντιπέρας	on the opposite side, across from (+ gen.)
+L:τάξις	post, place in the line; order (not κόσμος)
+L:προσπίπτω	fall upon, attack (+ dat.)
+L:σκεδάννυμι	scatter (the simple verb)
+L:ἔσω	inside, into (with motion; not ἔνδον)
+L:στρέφω	twist, turn about
+L:ἀδολεσχέω	prate, talk idly (not λαλέω)
+L:ἀφαιρέομαι	take away, deprive (someone of something)
+L:ἐμβιβάζω	put on board, embark (not εἰστίθημι)
+L:σπουδάζω	be keen, be in earnest
+L:ὑπομένω	stand firm, endure (stay and face)
+L:ἐπεισβαίνω	board after (someone; double compound)
+L:ἐπιδιώκω	pursue (closely; compound)
+L:ἐμπίμπρημι	set on fire (not καίω)
+L:σύνταξις	organising, putting in order (compound noun)
+L:ὑποτελέω	pay (as tribute; compound)
+L:ᾆσμα	song, ode (a thing sung; not μέλος)
+L:ἐκλέγω	pick out, select (not προαιρέομαι)
+L:μηδαμῇ	in no way, on no account (in a prohibition)
+L:ἀταξία	disorder, lack of discipline (of troops; not ταραχή)
+L:βαιός	small, little (poetic; not ὀλίγος)
+L:τριακοντούτης	lasting thirty years
+L:ὠστίζω	push, jostle (one another; not ὠθίζομαι)
+L:ἀθρόος	all together, in a body, crowded
+L:ὀδυνάω	cause pain, distress
+L:εἶτα	then, next (in a sequence)
+L:στένω	groan, lament (poetic)
+L:στυγέω	loathe, abhor (poetic; not μισέω)
+L:ἀδικέω	do wrong, be guilty (of injustice)
+L:τριακοντοῦτις	lasting thirty years (feminine form)
+L:ἀλαζών	braggart, boaster
+L:πατάσσω	strike, hit (with a blow; not τύπτω)
+L:φέναξ	cheat, humbug (not ἀλαζών)
+L:πλάτις	wife (comic)
+L:ἀτεράμων	hard, tough (unyielding)
+L:στιπτός	trodden hard, compacted
+L:ἔοικα	seem, be like (perfect with present sense; not δοκέω)
+L:ὅπῃ	which way, where (indirect question)
+L:ὀξύς	sharp, keen (of an edge; not ταχύς)
+L:μηνύω	inform, give information (against)
+L:τυχηρῶς	by chance, luckily
+L:ἐξόπισθε	behind, from behind (poetic compound)
+L:τρύβλιον	bowl, cup (for soup; not σκάφιον)
+L:ὅλος	whole, entire (complete; not πᾶς)
+L:ἀπαλλάττω	set free, rid; (pass.) be rid of, be quit of (+ gen.)
+L:πρόσθεν	forward, in front
+L:ἀπάγω	lead away (a person; arrest)
+L:ἄρα	so, then, it seems (inferential; not οὖν)
+L:εἰσηγέομαι	lead the way in (into a place); propose
+L:αἰτιάομαι	accuse, blame (+ acc.; not μέμφομαι)
+L:αἰδώς	sense of shame, reverence, modesty (not αἰσχύνη)

@@ -134,8 +134,13 @@ All of these are in the deck's options (the gear icon next to the deck → Optio
      - The hint never gives the answer away.
      - It always says enough to tell the form: the English of the sentence, and the grammar of the missing
        form (case and number, or tense, mood and person).
+     - A card that teaches a construction blanks all its words (a genitive absolute, οὐ μόνον … ἀλλὰ καί), and
+       the hint names the construction.
+     - Where the meaning would fit a synonym you know (ὁράω and βλέπω both "see"), the hint names the word's own
+       shade: "(poetic)", "(compound)", "(indirect question)", or a word it is not, "(not βλέπω)".
   3. Say the whole sentence aloud.
-- **Grade honestly:** *Again* if you didn't understand the audio, or the cloze answer was wrong.
+- **Grade honestly:** *Again* if you didn't understand the audio, or the cloze answer was wrong. If you wrote a
+  synonym that fits the sentence, grade *Hard*, not *Again*.
 - **When a new form arrives in a run of its paradigm** (σοφοῦ, σοφῷ, σοφῶν …), notice the pattern. When the run
   is over, write the paradigm out once by hand.
 - **Don't cram.** Doing the reviews every day matters more than how many new cards you add.
@@ -195,6 +200,8 @@ reading that author in the original.
   - There is a listening card and a cloze card.
   - The cloze hint gives the meaning of the missing word (never the Greek), the grammar of the form and the
     English of the sentence.
+  - Where the meaning would fit a synonym, the hint names the word's own shade, as in the core: "(epic)",
+    "(compound)", "(the simple verb)", or a word it is not that you know already.
   - The answer side shows the word's dictionary entry and where the sentence comes from (Xen. *An.* 4.7.24).
 - **Flags.** A few sentences are long or need their context.
   - These carry the tag `flag::long` or `flag::hard`.
@@ -207,10 +214,16 @@ All 14 works: *Anabasis*, *Cyropaedia*, *Hellenica*, *Memorabilia*, *Oeconomicus
 *Hiero*, *Agesilaus*, *Constitution of the Spartans*, *Ways and Means*, *The Cavalry Commander*,
 *On Horsemanship* and *On Hunting*.
 
-| Pack | Sentences | Cards | Download |
-|---|---|---|---|
-| Xenophon 1 · Guided reading (95%) | 462 | 924 | [`…Xenophon_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.2/Spoonfed_Ancient_Greek_DLC_Xenophon_1_Guided_reading.apkg) |
-| Xenophon 2 · Independent reading (98%) | 1,672 | 3,344 | [`…Xenophon_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.2/Spoonfed_Ancient_Greek_DLC_Xenophon_2_Independent_reading.apkg) |
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Xenophon.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.3/Spoonfed_Ancient_Greek_DLC_Xenophon.apkg) (version 1.3), both levels as subdecks.
+
+| Level | Sentences | Cards |
+|---|---|---|
+| 1 · Guided reading (95%) | 462 | 924 |
+| 2 · Independent reading (98%) | 1,672 | 3,344 |
+
+**Version 1.3** puts both levels in one file. Words whose meaning would fit a synonym get a hint that names their
+own shade (1,041 notes). Nothing else changes. It imports over 1.2 and keeps your review history; cards you already
+have stay in the decks they are in.
 
 **Version 1.2** adds the `also::hom` tags for the Homer pack; nothing else changes. Like every update, it imports
 over the old version and keeps your review history.
@@ -226,14 +239,20 @@ All 36 works of the Thrasyllan canon, from the *Euthyphro* to the *Letters*, the
 included. The dialogues that may not be Plato's are in too: *Alcibiades II*, *Hipparchus*, *Lovers*, *Theages*,
 *Clitophon*, *Minos* and *Epinomis*. References are to Stephanus pages (Pl. *Rep.* 431e).
 
-| Pack | Sentences | Cards | Download |
-|---|---|---|---|
-| Plato 1 · Guided reading (95%) | 387 | 774 | [`…Plato_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.1/Spoonfed_Ancient_Greek_DLC_Plato_1_Guided_reading.apkg) |
-| Plato 2 · Independent reading (98%) | 1,661 | 3,322 | [`…Plato_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.1/Spoonfed_Ancient_Greek_DLC_Plato_2_Independent_reading.apkg) |
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Plato.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.2/Spoonfed_Ancient_Greek_DLC_Plato.apkg) (version 1.2), both levels as subdecks.
+
+| Level | Sentences | Cards |
+|---|---|---|
+| 1 · Guided reading (95%) | 387 | 774 |
+| 2 · Independent reading (98%) | 1,661 | 3,322 |
 
 Plato's dialogue brings its own idioms, each a card of its own: ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά, πολλοῦ δεῖ
 and others. Many replies only make sense with the question before them: those cards carry `flag::hard` and their
 note says who speaks and about what.
+
+**Version 1.2** puts both levels in one file. Words whose meaning would fit a synonym get a hint that names their
+own shade (1,044 notes). Nothing else changes. It imports over 1.1 and keeps your review history; cards you already
+have stay in the decks they are in.
 
 **Version 1.1** adds the `also::hom` tags for the Homer pack; nothing else changes. It imports over 1.0 and keeps
 your review history.
@@ -243,10 +262,12 @@ your review history.
 The *Iliad* and the *Odyssey*, all 48 books. References are to book and line (Hom. *Il.* 17.471), and a sentence
 that runs over several lines keeps Homer's line breaks.
 
-| Pack | Sentences | Cards | Download |
-|---|---|---|---|
-| Homer 1 · Guided reading (95%) | 1,849 | 3,698 | [`…Homer_1_Guided_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.0/Spoonfed_Ancient_Greek_DLC_Homer_1_Guided_reading.apkg) |
-| Homer 2 · Independent reading (98%) | 1,648 | 3,296 | [`…Homer_2_Independent_reading.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.0/Spoonfed_Ancient_Greek_DLC_Homer_2_Independent_reading.apkg) |
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Homer.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.1/Spoonfed_Ancient_Greek_DLC_Homer.apkg) (version 1.1), both levels as subdecks.
+
+| Level | Sentences | Cards |
+|---|---|---|
+| 1 · Guided reading (95%) | 1,849 | 3,698 |
+| 2 · Independent reading (98%) | 1,648 | 3,296 |
 
 The core deck is Attic, and the core alone covers only 62% of Homer's words. So the pack teaches what is epic, one
 thing per card:
@@ -256,10 +277,16 @@ thing per card:
 - **The epic forms of about 320 words you already know,** such as κε(ν) for ἄν, νηός for νεώς and πτόλις for
   πόλις. Their hint says "(epic forms)", and the dictionary entry starts from the Attic word.
 
+**Version 1.1** puts both levels in one file. Homer has many synonyms (four words for "spear", a dozen for "kill"),
+so 1,960 notes get a hint that names the word's own shade: "(epic)", "(epithet of Achilles)", "(compound)".
+Nothing else changes. It imports over 1.0 and keeps your review history; cards you already have stay in the decks
+they are in.
+
 ### Installing a pack
 
-1. **Import** the apkg in Anki (File → Import). It adds a deck such as *Spoonfed Ancient Greek DLC::Plato 1 · Guided
-   reading (95%)* and changes nothing in the core deck.
+1. **Import** the apkg in Anki (File → Import). It adds a deck such as *Spoonfed Ancient Greek DLC::Plato*, with
+   the two levels as subdecks (*1 · Guided reading (95%)*, *2 · Independent reading (98%)*), and changes nothing in
+   the core deck. Do level 1 before level 2: in deck order, all of level 1's cards come first.
 2. **Give the new deck the same options as the core** (see *Deck options*). New cards must come in deck order, and
    new siblings must not be buried.
 

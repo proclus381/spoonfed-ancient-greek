@@ -1,0 +1,168 @@
+# item	the Cloze hint for a construction: names it without the Greek it blanks
+X:acc-abs	accusative absolute of an impersonal verb
+X:acc-adv	adverbial accusative: ‘not at all’
+X:acc-cognate	cognate accusative
+X:acc-inf	‘that …’ after a verb of thinking: accusative + infinitive
+X:acc-resp	accusative of respect: ‘in …’
+X:acc-space	accusative of extent of space
+X:acc-time	accusative of time: ‘for …’
+X:adj-inf	adjective + infinitive: ‘hard to …’
+X:adv-cmp	comparative adverb
+X:agomai-gyn	‘take a wife’ (middle)
+X:all-e	‘except, but’ after a negative
+X:an-iter	iterative: ‘would (used to)’
+X:aor-dramatic	dramatic aorist: ‘I am …’
+X:aor-gnomic	gnomic aorist (a general truth)
+X:aor-ingr	ingressive aorist
+X:art-adv	article + adverb: ‘the people (or days) of …’
+X:art-de	‘but he’: the article starting a clause
+X:art-gen	article + genitive: ‘son of …’
+X:art-inf	articular infinitive
+X:art-prep	article + prepositional phrase: ‘the people in …’
+X:art-ptc	article + participle: ‘those who …’
+X:art-repeat	attributive position with the article repeated
+X:attic-decl	“Attic” declension, acc. pl.
+X:attr	attributive position: article, adjective, noun
+X:attraction	relative attracted into the case of its antecedent
+X:aug-comp	aorist of a compound verb: where the augment goes
+X:autos-same	‘the same’: the pronoun after the article
+X:autos-self	‘himself’: the pronoun beside a noun
+X:chre-inf	after an impersonal verb: accusative + infinitive
+X:cmp-abs	‘too … to …’
+X:cond-flv	future less vivid condition: ‘should … would’
+X:cond-gen-past	past general condition: ‘whenever …’
+X:cond-gen-pres	present general condition: ‘whenever …’
+X:cond-indirect	condition in indirect speech after a past tense
+X:cond-mixed	mixed condition: past unreal, present result
+X:cond-unreal-past	unreal condition, past
+X:cond-unreal-pres	unreal condition, present
+X:correl	correlatives: ‘as many … so many’
+X:crasis	crasis
+X:dat-accomp	dative of accompaniment: ‘… and all’
+X:dat-agent	dative of agent with the perfect passive
+X:dat-cause	dative of cause: ‘out of …’
+X:dat-ethic	ethical dative: ‘please’
+X:dat-interest	dative of interest: ‘for …’
+X:dat-manner	dative of manner: ‘in …’
+X:dat-means	dative of means: ‘with …’
+X:dat-measure	dative of measure with a comparative: ‘by much’
+X:dat-poss	dative of possession: ‘… has’
+X:dat-resp	dative of respect: ‘by …’
+X:dat-time	dative of time: ‘on …’
+X:dat-verbs	verb with the dative
+X:deinos-inf	adjective + infinitive: ‘clever at …’
+X:delos-ptc	‘clearly …’: adjective + participle
+X:dem-pos	demonstrative with article + noun: ‘this …’
+X:demos-deme	‘deme’
+X:dendresi	‘trees’: the other dative plural
+X:dep-pass	passive deponent
+X:dia-acc	preposition + accusative: ‘because of …’
+X:dia-gen-time	preposition + genitive of time: ‘all through …’
+X:diapherei	impersonal: ‘it makes a difference’
+X:double-acc	verb with two accusatives
+X:e-than	‘than’ with a comparative (not the genitive)
+X:echon-ptc	‘keep on …’: participle of ‘have’
+X:ei-gar	‘if only’ + optative
+X:ei-kai	‘even though’
+X:epi-purpose	purpose: preposition + dative
+X:estin-hoi	‘there are some who’
+X:euthys-adj	‘straight’: the adjective
+X:euthys-ptc	‘as soon as …’: adverb + participle
+X:fear-me	fear clause: ‘that … may’
+X:gen-abs	genitive absolute
+X:gen-adj	adjective with the genitive
+X:gen-cause	genitive of cause: ‘for …’
+X:gen-charge	genitive of the charge
+X:gen-cmp	genitive of comparison: ‘than …’
+X:gen-excl	genitive in an exclamation
+X:gen-measure	genitive of measure
+X:gen-part	partitive genitive: ‘of …’
+X:gen-price	genitive of price: ‘for how much?’
+X:gen-sep	genitive of separation: ‘from …’
+X:gen-time	genitive of time within which
+X:gen-verbs	verb with the genitive
+X:heos-an	‘until’ + subjunctive (future time)
+X:hippos-fem	‘the cavalry’ (feminine)
+X:hist-pres	historical present
+X:hoios-te	‘be able’ + infinitive
+X:hopos-fut	after a verb of caring: conjunction + future indicative
+X:hopos-imper	‘see that …’: conjunction + future indicative
+X:hopos-purpose	purpose clause (not ἵνα)
+X:hos-about	‘about’ with a number
+X:hos-an	‘wherever’ + subjunctive
+X:hos-excl	‘how …!’ in an exclamation
+X:hos-fut-ptc	purpose: particle + future participle
+X:hos-ptc	‘claiming’: particle + participle
+X:hos-sup	particle + superlative: ‘as … as possible’
+X:hos-that	‘that’ after a verb of saying (not ὅτι)
+X:hos-to	‘to’ a person (not εἰς or πρός)
+X:hos-when	‘when’ (not ἐπεί)
+X:hos-while	‘as, while’ (not ἐν ᾧ)
+X:hosper-an-ei	‘just as if’
+X:hosper-ptc	‘as if’ + participle
+X:hoste-ind	actual result: conjunction + indicative
+X:hoste-inf	result: conjunction + infinitive
+X:impers	after an impersonal verb: who must do what
+X:impf-aspect	imperfect for the background, aorist for the event
+X:ind-pot	past potential: ‘one could have …’
+X:ind-question	indirect question: ‘whether’
+X:inf-purpose	infinitive of purpose: ‘to …’
+X:ion-art-rel	Ionic: the article as a relative pronoun
+X:ion-dat-pl	Ionic dative plural
+X:ion-ginomai	Ionic spelling of ‘happened’
+X:ion-men-nun	Ionic ‘so, then’
+X:ion-psil	Ionic: no aspiration
+X:ion-uncontr	Ionic: uncontracted form
+X:ion-xein	Ionic and poetic forms of ‘stranger’ and ‘those’
+X:kai-tauta	‘and that too’
+X:kata-gen	preposition + genitive: ‘down from …’
+X:keras	‘wing’ (of a fleet): gen. sg.
+X:lanthano-ptc	‘unnoticed’: verb + participle
+X:logos-ergon	‘in word … in fact …’
+X:me-doubt	cautious statement: ‘it may be …’
+X:me-fut-inf	after a verb of hoping: negative + future infinitive
+X:me-hoti	‘so far from … even’
+X:me-ou	double negative after ‘cannot’ + infinitive
+X:me-redundant	after a verb of hindering: negative + infinitive (not translated)
+X:men-de	‘some … others …’
+X:neg-double	two negatives: ‘no one … anything’
+X:neutpl	the verb of a neuter plural subject
+X:nom-inf	indirect statement, same subject: nominative + infinitive
+X:old-attic-ss	Old Attic spelling of ‘sea’
+X:opt-indirect	indirect statement after a past tense: optative
+X:opt-past	purpose clause after a past tense: optative
+X:opt-pot	potential: particle + optative
+X:opt-wish	wish: optative
+X:ou-me	negative of a participle with a general sense
+X:ou-me-strong	strong denial: ‘never’ + aorist subjunctive
+X:ou-monon	‘not only … but also’
+X:passive	the agent of a passive verb: ‘by …’
+X:peri-dat	‘for’ after a verb of fearing: preposition + dative
+X:pf-pres	perfect with a present meaning
+X:pf-subj	perfect subjunctive (periphrastic)
+X:pfm-3pl	perfect middle/passive, 3rd pl., of a consonant stem
+X:phainomai-ptc	‘clearly is’: verb + participle (not infinitive)
+X:phthano-ptc	‘before someone’: verb + participle
+X:porro-gen	‘far from’ + genitive
+X:pred-pos	predicative position: adjective outside article + noun
+X:prefix-assim	aorist of a compound: the prefix before the augment
+X:pres-pf	present with an expression of past time: ‘have been …ing’
+X:prin-an	‘until’ after a negative + subjunctive
+X:prin-inf	‘before’ + accusative and infinitive
+X:pro-pref	‘rather than’: preposition + genitive
+X:prolepsis	prolepsis: the subject of the question as object of the main verb
+X:ptc-begin	verb of ceasing + participle
+X:ptc-know	‘that …’ after a verb of seeing: accusative + participle
+X:pyra-pl	plural of ‘fire’: watch-fires
+X:rel-case	relative pronoun: case from its own clause
+X:rel-incorp	the antecedent drawn into the relative clause
+X:rel-purpose	purpose: relative + future indicative
+X:subj-delib	deliberative subjunctive: ‘are we to …?’
+X:subj-hort	‘let us not …’: hortatory subjunctive
+X:subj-prohib	prohibition: negative + aorist subjunctive
+X:ti-de	elliptical question turning to a new point
+X:tithemi-make	‘make someone something’: two accusatives
+X:tynchano-ptc	‘happen to …’ + participle
+X:verbal-teos	verbal adjective of necessity + dative of agent
+X:verbal-tos	verbal adjective in -τός
+X:wish-unreal	unattainable wish
