@@ -2,7 +2,8 @@
 
 An expansion pack is a deck of an author's own sentences. Each sentence brings exactly one new word or idiom, and
 everything else in it is already known from the core deck or from earlier cards of the pack. This page explains
-how the sentences are chosen, checked and translated, using the Xenophon, Plato and Homer packs as the examples.
+how the sentences are chosen, checked and translated, using the Xenophon, Plato, Homer and Tragedy packs as
+the examples.
 
 ## 1. Scope
 
@@ -20,6 +21,14 @@ how the sentences are chosen, checked and translated, using the Xenophon, Plato 
     of them.
   - Homer's pack covers the *Iliad* and the *Odyssey*, about 187,000 running words. The core covers only 62% of
     them, because Homer's forms are not Attic (§4, *Homer's forms*).
+  - The Tragedy pack is the one pack with three authors: Aeschylus, Sophocles and Euripides, 33 plays, about
+    241,000 running words. The core covers 75.5% of them. Alone, Aeschylus and Sophocles are too small for a pack
+    (a quarter of Aeschylus's words are forms he uses once), and the three share one poetic language.
+    - **Each poet counts equally** when the miner ranks the words: a word's weight is its share of each poet's
+      own words (`--balance`), so Euripides's 60% of the text does not drown Aeschylus.
+    - **A level that cannot reach its target is named for what it reaches.** Words used once in all of tragedy
+      are 2.1% of its running words, and the miner needs a word twice. Tragedy's level 2 reaches 95.6%, so it is
+      "2 · Independent reading (96%)". By poet: Euripides 97.3%, Sophocles 96.9%, Aeschylus 92.6%.
 
 ## 2. The text and its analysis
 
@@ -32,6 +41,9 @@ how the sentences are chosen, checked and translated, using the Xenophon, Plato 
   - The same method works for any author in GLAUx. Nothing depends on hand-made treebanks of a few works.
   - For Homer, GLAUx's analysis is the hand-made Perseus Ancient Greek Dependency Treebank. References are to book
     and line (Hom. *Il.* 17.471), and a card shows Homer's line breaks.
+  - For tragedy, GLAUx's analysis is the hand-made treebank for Aeschylus, five plays of Sophocles and the
+    *Medea*, and automatic for the rest. Each word has its line and its speaker, so a reference reads
+    Eur. *Med.* 1069 (Μήδεια), and a card shows the verse breaks.
 
 ## 3. Which sentences may become cards
 
@@ -54,7 +66,9 @@ A card is a grammatical sentence that makes sense on its own.
     ἐπεί, ὅτε, ὄφρα, ἵνα, εἰ or ἠΰτε;
   - a quotation cut in the middle. A lone quotation mark at the edge of a unit is dropped instead, because Homer's
     speeches run over many sentences;
-  - a unit with a gap, a crux or an athetised word in the edition.
+  - a unit with a gap, a crux or an athetised word in the edition;
+  - in drama, a unit that two speakers share: a line split between speakers, or a sentence the analysis cut
+    wrongly (`--one-speaker`). `speaker_fix.tsv` corrects a speaker the analysis has wrong.
 - **Names:** a capitalised word inside a sentence is a name, whatever its lemma in the analysis (Ξάνθε is the
   horse, not ξανθός).
 - **δέ and μέν … δέ stay** («Ὁ δὲ Κῦρος …»). They belong to the author's sentences.
@@ -86,6 +100,15 @@ A card is a grammatical sentence that makes sense on its own.
     starts from the Attic word.
   - **New words** need only the features their ending shows plainly (-οιο, -φι, -εσσι, -μεν(αι), -οιιν).
   - **Elided forms** are tried with each vowel they may have lost.
+- **Tragedy's forms** (`--dialect tragic`) are Homer's layer plus what tragedy adds. Twelve features got a card:
+  - the Doric of the lyrics: `F:dor.alpha` (μάτηρ, γᾶ, τάν), `F:dor.gen-pl-ᾶν` (τᾶν θεᾶν);
+  - old Attic: `F:att.ξυν` (ξύν, ξυμφορά);
+  - poetic endings: `F:poet.αισι`, `F:poet.μεσθα`, `F:ion.αται` (ὀλοίατο), `F:epic.εσσι`, `F:epic.3pl-ν`,
+    `F:epic.no-augment`, `F:epic.apocope`, `F:epic.lengthening`;
+  - `F:aphaeresis` (᾽στί, ᾽γώ after a long vowel).
+  - **Which forms of a known word get a card of their own** is a list here (`own_forms.tsv`: χερός, σέθεν,
+    ὔμμιν …), not a rule. Any other form of a core word that the analyser cannot read counts as an Attic form
+    it lacks. Without the list, hundreds of plain Attic forms would have become cards.
 - **Spelling variants** count as one word:
   - -ττ- and -σσ-, -ρρ- and -ρσ-;
   - γιγν- and γιν-, ξυν- and συν-;
@@ -117,6 +140,9 @@ The review also:
   - A word that turned out to be a core word leaves the pack.
   - For Homer, `work/dlc/hom/lemma_fix.tsv` corrects single forms (πυρόν is πυρός "wheat", not πῦρ), so the
     sentence stays usable.
+  - `lemma_fix.tsv` may name a tag, a work, or every form of a lemma (`*`): ἀίω and ἀΐω are one word that the
+    analysis files under two lemmas. `lemma_keep.tsv` lists lemmas that must not be merged into a core word
+    (ἦ "truly" is not ἤ, φώς "man" is not φῶς).
 
 ## 6. The cards in Anki
 
@@ -124,7 +150,8 @@ The review also:
   - The build reads the fields, the card templates and the CSS from the core's `project/build.py`, so a pack's
     note type is always the core's.
 - **One file per pack.** The two levels are subdecks of `Spoonfed Ancient Greek DLC::<Author>`:
-  `…::1 · Guided reading (95%)` and `…::2 · Independent reading (98%)`. All of level 1 comes before level 2.
+  `…::1 · Guided reading (95%)` and `…::2 · Independent reading (98%)` (96% for Tragedy). All of level 1 comes
+  before level 2.
 - **The cloze hint** gives three things:
   - the gloss, without any Greek;
   - the grammar of the missing form, from its tag in the sentence (case and number, or tense, mood and person);
@@ -133,7 +160,7 @@ The review also:
   - **Synonyms.** Where the gloss would fit another word just as well (ἔγχος, ἐγχείη and δόρυ are all "spear"),
     the hint names the word's own shade instead: "(epic)", "(compound)", "(the simple verb)", "(of an army)",
     or a rival the learner knows, "(not φημί)". `work/dlc/<pack>/cloze_glosses.tsv` holds these glosses: 1,129
-    Xenophon words, 1,143 Plato words, 2,053 Homer words.
+    Xenophon words, 1,143 Plato words, 2,053 Homer words, 2,638 Tragedy words.
     - The rivals are the core's words, the pack's own words and the other packs' words whose gloss shares a whole
       sense (`work/dlc/syn_rivals.py`).
     - A rival named in a hint is a core word or a word the pack teaches earlier, never one that only another
@@ -141,8 +168,8 @@ The review also:
       initials.
     - The deck descriptions say: if you wrote a synonym that fits the sentence, grade *Hard*, not *Again*.
 - **Tags:**
-  - `dlc::xen`, `dlc::pl` or `dlc::hom`;
-  - `item::L_<lemma>`, `item::C_<idiom>`, and for Homer `item::F_<feature>` or `item::E_<lemma>`;
+  - `dlc::xen`, `dlc::pl`, `dlc::hom` or `dlc::trag`;
+  - `item::L_<lemma>`, `item::C_<idiom>`, and for Homer and Tragedy `item::F_<feature>` or `item::E_<lemma>`;
   - `level::1` or `level::2`;
   - `flag::long` / `flag::hard`;
   - `also::<pack>::<level>` when another pack teaches the same item, e.g. `also::xen::1` on a Plato note or
@@ -155,6 +182,8 @@ The review also:
   other's cards stay n+1 once the items it shares with the first are suspended (`tag:also::<pack>`): each word
   a remaining card uses comes from the core, from the pack's own earlier cards, or from the first author.
   - Item keys must mean the same in every pack, so the lemma corrections are shared by all packs.
+  - Two packs may use one key for two different words (ἐνδέω "bind" and ἐνδέω "lack", πῶμα "lid" and πῶμα
+    "drink"). `work/dlc/not_same.tsv` lists them, and such notes get no `also::` tag.
 - **Updates keep cards.**
   - The items of a released version are listed in `work/dlc/<pack>/released.txt`. The next version keeps them
     even past its coverage target, so an update never takes away a card that is still correct.
@@ -166,7 +195,8 @@ The review also:
 ## 7. Rebuilding a pack
 
 The scripts are in `work/dlc/`. They need the GLAUx XML of the author (`corpus/glaux/xml/` for Xenophon,
-`corpus/glaux_pl/xml/` for Plato, `corpus/glaux_hom/xml/` for Homer) and Python with `requirements.txt`.
+`corpus/glaux_pl/xml/` for Plato, `corpus/glaux_hom/xml/` for Homer, `corpus/glaux_trag/xml/` for the tragedians)
+and Python with `requirements.txt`.
 
 ```bash
 .venv/bin/python work/dlc/core_known.py          # what the core deck teaches → work/tmp/core_known.pkl
@@ -189,3 +219,5 @@ work/dlc/xen/mine.sh                             # → work/dlc/xen/xen.cards.ts
 | `work/dlc/xen/released.txt`, `guid_keep.tsv` | the items of the last release (kept by the next); renamed items' old keys |
 | `work/dlc/pl/…` | the same files for Plato (`work/dlc/pl/mine.sh`) |
 | `work/dlc/hom/…` | the same files for Homer (`work/dlc/hom/mine.sh`), plus `attic_forms.tsv` and `lemma_fix.tsv` |
+| `work/dlc/trag/…` | the same files for Tragedy (`work/dlc/trag/mine.sh`), plus `own_forms.tsv`, `lemma_keep.tsv`, `speaker_fix.tsv` |
+| `work/dlc/not_same.tsv` | item keys that are two different words in two packs: no `also::` tag between them |

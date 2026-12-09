@@ -44,6 +44,11 @@ LEVEL = int(sys.argv[sys.argv.index('--level') + 1]) if '--level' in sys.argv el
 BOTH = '--both' in sys.argv                            # one apkg, the levels as subdecks (2026-12-03)
 # the levels of every pack, by the share of the author's words a reader then knows (docs/DLC_PLAN.md §14)
 LEVEL_NAME = {1: ('Guided reading', 95), 2: ('Independent reading', 98)}
+STATS_F = os.path.join(os.path.dirname(CARDS), PACK + '.stats.txt')          # written by mine.py
+STATS = open(STATS_F, encoding='utf-8').read() if os.path.exists(STATS_F) else ''
+m = re.search(r'by core \+ pack: ([\d.]+)%', STATS)
+if m and round(float(m.group(1))) < 98:                 # a pack that cannot reach 98% says what it does reach
+    LEVEL_NAME[2] = (LEVEL_NAME[2][0], round(float(m.group(1))))             # Tragedy: 96% (words used once)
 os.makedirs(OUT, exist_ok=True)
 nfc = lambda s: ud.normalize('NFC', s)  # noqa: E731
 
@@ -68,7 +73,7 @@ MODEL = genanki.Model(
     css=CSS, sort_field_index=0)
 assert "1846207541, 'Spoonfed Ancient Greek'," in src, 'the core note type changed: update build_pack.py'
 
-DECK_IDS = {'xen': 1846207610, 'pl': 1846207620, 'hdt': 1846207630, 'hom': 1846207640}
+DECK_IDS = {'xen': 1846207610, 'pl': 1846207620, 'hdt': 1846207630, 'hom': 1846207640, 'trag': 1846207650}
 if LEVEL:
     lname, lpct = LEVEL_NAME[LEVEL]
     DECK_NAME = 'Spoonfed Ancient Greek DLC::%s %d · %s (%d%%)' % (AUTHOR, LEVEL, lname, lpct)
@@ -84,6 +89,14 @@ WORKS = {'0032-001': 'Xen. Hell.', '0032-002': 'Xen. Mem.', '0032-003': 'Xen. Oe
          '0032-013': 'Xen. Eq.', '0032-014': 'Xen. Cyn.'}
 WORKS.update(WORKS_PL)
 WORKS.update({'0012-001': 'Hom. Il.', '0012-002': 'Hom. Od.'})              # book.line: Hom. Il. 1.1
+AESCH = ['Supp.', 'Pers.', 'PV', 'Sept.', 'Ag.', 'Cho.', 'Eum.']             # line numbers: Aesch. Ag. 1
+SOPH = ['Trach.', 'Ant.', 'Aj.', 'OT', 'El.', 'Phil.', 'OC']
+EUR = ['Cyc.', 'Alc.', 'Med.', 'Heracl.', 'Hipp.', 'Andr.', 'Hec.', 'Supp.', 'HF', 'Ion', 'Tro.', 'El.', 'IT', 'Hel.',
+       'Phoen.', 'Or.', 'Bacch.', 'IA', 'Rhes.']
+for tlg, who, plays in (('0085', 'Aesch.', AESCH), ('0011', 'Soph.', SOPH), ('0006', 'Eur.', EUR)):
+    WORKS.update({'%s-%03d' % (tlg, i + 1): '%s %s' % (who, w) for i, w in enumerate(plays)})
+# a pack of several authors: who they are, and "their … them" for "his … him" in the deck descriptions
+SEVERAL = {'trag': 'Aeschylus, Sophocles and Euripides'}
 
 # ------------------------------------------------------------------ grammar of a form, for the hint
 TENSE = {'p': 'present', 'i': 'imperfect', 'a': 'aorist', 'f': 'future', 'r': 'perfect', 'l': 'pluperfect',
@@ -151,6 +164,10 @@ for p in REVIEWS:
 WORD = re.compile(r"[Ͱ-Ͽἀ-῿̀-ͯ᾽']+")
 
 
+def acute(s):
+    return nfc(ud.normalize('NFD', s).replace('\u0300', '\u0301')).lower()
+
+
 def mark(greek, form, kind):
     """the new word in red (Greek field) / blanked (cloze) / red answer"""
     m = None
@@ -158,6 +175,10 @@ def mark(greek, form, kind):
         m = re.search(re.escape(nfc(form)), nfc(greek), re.I)
     for x in ([] if m else WORD.finditer(greek)):
         if nfc(x.group(0)).lower() == nfc(form).lower():
+            m = x
+            break
+    for x in ([] if m else WORD.finditer(greek)):    # the unit ends at this word: its grave is an acute in the sentence
+        if acute(x.group(0)) == acute(form):
             m = x
             break
     if not m:
@@ -176,6 +197,13 @@ for d in sorted(os.listdir(os.path.join(ROOT, 'work', 'dlc'))):
         rows = [l.split('\t') for l in open(f, encoding='utf-8').read().splitlines() if l.strip()]
         h = rows[0]
         OTHER[d] = {r[h.index('item')]: (r[h.index('level')] if 'level' in h else '') or '1' for r in rows[1:]}
+NOT_SAME = set()                # work/dlc/not_same.tsv: item, pack, pack — one key, two words (φῶς "light", φώς "man"):
+f = os.path.join(ROOT, 'work', 'dlc', 'not_same.tsv')          # no also:: tag between those two packs
+if os.path.exists(f):
+    for l in open(f, encoding='utf-8').read().splitlines():
+        q = l.split('\t')
+        if len(q) == 3 and not l.startswith('#'):
+            NOT_SAME |= {(q[0], q[1], q[2]), (q[0], q[2], q[1])}
 GUID_KEEP = {}                  # work/dlc/<pack>/guid_keep.tsv: new item key → the key a released version had, whose
 f = os.path.join(ROOT, 'work', 'dlc', PACK, 'guid_keep.tsv')   # note ID the item keeps (renamed or merged lemmas)
 if os.path.exists(f):
@@ -217,10 +245,13 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
     notes_f = html.escape(re.sub(r'^tag fix: [^()]*\([a-z][\w-]{8}\)(; )?', '', rv.get('note', '')))   # the fix is for the hint only
     work = os.path.splitext(c.get('file', ''))[0]
     ref = '%s %s' % (WORKS.get(work) or ABBR.get(PACK, PACK), c['ref'])
-    key = c['item'] if c['item'][:2] in ('C:', 'F:', 'E:', 'X:') else 'L:' + c['item']   # F: feature, E: a word's epic forms
+    if PACK in SEVERAL and c.get('speaker'):            # drama: who speaks — Eur. Med. 706 (Μήδεια)
+        ref += ' (%s)' % c['speaker']
+    key =c['item'] if c['item'][:2] in ('C:', 'F:', 'E:', 'X:') else 'L:' + c['item']   # F: feature, E: a word's epic forms
     item = key.replace(':', '_', 1).replace(' ', '_')
     tags = ['dlc::' + PACK, 'item::' + item] + (['flag::' + rv['flag']] if rv.get('flag') and rv['flag'] != 'ok' else [])
-    tags += ['also::%s::%s' % (o, OTHER[o][c['item']]) for o in sorted(OTHER) if c['item'] in OTHER[o]]   # §3.3
+    tags += ['also::%s::%s' % (o, OTHER[o][c['item']]) for o in sorted(OTHER)
+             if c['item'] in OTHER[o] and (c['item'], PACK, o) not in NOT_SAME]   # §3.3
     g = genanki.guid_for('spoonfed-dlc', PACK, GUID_KEEP.get(key, key))
     note = genanki.Note(model=MODEL, guid=g, tags=tags,
                         fields=['%s%04d' % (PACK, n), hl, '[sound:%s]' % fn, html.escape(rv['english']), new, notes_f,
@@ -234,9 +265,7 @@ for n in sorted(k for k in cards if k in review and (not LEVEL or int(cards[k].g
 
 name = 'Spoonfed_Ancient_Greek_DLC_%s%s.apkg' % (AUTHOR.replace(' ', '_'),
                                                  '_%d_%s' % (LEVEL, LEVEL_NAME[LEVEL][0].replace(' ', '_')) if LEVEL else '')
-m = re.search(r'covered by the core: ([\d.]+)%', open(os.path.join(os.path.dirname(CARDS), PACK + '.stats.txt'),
-                                                       encoding='utf-8').read()) \
-    if os.path.exists(os.path.join(os.path.dirname(CARDS), PACK + '.stats.txt')) else None
+m = re.search(r'covered by the core: ([\d.]+)%', STATS)
 CORE = ' (the core deck alone gives about %d%%)' % round(float(m.group(1))) if m else ''   # Homer 62%, Xenophon 90%
 path = os.path.join(OUT, name)
 LEVEL_DESC = {
@@ -249,6 +278,24 @@ DESC = ('Spoonfed Ancient Greek DLC: %s, in his own words. Every sentence brings
         'else comes from the core deck or earlier cards of this pack. Where a word\'s meaning would fit a synonym you '
         'know, the Cloze hint names its own shade; if you wrote a synonym that fits the sentence, grade <i>Hard</i>, not '
         '<i>Again</i>.' % AUTHOR)
+if PACK in SEVERAL:                                    # Tragedy: three poets
+    who = SEVERAL[PACK]
+    LEVEL_DESC = {lv: t.replace("all of %s\'s works", 'all the surviving plays of ' + who.replace('%', '%%'))
+                  .replace('read him', 'read them') + '%.0s' for lv, t in LEVEL_DESC.items()}
+    # each poet's own figure (mine.py --balance counts the poets equally; Aeschylus stays behind the other two)
+    POET = {'0085': 'Aeschylus', '0011': 'Sophocles', '0006': 'Euripides'}
+    per = {t: (round(float(a)), round(float(b))) for t, a, b in
+           re.findall(r'^author (\d{4}): .*?level 1 ([\d.]+)%, level 2 ([\d.]+)%', STATS, re.M)}
+    each = lambda i: ', '.join('%s %d%%%%' % (POET[t], per[t][i]) for t in POET if t in per)  # noqa: E731
+    if per:
+        LEVEL_DESC[1] = LEVEL_DESC[1].replace('. One word in twenty', ': %s. One word in twenty' % each(0))
+    if per and LEVEL_NAME[2][1] < 98:
+        LEVEL_DESC[2] = ('Level 2, <b>Independent reading</b>: every other word the three poets use at least twice that '
+                         'a sentence can teach on its own. After it you know about %d%%%% of their words (%s). Most of the '
+                         'rest are words that occur once in all of tragedy, above all in the choral songs and in '
+                         'Aeschylus: those a commentary explains. Do level 1 first.%%.0s' % (LEVEL_NAME[2][1], each(1)))
+    DESC = DESC.replace('%s, in his own words' % AUTHOR, '%s (%s), in their own words' % (AUTHOR, who)) \
+        .replace('one new word or idiom', 'one new word, form or idiom')
 deck = genanki.Deck(DECK_IDS.get(PACK, 1846207699) + LEVEL, DECK_NAME,
                     description=DESC + (('<br><br>' + LEVEL_DESC[LEVEL] % AUTHOR) if LEVEL else
                                         ('<br><br>' + '<br><br>'.join(LEVEL_DESC[lv] % AUTHOR for lv in (1, 2))) if BOTH else ''))

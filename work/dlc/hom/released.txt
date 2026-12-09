@@ -1,4 +1,4 @@
-# items of dlc-homer-1.1 (2026-12-03; the same as 1.0): mine.sh passes them as --keep, so a later version keeps their cards
+# items of dlc-homer-1.2 (2026-12-09; the same as 1.0): mine.sh passes them as --keep, so a later version keeps their cards
 F:epic.no-augment
 F:epic.οιο
 F:ion.eta

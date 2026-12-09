@@ -38,6 +38,7 @@ def earlier(cards_path):
 
 cmd = sys.argv[1]
 cards = rows(sys.argv[2])
+d = os.path.dirname(os.path.abspath(sys.argv[2]))
 by_item, by_key = earlier(sys.argv[2])
 if cmd == 'show':
     a, b = int(sys.argv[3]), int(sys.argv[4])
@@ -47,8 +48,9 @@ if cmd == 'show':
             if (c['item'], nfc(c['greek'])) in by_key:
                 continue
             known = by_item.get(c['item'])
-            print('%s [%s|%s|%s] %s %s %s%s%s' % (c['n'], c['item'], c['form'], c['tag'], os.path.splitext(c['file'])[0][-3:],
-                                                c['ref'], c['greek'], ('   P: %s = %s' % known) if known else '',
+            sp = ' ' + c['speaker'] + ':' if c.get('speaker') and os.path.basename(d) == 'trag' else ''   # drama: who speaks
+            print('%s [%s|%s|%s] %s %s%s %s%s%s' % (c['n'], c['item'], c['form'], c['tag'], os.path.splitext(c['file'])[0][-8:],
+                                                c['ref'], sp, c['greek'], ('   P: %s = %s' % known) if known else '',
                                                 ('  || ' + c['forms']) if c.get('forms') else ''))   # Homer: epic needs
 elif cmd == 'merge':
     batch = rows(sys.argv[3])

@@ -46,6 +46,10 @@ def opt(name):
 
 UNIT_FILES, FREQ_FILES = opt('--units'), opt('--freq')
 DIALECT = (opt('--dialect') or [''])[0]                # epic: Homer's forms are items too (docs/DLC_PLAN.md §22)
+TRAGIC = DIALECT == 'tragic'                           # tragic: the epic layer, Doric ᾱ, aphaeresis, split crasis (§29)
+BALANCE = '--balance' in args                          # count each author (the file name's TLG number) equally
+ONE_SPEAKER = '--one-speaker' in args                  # drama: a unit two speakers share is no sentence
+DUMP_NEED = (opt('--dump-need') or [''])[0]            # write the form layer's findings (item, tokens, forms) and stop
 ATTIC_FILES = opt('--attic')                           # GLAUx treebanks of an Attic author: their forms are Attic
 ATTIC_FORMS = set()                                    # --attic-forms FILE: form TAB lemma the review found Attic
 for p in opt('--attic-forms'):
@@ -53,12 +57,39 @@ for p in opt('--attic-forms'):
         if l.strip() and not l.startswith('#'):
             f, lm = (l.rstrip('\n').split('\t') + [''])[:2]
             ATTIC_FORMS.add((K.nfc(f.strip()), K.nfc(lm.strip())))
-LEMMA_FIX = {}                                         # --lemma-fix FILE: form TAB GLAUx lemma TAB right lemma [TAB postag]
+LEMMA_FIX = {}                                         # --lemma-fix FILE: form TAB GLAUx lemma TAB right lemma [TAB postag [TAB only this postag [TAB only this work]]]
+#   (form * = every form of that lemma: one word that GLAUx files under two lemmas, ἀίω and ἀΐω)
 for p in opt('--lemma-fix'):                           # the review's corrections of GLAUx lemmas (πυρόν is πυρός, not πῦρ)
     for l in open(p, encoding='utf-8'):
         if l.strip() and not l.startswith('#'):
-            f, wrong, right, tag = (l.rstrip('\n').split('\t') + ['', '', ''])[:4]
-            LEMMA_FIX[(K.nfc(f.strip()).lower(), K.nfc(wrong.strip()))] = (K.nfc(right.strip()), tag.strip())
+            f, wrong, right, tag, cond, only = (l.rstrip('\n').split('\t') + [''] * 5)[:6]   # cond: only tokens GLAUx
+            LEMMA_FIX.setdefault((K.nfc(f.strip()).lower(), K.nfc(wrong.strip())), []).append(   # tags so (ναός fem. gen.);
+                (K.nfc(right.strip()), tag.strip(), cond.strip(), only.strip()))                # only: in this work (0006-002)
+SPEAKER_FIX, SPEAKER_NAME = {}, {}                     # --speaker-fix FILE: work TAB first line TAB last line TAB speaker
+for p in opt('--speaker-fix'):                         # (GLAUx gives OC 887-890 to Oedipus: it is Theseus who enters), or
+    for l in open(p, encoding='utf-8'):                # = TAB GLAUx's label TAB the right one («Αγγελος Α»)
+        if l.strip() and not l.startswith('#'):
+            f = [K.nfc(x.strip()) for x in l.rstrip('\n').split('\t')]
+            if f[0] == '=':
+                SPEAKER_NAME[f[1]] = f[2]
+            else:
+                SPEAKER_FIX.setdefault(f[0], []).append((int(f[1]), int(f[2]), f[3]))
+COMMON_CAP = {'Βάκχευμα', 'Βακχεία', 'Βάκχευσις', 'Μοῦσα', 'Ἐρινύς'}   # nouns of that kind (tragedy)
+OWN = None                                             # --own-forms FILE: lemma TAB regex on the bare form. With it, a
+OWN_ANY = []                                           # core word's unexplained form needs E:lemma only if it matches:
+for p in opt('--own-forms'):                           # every other one is an Attic form the analyser lacks (tragedy).
+    OWN = OWN or {}                                    # «~lemma regex TAB form regex TAB key»: a stem any compound
+    for l in open(p, encoding='utf-8'):                # shares (προσπίτνω needs E:πίπτω)
+        if l.strip() and not l.startswith('#'):
+            c = l.rstrip('\n').split('\t')
+            if c[0].startswith('~'):
+                OWN_ANY.append((re.compile(c[0][1:].strip()), re.compile(c[1].strip()), K.nfc(c[2].strip())))
+            else:
+                OWN[K.nfc(c[0].strip())] = re.compile(c[1].strip())
+LEMMA_KEEP = set()                                     # --lemma-keep FILE: GLAUx lemmas norm_lemma must leave alone
+for p in opt('--lemma-keep'):                          # (πρέσβυς is not πρεσβύτερος, ὠμός not ὦμος, ὅστε not ἅτε)
+    LEMMA_KEEP |= {K.nfc(l.split('\t')[0].strip()) for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')}
+DUMP_NORM = (opt('--dump-norm') or [''])[0]            # write GLAUx lemma → the lemma the miner makes of it, and stop
 EXTRA = set()
 for p in opt('--known'):
     EXTRA |= {K.nfc(l.strip()) for l in open(p, encoding='utf-8') if l.strip() and not l.startswith('#')}
@@ -95,7 +126,7 @@ VARIANT = [('σσ', 'ττ'), ('ρσ', 'ρρ'), ('γιν', 'γιγν'), ('ξυν'
 def norm_lemma(lemma):
     """the treebank's lemma as the core spells it, or the treebank's own"""
     l = nfc(re.sub(r'\d+$', '', lemma or '')).strip().lstrip(';;·,.')   # «;τίς»: a tokenisation slip
-    if l in CORE or l in EXTRA:
+    if l in CORE or l in EXTRA or l in LEMMA_KEEP:
         return l
     b = bare(l)
     for a, z in VARIANT:
@@ -154,6 +185,7 @@ APOS = str.maketrans({'ʼ': '᾽', '’': '᾽', "'": '᾽', '᾿': '᾽'})
 def load(path):
     """→ sentences: [(ref, [word dicts])]"""
     out = []
+    work = os.path.splitext(os.path.basename(path))[0]
     for s in ET.parse(path).getroot().iter('sentence'):
         words = []
         for w in s.iter('word'):
@@ -163,13 +195,29 @@ def load(path):
             if not d.get('form') and d.get('form_original'):
                 d['gap'] = '1'                            # an athetised word: «{ἔρδον}», no form of its own
             d['form'] = nfc((d.get('form') or '').translate(APOS))
+            if d.get('speaker'):
+                d['speaker'] = SPEAKER_NAME.get(nfc(d['speaker']), d['speaker'])
+                for lo, hi, who in SPEAKER_FIX.get(work, ()):
+                    if (d.get('line') or '').isdigit() and lo <= int(d['line']) <= hi:
+                        d['speaker'] = who
+            if words and words[-1]['form'].endswith('-') and len(words[-1]['form']) > 1 and not d['form'].startswith('-'):
+                d['crasis'] = '1'                         # «κα- κοὐδέν»: the treebank's split of a crasis
             d['lemma_raw'] = d.get('lemma', '')
             d['lemma'] = norm_lemma(d.get('lemma', ''))
             d['postag'] = (d.get('postag') or '---------').ljust(9, '-')
-            fix = LEMMA_FIX.get((d['form'].lower(), d['lemma']))
-            if fix:
-                d['lemma'] = d['lemma_raw'] = fix[0]
-                d['postag'] = fix[1].ljust(9, '-') if fix[1] else d['postag']
+            raw = nfc(re.sub(r'\d+$', '', d['lemma_raw']))
+            if TRAGIC and raw.endswith('ειμι') and d['lemma'].endswith('έρχομαι') and d['lemma'] not in core_reads(d['form']):
+                d['lemma'] = raw                          # πρόσεστι, ἐπῆν: πρόσειμι, ἔπειμι "be", not "go"
+            if TRAGIC and raw[:1].isupper() and (d['postag'][:1] in 'va' or raw in COMMON_CAP):
+                f0 = d['form'].lstrip('᾽')               # βακχεύω, διόδοτος, μοῦσα "song": a common word that GLAUx
+                if f0[:1].islower() and bare(f0)[:1] == bare(raw)[:1]:   # files under a capital (not τἄργος)
+                    d['lemma_raw'] = raw[0].lower() + raw[1:]
+                    d['lemma'] = norm_lemma(d['lemma_raw'])
+            for right, tag, cond, only in LEMMA_FIX.get((d['form'].lower(), d['lemma']), ()) or LEMMA_FIX.get(('*', d['lemma']), ()):
+                if (not cond or d['postag'] == cond.ljust(9, '-')) and (not only or only == work):
+                    d['lemma'] = d['lemma_raw'] = right
+                    d['postag'] = tag.ljust(9, '-') if tag else d['postag']
+                    break
             words.append(d)
         first = next((i for i, d in enumerate(words) if re.search(r'\w', d['form'])), 0)
         for i, d in enumerate(words):                   # a capitalised word inside the sentence is a name, whatever
@@ -208,8 +256,8 @@ def lemma_known(w, taught):
     l = w['lemma']
     if l in CORE or l in EXTRA or l in taught or is_name(l, w['postag']):
         return True
-    if l in CONTEXT_LEMMAS:                             # set by a context rule: the form alone would mislead
-        return False
+    if l in CONTEXT_LEMMAS or l in LEMMA_KEEP:          # set by a context rule, or a homograph of a core word (ἦ
+        return False                                    # "truly", οὗ "where"): the form alone would mislead
     return any(a in CORE or a in taught for a in core_reads(w['form']))
 
 
@@ -254,6 +302,7 @@ def compatible(tg, t):
     tg, t = tg.lower(), t.lower()                       # the core writes A for the second aorist (v3sAia)
     pos = lambda c: 'a' if c in 'apm' else c            # noqa: E731  ἄλλος, δύο: adjective, pronoun or numeral
     return (tg[:1] == '-' or pos(tg[:1]) == pos(t[:1])) and all(x == y or '-' in (x, y) or i == 4 and 'e' in (x, y) or i == 5
+                                             or TRAGIC and i == 6 and {x, y} == {'n', 'v'}   # φίλαι: voc. as nom.
                                              for i, (x, y) in enumerate(zip(tg[1:8], t[1:8])))   # voice e = m/p; gender aside
 
 
@@ -264,6 +313,8 @@ def reads_bare(b, lemma, t, same=False):
     ok = [(l, tg) for l, tg, src in BARE_AN.get(b, ()) if not (unaugm and src == 'gre')]   # not the NT's ἴδον
     if same:
         lb = bare(lemma)
+        if TRAGIC and t[1:8].strip('-') == '' and any(l == lemma and tg[1:8].strip('-') == '' for l, tg in ok):
+            return True                                 # an indeclinable, whatever part of speech each source calls it
         return any((l == lemma or l in CORE and bare(l)[:4] == lb[:4] and len(lb) > 3) and compatible(tg, t)
                    for l, tg in ok)
     return any(l in CORE and compatible(tg, t) for l, tg in ok)
@@ -296,6 +347,24 @@ def transforms(b, t, lemma=''):
     first = lb.endswith(('α', 'η', 'ησ', 'ασ')) or t[6:7] == 'f'              # first declension (θεάων, Ἀτρεΐδαο)
     v, past = t[:1] == 'v', t[:1] == 'v' and t[4:5] == 'i' and t[3:4] in 'ial'
     out = _subs(b, 'η', 'α', 'F:ion.eta')                                   # ἡμέρη: η for ᾱ
+    if TRAGIC:
+        out += _subs(b, 'α', 'η', 'F:dor.alpha')                            # μάτηρ, γᾶ, τάν, ἁ: lyric ᾱ for η
+        if t[7:8] == 'g' and t[2:3] == 'p' and b.endswith('αν'):
+            out.append((b[:-2] + 'ων', 'F:dor.gen-pl-ᾶν'))                  # τᾶν θεᾶν = τῶν θεῶν
+        for a, z in (('ξυν', 'συν'), ('ξυμ', 'συμ'), ('ξυγ', 'συγ'), ('ξυλ', 'συλ'), ('ξυσ', 'συσ'), ('ξυρ', 'συρ')):
+            out += _subs(b, a, z, 'F:att.ξυν') if a in b else []            # ξύν, ξυμφορά: old Attic for συν-
+        if t[7:8] == 'd' and t[2:3] == 'p':
+            for e in ('αισιν', 'αισι'):
+                if b.endswith(e):
+                    out.append((b[:-len(e)] + 'αισ', 'F:poet.αισι'))           # τέχναισι: as -οισι, in the first decl.
+        if v:
+            out += _subs(b, 'μεσθα', 'μεθα', 'F:poet.μεσθα')                # βουλόμεσθα = βουλόμεθα
+        if b.startswith(('κειθ', 'κεισ')):
+            out.append(('ε' + b, 'X:ion-xein'))                             # κεῖθεν, κεῖσε: as κεῖνος
+        if v and bare(lemma).startswith('ανα') and b.startswith(('αμβ', 'αμπ', 'αμφ', 'αμμ', 'ανσ', 'αντ', 'ανδ')):
+            out.append(('ανα' + b[2:], 'F:epic.apocope'))                   # ἀμβάς, ἀμπνέω, ἀντέλλω
+        if v and bare(lemma).startswith('κατα') and b[:4] in ('κατθ', 'καππ', 'καββ', 'καδδ', 'καλλ', 'κατθ'):
+            out.append(('κατα' + b[3:], 'F:epic.apocope'))                  # κάτθανε, κάππεσε
     out += [(b[:-3] + 'ου', 'F:epic.οιο')] if b.endswith('οιο') else []     # λόγοιο
     if t[7:8] == 'g' and t[2:3] == 's' and b.endswith(('αο', 'εω')):
         out.append((b[:-2] + 'ου', 'F:epic.gen-αο'))                       # Ἀτρεΐδαο, Ἀτρεΐδεω
@@ -360,6 +429,12 @@ def plain_features(b, t, lemma=''):
         out.add('F:epic.εσσι')                                              # πόδεσσι
     if t[7:8] == 'd' and t[2:3] == 'p' and re.search('(οισιν?|ησιν?|ηισ)$', b):
         out.add('X:ion-dat-pl')
+    if TRAGIC and t[7:8] == 'd' and t[2:3] == 'p' and re.search('αισιν?$', b):
+        out.add('F:poet.αισι')
+    if TRAGIC and t[:1] == 'v' and re.search('μεσθα?$', b):
+        out.add('F:poet.μεσθα')
+    if TRAGIC and t[:1] == 'v' and t[1:3] == '3p' and t[4:5] == 'o' and re.search('(οι|αι)ατο?$', b):
+        out.add('F:ion.αται')                                               # ὀλοίατο, δεξαίατ᾽: -ατο for -ντο
     if t[:1] == 'v' and t[4:5] == 'n' and re.search('μεν(αι)?$', b):
         out.add('F:epic.inf-μεν')
     if t[2:3] == 'd' and b.endswith('οιιν'):
@@ -369,6 +444,24 @@ def plain_features(b, t, lemma=''):
     return out
 
 
+def doric_new(b, lb, t):
+    """a new word in a Doric form (tragic lyric): ᾱ where its own lemma has η (ἆμαρ: ἦμαρ, ψυχάν: ψυχή, ἐμόλοντο …)"""
+    if not TRAGIC or 'α' not in b or 'η' not in lb and not lb.endswith('οσ'):
+        return set()
+    k = len(lb) - 2                                     # the stem: all but the lemma's last two letters
+    diff = [i for i in range(min(k, len(b))) if b[i] != lb[i]]
+    if diff and len(b) >= k and all(b[i] == 'α' and lb[i] == 'η' for i in diff):
+        return {'F:dor.alpha'}                          # ἆμαρ, μάτηρ-like: α for the stem's η
+    sg = t[2:3] == 's'
+    if lb.endswith('η') and sg and b[:len(lb) - 1] == lb[:-1] and b[len(lb) - 1:] in ('α', 'αν', 'ασ'):
+        return {'F:dor.alpha'}                          # a first-declension noun in -η: -α, -αν, -ας
+    if lb.endswith('οσ') and sg and t[6:7] == 'f' and b[:k] == lb[:k] and b[k:] in ('α', 'αν', 'ασ') and lb[k - 1:k] not in ('ε', 'ι', 'ρ'):
+        return {'F:dor.alpha'}                          # the feminine of an adjective in -ος: -α for -η
+    if t[:1] == 'v' and b.endswith('μαν'):
+        return {'F:dor.alpha'}                          # -μαν for -μην
+    return set()
+
+
 _NEED = {}
 
 
@@ -376,6 +469,8 @@ def w_need(w):
     """the items a token needs besides its lemma (empty unless --dialect)"""
     if not DIALECT or punct(w) or is_name(w['lemma'], w['postag']):
         return frozenset()
+    if w.get('crasis') or TRAGIC and w['form'].endswith('-'):   # κοὐδέν, τἀμά, ἁγώ, and the split-off «κα-»: the
+        return frozenset()                              # core teaches crasis (X:crasis)
     k = (w['form'], w['lemma'], w['postag'])
     if k not in _NEED:
         _NEED[k] = frozenset(epic_need(*k))
@@ -385,9 +480,25 @@ def w_need(w):
 def epic_need(form, lemma, t):
     form = form.lstrip('-')                             # GLAUx splits οὐδέ into οὐ + -δέ, οἶκόνδε into οἶκον + -δε
     b = bare(form)
+    aph = set()
+    if TRAGIC and form.startswith('᾽') and len(b) > 1:   # aphaeresis (prodelision): ᾽στί, ᾽γώ, ᾽πί after a long vowel
+        aph = {'F:aphaeresis'}
+    if TRAGIC and re.search('ξυ[νμγλσρ]', b) and not re.search('ξυ[νμγλσρ]', bare(lemma)):
+        d = ud.normalize('NFD', form)                   # ξύν, ξυμφορά: old Attic for συν-, a form of its own even
+        d = re.sub('ξ(?=υ[̀-ͯ]*[νμγλσρ])', 'σ', d)   # where Xenophon's text has it too (--attic)
+        d = re.sub('Ξ(?=υ[̀-ͯ]*[νμγλσρ])', 'Σ', d)
+        return {'F:att.ξυν'} | epic_need(nfc(d), lemma, t)
     if lemma not in CORE:
-        return plain_features(b, t, lemma)
-    starts = [b]
+        return plain_features(b, t, lemma) | aph | doric_new(b, bare(lemma), t)
+    starts = ['ε' + b, 'α' + b] if aph else [b]
+    if TRAGIC:
+        if b.startswith('εσ') and bare(lemma).startswith('εισ'):
+            starts.append('εισ' + b[2:])                # ἐσβαίνω, ἐσῆλθε: the core reads ἐς as εἰς
+        d = ud.normalize('NFD', form.lower())
+        if '\u0314' in d[:4] and bare(lemma)[:2] != b[:2]:   # an unsplit crasis with the article or relative
+            for a, zs in (('ου', ('ε', 'ο')), ('ηυ', ('ευ',)), ('α', ('ε', 'α', '')), ('ω', ('ο', 'α'))):   # οὑμός,
+                if b.startswith(a):                     # οὑξ, ηὑσέβεια, ἅπαθον, ἅτερος, ὡνήρ (X:crasis)
+                    starts += [z + b[len(a):] for z in zs]
     if form.endswith('᾽'):                              # elided: through the full form (τότ᾽, θ᾽ = τε)
         st = b[:-1] + {'θ': 'τ', 'φ': 'π', 'χ': 'κ'}[b[-1]] if b[-1:] in 'θφχ' else b
         starts += [x + v for x in {b, st} for v in ('α', 'ε', 'ο', 'ι', 'αι')]   # Homer also elides -αι (βούλομ᾽)
@@ -396,17 +507,23 @@ def epic_need(form, lemma, t):
     exact = [a for a in (K.analyses(form) or []) if a[2] in ('gen', 'extra', '')]
     if any(reads_bare(x, lemma, t) for x in starts) or \
             any(a[0] == lemma or a[0] in CORE and (compatible(a[1], t) or a[1][:1] == 'x') for a in exact):
-        return set()
+        return aph
     if t[:1] in 'dcgbri' and bare(lemma) in starts:     # an indeclinable, whatever its accent (ὣς, μη)
-        return set()
+        return aph
     if (form, lemma) in ATTIC_FORMS:                    # the review found it Attic (ἐβόησα, ἔριδα)
-        return set()
-    level = [(x, frozenset()) for x in starts]
+        return aph
+    if OWN is not None:
+        if lemma in OWN and OWN[lemma].search(b):
+            return {'E:' + lemma} | aph
+        for lrx, frx, key in OWN_ANY:
+            if lrx.search(bare(lemma)) and frx.search(b):
+                return {key} | aph
+    level = [(x, frozenset(aph)) for x in starts]
     for depth in (1, 2):                                # one feature, or two together (ποίεε: augment + contraction)
         nxt = []
         for x, fs in level:
             for y, f in transforms(x, t, lemma):
-                if fs and (f == 'F:epic.lengthening' or 'F:epic.lengthening' in fs):
+                if fs - aph and (f == 'F:epic.lengthening' or 'F:epic.lengthening' in fs):
                     continue                            # metrical lengthening explains a form only on its own
                 g = fs | {f}
                 if reads_bare(y, lemma, t, same=True):
@@ -415,9 +532,17 @@ def epic_need(form, lemma, t):
         level = nxt if depth == 1 else []
     pf = plain_features(b, t, lemma)
     if not pf and t[2:3] == 'd' and not (t[4:5] == 'i' and t[3:4] in 'ial' and b[:1] not in 'εηω'):
-        return set()                                    # a dual: the core teaches the dual endings (χαίρετον); not
+        return aph                                      # a dual: the core teaches the dual endings (χαίρετον); not
                                                         # an unaugmented past dual (στήτην)
-    return pf or {'E:' + lemma}
+    if OWN is not None:
+        if lemma in OWN and OWN[lemma].search(b):
+            return {'E:' + lemma} | aph
+        lb = bare(lemma)
+        for lrx, frx, key in OWN_ANY:
+            if lrx.search(lb) and frx.search(b):
+                return {key} | aph
+        return pf | aph                                 # an Attic form the analyser lacks: known with its word
+    return (pf or {'E:' + lemma}) | aph
 
 
 def finite_main(w):
@@ -456,19 +581,74 @@ def idioms_in(words):
 
 
 # ------------------------------------------------------------------ frequencies in the author
-FREQ = collections.Counter()
-SIG = collections.Counter()                            # (lemma, items the form needs) → tokens: for the coverage
+# --balance: each author's tokens weigh the same in sum (the tragedians: Aeschylus is a sixth of the text, a third
+# of the count). RAW keeps the plain counts: the floor and the cards' freq column use them.
+def group_of(fn):
+    return os.path.basename(fn)[:4] if BALANCE else ''
+
+
+if DUMP_NORM:                                          # every GLAUx lemma the miner turns into a core word
+    pairs = collections.defaultdict(collections.Counter)
+    for p in FREQ_FILES:
+        for ref, words, fn in load(p):
+            for w in words:
+                r = nfc(re.sub(r'\d+$', '', w.get('lemma_raw') or ''))
+                if not punct(w) and r != w['lemma'] and not is_name(w['lemma'], w['postag']):
+                    pairs[(r, w['lemma'])][w['form']] += 1
+    with open(DUMP_NORM, 'w', encoding='utf-8') as fo:
+        for (r, l), c in sorted(pairs.items(), key=lambda kv: -sum(kv[1].values())):
+            fo.write('%s\t%s\t%d\t%s\n' % (r, l, sum(c.values()), ' '.join('%s:%d' % x for x in c.most_common(6))))
+    print('lemmas changed: %d pairs → %s' % (len(pairs), DUMP_NORM))
+    sys.exit(0)
+def count_lemma(w):
+    """the word a token is counted under: its lemma, or (tragic) the core word the core reads its form as"""
+    l = w['lemma']
+    if not TRAGIC or l in CORE or l in EXTRA or l in CONTEXT_LEMMAS or l in LEMMA_KEEP:
+        return l
+    cr = sorted(a for a in core_reads(w['form']) if a in CORE)
+    return cr[0] if cr else l
+
+
+RAW = collections.Counter()
+GSIG = collections.defaultdict(collections.Counter)   # author → (lemma, items the form needs) → tokens
+GIDIOM = collections.defaultdict(collections.Counter)
+NEEDF = collections.defaultdict(collections.Counter)  # item → forms that need it (--dump-need)
 for p in FREQ_FILES:
+    g = group_of(p)
     for ref, words, fn in load(p):
         for w in words:
             if not punct(w) and not is_name(w['lemma'], w['postag']):
-                FREQ[w['lemma']] += 1
+                cl = count_lemma(w)
+                RAW[cl] += 1
                 nd = w_need(w)
-                SIG[(w['lemma'], nd)] += 1
+                GSIG[g][(cl, nd)] += 1
                 for k in nd:
-                    FREQ[k] += 1
+                    RAW[k] += 1
+                    if DUMP_NEED:
+                        NEEDF[k][w['form'] + '=' + w['lemma']] += 1
         for k, a, b in idioms_in(words):
-            FREQ[k] += 1
+            RAW[k] += 1
+            GIDIOM[g][k] += 1
+GTOT = {g: sum(c.values()) for g, c in GSIG.items()}
+NTOT = sum(GTOT.values())
+WEIGHT = {g: NTOT / len(GTOT) / GTOT[g] for g in GTOT}  # 1 for a single author
+FREQ = collections.Counter()                           # weighted: what the greedy order goes by
+SIG = collections.Counter()                            # (lemma, items the form needs) → weighted tokens: the coverage
+for g, c in GSIG.items():
+    for (lem, nd), n in c.items():
+        SIG[(lem, nd)] += n * WEIGHT[g]
+        FREQ[lem] += n * WEIGHT[g]
+        for k in nd:
+            FREQ[k] += n * WEIGHT[g]
+    for k, n in GIDIOM[g].items():
+        FREQ[k] += n * WEIGHT[g]
+if DUMP_NEED:
+    with open(DUMP_NEED, 'w', encoding='utf-8') as fo:
+        for k, c in sorted(NEEDF.items(), key=lambda kv: -sum(kv[1].values())):
+            fo.write('%s\t%d\t%s\n' % (k, sum(c.values()), ' '.join('%s:%d' % x for x in c.most_common(12))))
+    print('form layer: %d tokens, %d with a need; %d items → %s' % (
+        NTOT, sum(n for c in GSIG.values() for (l, nd), n in c.items() if nd - KNOWN0), len(NEEDF), DUMP_NEED))
+    sys.exit(0)
 
 # ------------------------------------------------------------------ units
 CONNECT = {'δέ', 'γάρ', 'οὖν', 'ἀλλά', 'καί', 'τοίνυν', 'μέντοι', 'ἀτάρ', 'οὐκοῦν', 'τε'}
@@ -523,7 +703,7 @@ SUBORD = {'ὅτι', 'διότι', 'ἐπεί', 'ἐπειδή', 'ὅτε', 'ὁ
           'πρίν', 'ἕως', 'ἐπάν', 'ἐπειδάν', 'ἐπήν', 'ὅπου', 'μέχρι', 'ἡνίκα', 'ὁπηνίκα'}   # not ὅθεν: a relative connective
 ENCLITIC = {'που', 'πω', 'πωσ', 'πη', 'ποτε', 'ποθι', 'τισ', 'τι', 'τινα', 'τινοσ', 'τινι', 'τε', 'τ', 'θ', 'γε', 'γ',
             'περ', 'νυ', 'νυν', 'ρα', 'ρ', 'τοι', 'μιν', 'κε', 'κεν', 'κ', 'χ', 'μοι', 'μευ', 'σευ', 'σφι', 'σφιν', 'σφεασ',
-            'με', 'σε', 'μου', 'σου', 'σοι', 'μ', 'σ'}           # not οἱ, ἑ: the unaccented article and pronoun
+            'με', 'σε', 'μου', 'σου', 'σοι', 'μ', 'σ', 'νιν', 'σφε'}           # not οἱ, ἑ: the unaccented article and pronoun
 SAY = {'φημί', 'ἠμί'}                                  # verbs of saying used parenthetically (ἔφη, ἦν δ᾽ ἐγώ)
 DROPPED = collections.Counter()
 
@@ -535,6 +715,8 @@ def bad_unit(ws, all_ids):
         return 'excluded'
     if t.count('"') % 2:
         return 'quotation cut'
+    if ONE_SPEAKER and len({w.get('speaker') for w in ws if not punct(w) and w.get('speaker')}) > 1:
+        return 'two speakers'                           # a line two speakers share (antilabe), or a mis-cut sentence
     if any(w.get('gap') for w in ws):
         return 'gap or Latin in the text'               # an athetised line («{…}») inside the unit
     if re.search(r'[A-Za-z?†]', t):
@@ -609,7 +791,9 @@ def units_of(ref, words, fn):
                     span = span[1:]
                 if span and len(span) < len([x for x in words if not punct(x)]):
                     res.append(('C', span))
-    return [(kind, ref, ws, fn) for kind, ws in res]
+    def uref(ws):                                       # drama: the line the unit itself starts at
+        return next((w['line'] for w in ws if not punct(w) and w.get('line')), ref) if TRAGIC else ref
+    return [(kind, uref(ws), ws, fn) for kind, ws in res]
 
 
 UNITS = []
@@ -631,6 +815,7 @@ for p in UNIT_FILES:
                 continue
             tx, vs = text_of(ws), text_of(ws, lines=True)
             UNITS.append(dict(kind=kind, ref=r, file=f, words=ws, n=n, text=tx,
+                              lyric=TRAGIC and any(k.startswith('F:dor.') for w in ws for k in w_need(w)),
                               verse=vs if vs != tx and vs.replace(' ¦', '') == tx else ''))
 
 
@@ -647,6 +832,8 @@ def score(u):
         s += 0.5
     if re.search(r'[\[\]†<>]', u['text']):
         s += 10
+    if u.get('lyric'):
+        s += 1.5                                        # drama: a spoken line before a sung one, where there is one
     return s
 
 
@@ -689,12 +876,14 @@ LEVELS = [float(x) for x in (opt('--levels') or [str(TARGET)])]
 TARGET = max(LEVELS + [TARGET])
 tok_total = sum(SIG.values())
 REQ = {}                                               # signature → the items it still waits for
+REQSET = {}
 BY_REQ = collections.defaultdict(list)
 core_cov = 0
 for sg, n in SIG.items():
     lem, nd = sg
     r = ({lem} if lem not in CORE and lem not in EXTRA else set()) | {k for k in nd if k not in KNOWN0}
     REQ[sg] = len(r)
+    REQSET[sg] = frozenset(r)
     for k in r:
         BY_REQ[k].append(sg)
     if not r:
@@ -712,7 +901,7 @@ for i, nw in enumerate(need):
 taught, cards, used, curve = set(), [], set(), []
 cov = core_cov
 while len(cards) < MAX:
-    cands = [l for l, us in single.items() if us and l not in taught and FREQ[l] >= FLOOR]
+    cands = [l for l, us in single.items() if us and l not in taught and RAW[l] >= FLOOR]
     if 100 * cov / tok_total >= TARGET:
         cands = [l for l in cands if l in KEEP]        # past the target: only what a released version had
     if not cands:
@@ -744,7 +933,7 @@ while len(cards) < MAX:
         w = next(w for w in u['words'] if w['lemma'] == item or item in core_reads(w['form']))
         form, tag = w['form'], w['postag']
     sp = collections.Counter(w.get('speaker') or '' for w in u['words'] if not punct(w)).most_common(1)
-    cards.append(dict(item=item, freq=FREQ[item], ref=u['ref'], kind=u['kind'], text=u['text'], form=form,
+    cards.append(dict(item=item, freq=RAW[item], ref=u['ref'], kind=u['kind'], text=u['text'], form=form,
                       tag=tag, file=u['file'], score=round(score(u), 1), level=level,
                       speaker=sp[0][0] if sp else '',    # GLAUx's speaker: in a narrated dialogue, the narrator
                       verse=u.get('verse', ''),
@@ -770,7 +959,7 @@ for p in FREQ_FILES:
         TOKS += [w for w in words if not punct(w) and not is_name(w['lemma'], w['postag'])]
 tok_core = sum(1 for w in TOKS if known_tok(w, set())) / len(TOKS)
 tok_pack = sum(1 for w in TOKS if known_tok(w, taught)) / len(TOKS)
-left = sorted(((FREQ[l], l) for l in FREQ if not l.startswith('C:') and l not in CORE and l not in EXTRA and l not in taught
+left = sorted(((RAW[l], l) for l in RAW if not l.startswith('C:') and l not in CORE and l not in EXTRA and l not in taught
                and l not in KNOWN0), reverse=True)
 with open(OUT + '.stats.txt', 'w', encoding='utf-8') as fo:
     msg = ('pack %s: %d units (%d sentences); sentences fully known after the core: %d; cards mined: %d\n'
@@ -781,5 +970,31 @@ with open(OUT + '.stats.txt', 'w', encoding='utf-8') as fo:
               ', '.join('%d: %.1f%%' % x for x in curve), FLOOR, sum(1 for f, l in left if f >= FLOOR),
               ', '.join('%s %d' % (l, f) for f, l in left[:30])))
     msg += 'units left out: %s\n' % ', '.join('%s %d' % kv for kv in DROPPED.most_common())
+    once = [l for l, n in RAW.items() if n == 1 and l[:2] not in ('C:', 'F:', 'E:', 'X:') and l not in CORE and l not in EXTRA]
+    twice = sum(RAW[l] for f, l in left if f >= FLOOR)
+    msg += 'words used once: %d (%.1f%% of the tokens); tokens of the words not reached (freq ≥ %d): %d (%.1f%%)\n' % (
+        len(once), 100 * len(once) / NTOT, FLOOR, twice, 100 * twice / NTOT)
+    if BALANCE:                                         # each author's own coverage, after the core and each level
+        upto = {lv: {c['item'] for c in cards if c['level'] <= lv} for lv in range(1, len(LEVELS) + 1)}
+        for g in sorted(GSIG):
+            cv = ['core %.1f%%' % (100 * sum(n for sg, n in GSIG[g].items() if not REQSET[sg]) / GTOT[g])]
+            cv += ['level %d %.1f%%' % (lv, 100 * sum(n for sg, n in GSIG[g].items() if REQSET[sg] <= its) / GTOT[g])
+                   for lv, its in upto.items()]
+            msg += 'author %s: %d tokens; %s\n' % (g, GTOT[g], ', '.join(cv))
+        for g in sorted(GSIG):                          # and card by card: where each author passes a threshold
+            got, seen, line = sum(n for sg, n in GSIG[g].items() if not REQSET[sg]), set(), []
+            wait = {sg: set(REQSET[sg]) for sg in GSIG[g] if REQSET[sg]}
+            by = collections.defaultdict(list)
+            for sg, r in wait.items():
+                for k in r:
+                    by[k].append(sg)
+            for i, c in enumerate(cards, 1):
+                for sg in by.get(c['item'], ()):
+                    wait[sg].discard(c['item'])
+                    if not wait[sg]:
+                        got += GSIG[g][sg]
+                if i % 500 == 0 or i == len(cards):
+                    line.append('%d: %.1f%%' % (i, 100 * got / GTOT[g]))
+            msg += 'author %s by cards: %s\n' % (g, ', '.join(line))
     fo.write(msg)
 print(msg)
