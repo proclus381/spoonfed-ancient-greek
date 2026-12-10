@@ -1,0 +1,70 @@
+# form	GLAUx lemma (as the miner normalises it)	right lemma	new postag (optional)	only tokens with this GLAUx postag (optional): the review's corrections of GLAUx lemmas
+# κατά περ is Ionic καθάπερ "just as" (GLAUx: καθά), not the preposition
+κατά	κατά	καθάπερ		c
+κατά	κατά	καθάπερ		d
+κατὰ	κατά	καθάπερ		c
+κατὰ	κατά	καθάπερ		d
+# Ionic ἀποδείκνυμι (aor. ἀπεδεξάμην "display, perform; declare", pf. ἀποδέδεγμαι "appoint"), not ἀποδέχομαι "accept":
+# every aorist and perfect GLAUx files under ἀποδέχομαι in Herodotus (only ἀποδέκεσθαι, ἀποδεκομένοισι mean "accept")
+ἀπεδέδεκτο	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδέδεκται	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεδέχαται	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεδεγμένον	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεδεγμένος	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεδέχθαι	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεδέχθω	ἀποδέχομαι	ἀποδείκνυμι
+ἀπεδέχθη	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεχθεὶς	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεχθέω	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδέξαιο	ἀποδέχομαι	ἀποδείκνυμι
+ὅμηρος	ὅμηρος	Ὅμηρος
+ἀποδεξάμενος	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεξάμενοι	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεξαμένου	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεξαμένη	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδεξόμενοί	ἀποδέχομαι	ἀποδείκνυμι
+ἀπεδέξατο	ἀποδέχομαι	ἀποδείκνυμι
+ἀποδέξασθαι	ἀποδέχομαι	ἀποδείκνυμι
+ἀπεδέξαντο	ἀποδέχομαι	ἀποδείκνυμι
+# εἰρίνεος "woollen" (Ionic, = ἐρεοῦς), not ἐρίνεος "of the wild fig": all six forms in Herodotus
+*	ἐρίνεος	εἰρίνεος
+περιθέωμεν	περιθέω	περιτίθημι
+# ἕλος "marsh" (gen. pl. ἑλέων), not ἕλη "sunlight"
+*	ἕλη	ἕλος
+# πατρώιος is the Ionic form of πατρῷος (E:πατρῷος), not a word of its own
+*	πατρώϊος	πατρῷος
+# διακέεται is Ionic διάκειμαι (3 pl. διακέαται), not a verb διακέομαι
+*	διακέομαι	διάκειμαι
+# πατέομαι "eat", not πατέω "tread": all three πατέονται in Herodotus
+πατέονται	πατέω	πατέομαι
+# θῆλυς "female" (Ionic fem. θήλεα), not θηλή "nipple": all three θηλέων
+θηλέων	θηλή	θῆλυς
+# Πέρσαι, Πέρσῃσι "Persians", not πέρθω (its true forms πέρθεται, πέρσαντες stay)
+πέρσαι	πέρθω	Πέρσης
+πέρσῃσι	πέρθω	Πέρσης
+# ἐκρήγνυμι "break out", not ἐξαράσσω: both forms (ἐκραγείη, ἐξερράγη)
+*	ἐξαράσσω	ἐκρήγνυμι
+# ἄξοντες "to fetch" is the future of ἄγω, not ἄγνυμι (ἀγνύμενος stays)
+ἄξοντες	ἄγνυμι	ἄγω
+# ἐνιαχῇ "in some places" (LSJ, Hdt. 1.199, 2.19), not ἐνηχέω: both forms
+*	ἐνηχέω	ἐνιαχῇ
+# περιείη "was alive" is περίειμι (εἰμί), not περιίημι (περιησόμεθα stays)
+περιείη	περιίημι	περίειμι
+# ἐπήισε "perceived" is ἐπαΐω, not ἐπαείδω (ἐπαείδει "sings" stays)
+ἐπήισε	ἐπαείδω	ἐπαΐω
+# σπάνιος "rare" filed under the noun σπάνις (σπάνι stays)
+σπάνιος	σπάνις	σπάνιος
+# τὸ περίμετρον "circuit": one word, not a second item περίμετρος
+*	περίμετρος	περίμετρον
+# one word, two GLAUx lemmas: each pair below would teach the same word twice (2026-12-10)
+# ὑποκρίνομαι "answer" is the middle of ὑποκρίνω, which the pack already teaches
+*	ὑποκρίνομαι	ὑποκρίνω
+# προάστειον "suburb": two forms filed under the spelling προάστιον
+*	προάστιον	προάστειον
+# ἐπείρομαι "ask": Herodotus' forms ἐπείρετο, ἐπειρησόμενος filed under the Attic ἐπέρομαι
+*	ἐπέρομαι	ἐπείρομαι
+# σταθμόομαι = σταθμάομαι (LSJ) "judge, estimate": one verb under three lemmas
+*	σταθμάω	σταθμόομαι
+*	σταθμάομαι	σταθμόομαι
+# τέλειος is the core's τέλεος (τέλεα, τελέως, τελέων …): not a new word
+*	τέλειος	τέλεος

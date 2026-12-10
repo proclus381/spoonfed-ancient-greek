@@ -47,6 +47,7 @@ def opt(name):
 UNIT_FILES, FREQ_FILES = opt('--units'), opt('--freq')
 DIALECT = (opt('--dialect') or [''])[0]                # epic: Homer's forms are items too (docs/DLC_PLAN.md §22)
 TRAGIC = DIALECT == 'tragic'                           # tragic: the epic layer, Doric ᾱ, aphaeresis, split crasis (§29)
+IONIC = DIALECT == 'ionic'                             # ionic: the epic layer and Herodotus' own rules (§30)
 BALANCE = '--balance' in args                          # count each author (the file name's TLG number) equally
 ONE_SPEAKER = '--one-speaker' in args                  # drama: a unit two speakers share is no sentence
 DUMP_NEED = (opt('--dump-need') or [''])[0]            # write the form layer's findings (item, tokens, forms) and stop
@@ -365,6 +366,42 @@ def transforms(b, t, lemma=''):
             out.append(('ανα' + b[2:], 'F:epic.apocope'))                   # ἀμβάς, ἀμπνέω, ἀντέλλω
         if v and bare(lemma).startswith('κατα') and b[:4] in ('κατθ', 'καππ', 'καββ', 'καδδ', 'καλλ', 'κατθ'):
             out.append(('κατα' + b[3:], 'F:epic.apocope'))                  # κάτθανε, κάππεσε
+    if IONIC:
+        if 'π' in lb:
+            out += _subs(b, 'κ', 'π', 'F:ion.k')                            # ὅκως, κοτε, κῶς, ὁκόσος: κ for π
+        out += _subs(b, 'ευ', 'ου', 'F:ion.ευ')                             # ποιεῦσι, ἐμεῦ, ὅτευ: ευ for ου
+        out += _subs(b, 'ωυ', 'αυ', 'F:ion.ωυ')                             # ἑωυτοῦ, θῶυμα, θωυμάζω
+        out += _subs(b, 'ω', 'αυ', 'F:ion.ω-αυ') if 'αυ' in lb else []      # θῶμα, θωμάζω, τρῶμα: ω for αυ
+        out += _subs(b, 'οω', 'ω', 'X:ion-uncontr')                         # νόῳ = νῷ
+        if lb.endswith('ουν') and b.endswith('ων'):
+            out.append((b[:-2] + 'ουν', 'F:ion.ων'))                        # ὦν, οὔκων, γῶν: ων for ουν
+        if b.endswith('εασ') and t[:1] in 'na' and t[7:8] == 'a' and t[2:3] == 'p':
+            out.append((b[:-3] + 'εισ', 'X:ion-uncontr'))                   # τριήρεας, ἀσθενέας = τριήρεις, ἀσθενεῖς
+        if v and t[1:3] == '3p':
+            for a, zs in (('εαται', ('ηνται', 'ανται', 'εινται')), ('εατο', ('ηντο', 'αντο', 'ειντο'))):
+                if b.endswith(a):
+                    out += [(b[:-len(a)] + z, 'F:ion.αται') for z in zs]   # ἐκτέαται, ἐδυνέατο, κέαται: -έαται
+        out += _subs(b, 'γιν', 'γιγν', 'X:ion-ginomai')                     # γίνομαι, γινώσκω (the core's item)
+        pre = [0] + [len(x) for x in PREVERBS if b.startswith(x)]
+        for a, z in (('απ', 'αφ'), ('επ', 'εφ'), ('υπ', 'υφ'), ('κατ', 'καθ'), ('μετ', 'μεθ'), ('αντ', 'ανθ')):
+            for i in pre:
+                if b.startswith(a, i) and b[i + len(a):i + len(a) + 1] in 'αεηιουω':
+                    out.append((b[:i] + z + b[i + len(a):], 'X:ion-psil'))  # ἀπικνέομαι, κατίστημι (the core's item)
+        for i in pre[1:]:
+            if b.startswith(('εο', 'εου', 'εω'), i):
+                out.append((b[:i] + b[i + 1:], 'X:ion-uncontr'))            # παρεών, ἀπεόντων: as ἐών
+        if t[:1] == 'n' and t[7:8] == 'g' and t[2:3] == 's' and lb.endswith(('ευσ', 'υ', 'υσ')) and b.endswith('εοσ'):
+            out.append((b[:-3] + 'εωσ', 'F:ion.εος'))                       # βασιλέος, ἄστεος: -έος for -έως
+        if t[:1] == 'n' and lb.endswith('ισ') and not lb.endswith(('εισ', 'αισ', 'οισ')):
+            for a, z in (('ιοσ', 'εωσ'), ('ιεσ', 'εισ'), ('ιασ', 'εισ'), ('ιων', 'εων'), ('ισιν', 'εσιν'), ('ισι', 'εσι')):
+                if b.endswith(a):
+                    out.append((b[:-len(a)] + z, 'F:ion.ι-stem'))           # πόλιος, φύσιος, πόλιες: the ι kept
+            if t[7:8] == 'd' and t[2:3] == 's' and b.endswith('ι'):
+                out.append((b[:-1] + 'ει', 'F:ion.ι-stem'))                 # πόλι = πόλει
+        if t[7:8] == 'd' and t[2:3] == 'p':
+            for e, z in (('οισιδε', 'οισδε'), ('ησιδε', 'αισδε')):
+                if b.endswith(e):
+                    out.append((b[:-len(e)] + z, 'X:ion-dat-pl'))           # τοῖσιδε = τοῖσδε
     out += [(b[:-3] + 'ου', 'F:epic.οιο')] if b.endswith('οιο') else []     # λόγοιο
     if t[7:8] == 'g' and t[2:3] == 's' and b.endswith(('αο', 'εω')):
         out.append((b[:-2] + 'ου', 'F:epic.gen-αο'))                       # Ἀτρεΐδαο, Ἀτρεΐδεω
@@ -435,6 +472,8 @@ def plain_features(b, t, lemma=''):
         out.add('F:poet.μεσθα')
     if TRAGIC and t[:1] == 'v' and t[1:3] == '3p' and t[4:5] == 'o' and re.search('(οι|αι)ατο?$', b):
         out.add('F:ion.αται')                                               # ὀλοίατο, δεξαίατ᾽: -ατο for -ντο
+    if IONIC and t[:1] == 'v' and t[1:3] == '3p' and (t[3:4] in 'rlt' or t[4:5] == 'o') and re.search('(αται|ατο)$', b):
+        out.add('F:ion.αται')                                               # ἐτετάχατο, ἀπίκατο, γενοίατο
     if t[:1] == 'v' and t[4:5] == 'n' and re.search('μεν(αι)?$', b):
         out.add('F:epic.inf-μεν')
     if t[2:3] == 'd' and b.endswith('οιιν'):
@@ -491,9 +530,9 @@ def epic_need(form, lemma, t):
     if lemma not in CORE:
         return plain_features(b, t, lemma) | aph | doric_new(b, bare(lemma), t)
     starts = ['ε' + b, 'α' + b] if aph else [b]
+    if (TRAGIC or IONIC) and b.startswith('εσ') and bare(lemma).startswith('εισ'):
+        starts.append('εισ' + b[2:])                    # ἐσβαίνω, ἐσῆλθε: the core reads ἐς as εἰς
     if TRAGIC:
-        if b.startswith('εσ') and bare(lemma).startswith('εισ'):
-            starts.append('εισ' + b[2:])                # ἐσβαίνω, ἐσῆλθε: the core reads ἐς as εἰς
         d = ud.normalize('NFD', form.lower())
         if '\u0314' in d[:4] and bare(lemma)[:2] != b[:2]:   # an unsplit crasis with the article or relative
             for a, zs in (('ου', ('ε', 'ο')), ('ηυ', ('ευ',)), ('α', ('ε', 'α', '')), ('ω', ('ο', 'α'))):   # οὑμός,
@@ -651,6 +690,7 @@ if DUMP_NEED:
     sys.exit(0)
 
 # ------------------------------------------------------------------ units
+PROSE_POST = ('δη',) if DIALECT not in ('epic', 'tragic') else ()   # prose: δή never begins a sentence (verse: Δὴ τότε)
 CONNECT = {'δέ', 'γάρ', 'οὖν', 'ἀλλά', 'καί', 'τοίνυν', 'μέντοι', 'ἀτάρ', 'οὐκοῦν', 'τε'}
 
 
@@ -737,7 +777,7 @@ def bad_unit(ws, all_ids):
     np = [w for w in ws if not punct(w)]
     if np and bare(np[0]['form']).rstrip('᾽') in ENCLITIC and not re.search('[\u0301\u0342]', ud.normalize('NFD', np[0]['form'])):
         return 'cut or reported speech'               # starts with an unaccented enclitic: cut from a longer sentence
-    if np and (bare(np[0]['form']).rstrip('᾽') in ('μεν', 'γαρ', 'ουν', 'δε', 'δ', 'νυ', 'ρα', 'ρ', 'αρ', 'κε', 'κεν', 'κ')
+    if np and (bare(np[0]['form']).rstrip('᾽') in ('μεν', 'γαρ', 'ουν', 'δε', 'δ', 'νυ', 'ρα', 'ρ', 'αρ', 'κε', 'κεν', 'κ') + PROSE_POST
                or (bare(np[0]['form']) == 'αρα' and '\u0342' not in ud.normalize('NFD', np[0]['form']))):   # ἄρα, not ἆρα
         return 'cut or reported speech'               # starts with a postpositive particle («Μέν τοι ἐγὼν …»)
     if np and np[-1]['form'] in ('ἤ', 'ἢ', 'καί', 'καὶ', 'ἀλλά', 'ἀλλὰ', 'ἀλλ᾽', 'ὥσπερ', 'οἷον', 'ἐπεί', 'ἐπεὶ', 'ὅτι',
@@ -946,6 +986,11 @@ while len(cards) < MAX:
         if len(need[i]) == 1:
             single[next(iter(need[i]))].add(i)
     single.pop(item, None)
+
+for x in opt('--why'):                                 # --why ITEM: what still blocks the units that have it
+    us = sorted((len(need[i]), UNITS[i]['n'], i) for i in by_lemma.get(x, ()) if x in need[i])
+    print('why %s: %d units; %s' % (x, len(us), '; '.join(
+        '%s [%s]' % (UNITS[i]['text'][:70], ' '.join(sorted(need[i] - {x}))) for _, _, i in us[:12])), file=sys.stderr)
 
 with open(OUT + '.cards.tsv', 'w', encoding='utf-8') as fo:
     fo.write('n\titem\tfreq\tref\tkind\tscore\tform\ttag\tgreek\tfile\tlevel\tspeaker\tverse\tforms\n')

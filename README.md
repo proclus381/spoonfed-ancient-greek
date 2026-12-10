@@ -5,7 +5,7 @@ each with natural-sounding audio.**
 
 <p align="center"><a href="https://github.com/proclus381/spoonfed-ancient-greek/releases/latest/download/Spoonfed_Ancient_Greek.apkg"><img src="https://img.shields.io/badge/Download%20the%20deck-Spoonfed__Ancient__Greek.apkg-2ea44f?style=for-the-badge&logo=anki&logoColor=white" alt="Download the deck" height="60"></a></p>
 <p align="center">Free · 4,833 sentences with audio · import into Anki 2.1.50+ · <a href="https://github.com/proclus381/spoonfed-ancient-greek/releases">all releases</a></p>
-<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words: Xenophon, Plato, Homer and the tragedians.</p>
+<p align="center"><b>New:</b> <a href="#expansions-reading-the-authors">expansion packs</a> that take you from the deck into a real author, in his own words: Xenophon, Plato, Homer, the tragedians and now Herodotus.</p>
 
 Every sentence brings exactly one new word, ending, form or construction. Everything else in it you have
 already seen. You hear it, understand it and recall it, and by the end you have met every form in the grammar.
@@ -181,7 +181,7 @@ the core deck and take you into reading that author in the original.
 - **The author's own words.** Every sentence is one the author wrote, taken from the standard edition. None is
   composed.
 - **Still purely n+1.** Each sentence brings one new word or idiom of that author (in Homer and in tragedy, also a
-  poetic form or ending). Everything else in it comes from the core deck or from earlier cards of the same pack.
+  poetic form or ending; in Herodotus, an Ionic one). Everything else in it comes from the core deck or from earlier cards of the same pack.
   - So **start a pack when you have finished the core deck.** It assumes all 32 chapters.
 - **Packs in any order.** Every pack is built on the core deck alone, so you can start with Plato and do Xenophon
   after, or the other way round (see *Doing more than one pack*).
@@ -195,14 +195,14 @@ the core deck and take you into reading that author in the original.
   | **Level 1 · Guided reading** | **95%** | one word in twenty | with a glossary or a commentary at hand |
   | **Level 2 · Independent reading** | **98%** | one word in fifty, few enough to guess from context | on your own |
 
-  Tragedy's level 2 reaches 96%, and is named so (see *Tragedy*). Do level 1 before level 2. Level 2's sentences
+  Tragedy's level 2 reaches 96% and Herodotus's 97%, and they are named so (see *Tragedy*, *Herodotus*). Do level 1 before level 2. Level 2's sentences
   assume level 1's words.
 - **The cards work like the core's.**
   - There is a listening card and a cloze card.
   - The cloze hint gives the meaning of the missing word (never the Greek), the grammar of the form and the
     English of the sentence.
   - Where the meaning would fit a synonym, the hint names the word's own shade, as in the core: "(epic)",
-    "(poetic)", "(compound)", "(the simple verb)", or a word it is not that you know already.
+    "(poetic)", "(Ionic)", "(compound)", "(the simple verb)", or a word it is not that you know already.
   - The answer side shows the word's dictionary entry and where the sentence comes from (Xen. *An.* 4.7.24; in
     tragedy with the speaker).
 - **Flags.** A few sentences are long or need their context.
@@ -216,12 +216,17 @@ All 14 works: *Anabasis*, *Cyropaedia*, *Hellenica*, *Memorabilia*, *Oeconomicus
 *Hiero*, *Agesilaus*, *Constitution of the Spartans*, *Ways and Means*, *The Cavalry Commander*,
 *On Horsemanship* and *On Hunting*.
 
-**Download:** [`Spoonfed_Ancient_Greek_DLC_Xenophon.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.4/Spoonfed_Ancient_Greek_DLC_Xenophon.apkg) (version 1.4), both levels as subdecks.
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Xenophon.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-xenophon-1.5/Spoonfed_Ancient_Greek_DLC_Xenophon.apkg) (version 1.5), both levels as subdecks.
 
 | Level | Sentences | Cards |
 |---|---|---|
 | 1 · Guided reading (95%) | 462 | 924 |
 | 2 · Independent reading (98%) | 1,672 | 3,344 |
+
+**Version 1.5** adds the `also::hdt` tags for the Herodotus pack (666 notes), and takes a wrong `also::` tag off the
+note of ἐπιδέω. 5 audio clips are made again: the voice
+service had returned a Modern Greek proverb instead of their sentence. Nothing else changes. It imports over 1.4 and
+keeps your review history.
 
 **Version 1.4** adds the `also::trag` tags for the Tragedy pack (801 notes), and takes a wrong `also::` tag off 3
 notes whose word only looks like another pack's (ἐνδέω "bind" and ἐνδέω "lack"). 21 audio clips are made again:
@@ -246,7 +251,7 @@ All 36 works of the Thrasyllan canon, from the *Euthyphro* to the *Letters*, the
 included. The dialogues that may not be Plato's are in too: *Alcibiades II*, *Hipparchus*, *Lovers*, *Theages*,
 *Clitophon*, *Minos* and *Epinomis*. References are to Stephanus pages (Pl. *Rep.* 431e).
 
-**Download:** [`Spoonfed_Ancient_Greek_DLC_Plato.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.3/Spoonfed_Ancient_Greek_DLC_Plato.apkg) (version 1.3), both levels as subdecks.
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Plato.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-plato-1.4/Spoonfed_Ancient_Greek_DLC_Plato.apkg) (version 1.4), both levels as subdecks.
 
 | Level | Sentences | Cards |
 |---|---|---|
@@ -256,6 +261,11 @@ included. The dialogues that may not be Plato's are in too: *Alcibiades II*, *Hi
 Plato's dialogue brings its own idioms, each a card of its own: ἄλλο τι ἤ, ὡς ἔπος εἰπεῖν, οὐ μὴν ἀλλά, πολλοῦ δεῖ
 and others. Many replies only make sense with the question before them: those cards carry `flag::hard` and their
 note says who speaks and about what.
+
+**Version 1.4** adds the `also::hdt` tags for the Herodotus pack (554 notes), and takes a wrong `also::` tag off the
+note of ἐπιδέω. 5 audio clips are made again: the voice
+service had returned a Modern Greek proverb instead of their sentence. Nothing else changes. It imports over 1.3 and
+keeps your review history.
 
 **Version 1.3** adds the `also::trag` tags for the Tragedy pack (812 notes), and takes a wrong `also::` tag off 7
 notes whose word only looks like another pack's. 37 audio clips are made again: they were rushed, or the voice had
@@ -273,7 +283,7 @@ your review history.
 The *Iliad* and the *Odyssey*, all 48 books. References are to book and line (Hom. *Il.* 17.471), and a sentence
 that runs over several lines keeps Homer's line breaks.
 
-**Download:** [`Spoonfed_Ancient_Greek_DLC_Homer.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.2/Spoonfed_Ancient_Greek_DLC_Homer.apkg) (version 1.2), both levels as subdecks.
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Homer.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-homer-1.3/Spoonfed_Ancient_Greek_DLC_Homer.apkg) (version 1.3), both levels as subdecks.
 
 | Level | Sentences | Cards |
 |---|---|---|
@@ -287,6 +297,11 @@ thing per card:
   unaugmented past and more.
 - **The epic forms of about 320 words you already know,** such as κε(ν) for ἄν, νηός for νεώς and πτόλις for
   πόλις. Their hint says "(epic forms)", and the dictionary entry starts from the Attic word.
+
+**Version 1.3** adds the `also::hdt` tags for the Herodotus pack (497 notes), and takes a wrong `also::` tag off the
+note of ἐπιδέω. 15 audio clips are made again: the voice
+service had returned a Modern Greek proverb instead of their sentence. Nothing else changes. It imports over 1.2 and
+keeps your review history.
 
 **Version 1.2** adds the `also::trag` tags for the Tragedy pack (1,002 notes), and takes a wrong `also::` tag off 7
 notes whose word only looks like another pack's. 33 audio clips are made again: they were empty or rushed, or the
@@ -304,7 +319,7 @@ and *Rhesus* included). The three poets share one poetic language, so their word
 to play and line, with the speaker (Eur. *Med.* 1069, Μήδεια), and a sentence that runs over several lines keeps
 the poet's line breaks.
 
-**Download:** [`Spoonfed_Ancient_Greek_DLC_Tragedy.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-tragedy-1.0/Spoonfed_Ancient_Greek_DLC_Tragedy.apkg) (version 1.0), both levels as subdecks.
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Tragedy.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-tragedy-1.1/Spoonfed_Ancient_Greek_DLC_Tragedy.apkg) (version 1.1), both levels as subdecks.
 
 | Level | Sentences | Cards |
 |---|---|---|
@@ -335,10 +350,39 @@ you know of each after the levels:
 **Why level 2 says 96%.** One running word in fifty in tragedy is a word used only once in all 33 plays. A card
 for such a word would teach one line, so the pack has none, and level 2 is named for what it reaches.
 
+**Version 1.1** adds the `also::hdt` tags for the Herodotus pack (733 notes). 22 audio clips are made again: the voice
+service had returned a Modern Greek proverb instead of their sentence. Nothing else changes. It imports over 1.0 and
+keeps your review history.
+
+### Herodotus
+
+The whole of the *Histories*, all nine books. References are to book, chapter and section (Hdt. 1.78.1).
+
+**Download:** [`Spoonfed_Ancient_Greek_DLC_Herodotus.apkg`](https://github.com/proclus381/spoonfed-ancient-greek/releases/download/dlc-herodotus-1.0/Spoonfed_Ancient_Greek_DLC_Herodotus.apkg) (version 1.0), both levels as subdecks.
+
+| Level | Sentences | Cards |
+|---|---|---|
+| 1 · Guided reading (95%) | 723 | 1,446 |
+| 2 · Independent reading (97%) | 1,119 | 2,238 |
+
+Herodotus writes Ionic, and the core alone covers 82% of his words. So the pack teaches what is Ionic, one thing
+per card:
+
+- **15 features of his Greek** as cards of their own: η for ᾱ (χώρη), κ for π (κοῖος), ωυ (σεωυτοῦ), ω for αυ
+  (θωμάζω), genitives like δυνάμιος and βασιλέος, -έατο for -ντο, the past without its augment, and more.
+- **The Ionic forms of 78 words you already know,** such as ἱρός for ἱερός, ὦν for οὖν and ἐνθαῦτα for ἐνταῦθα.
+  Their hint says "Ionic form", and the dictionary entry starts from the Attic word.
+- **7 set phrases:** δεινὸν ποιέομαι, οὐδένα λόγον ποιέομαι, γῆ τε καὶ ὕδωρ and others.
+- **Synonyms told apart:** 1,059 notes have a hint that names the word's own shade, "(Ionic)", "(Ionic and
+  poetic)", "(compound)" or a word it is not.
+
+**Why level 2 says 97%.** About half of what is left is words Herodotus uses only once; a card for such a word
+would teach one line. The others occur in no sentence that could teach them on their own.
+
 ### Installing a pack
 
 1. **Import** the apkg in Anki (File → Import). It adds a deck such as *Spoonfed Ancient Greek DLC::Plato*, with
-   the two levels as subdecks (*1 · Guided reading (95%)*, *2 · Independent reading (98%)*; 96% for Tragedy), and
+   the two levels as subdecks (*1 · Guided reading (95%)*, *2 · Independent reading (98%)*; 96% for Tragedy, 97% for Herodotus), and
    changes nothing in the core deck. Do level 1 before level 2: in deck order, all of level 1's cards come first.
 2. **Give the new deck the same options as the core** (see *Deck options*). New cards must come in deck order, and
    new siblings must not be buried.
@@ -347,9 +391,10 @@ for such a word would teach one line, so the pack has none, and level 2 is named
 
 Authors share words: about three quarters of Plato's level 1 is also in Xenophon's packs. Homer shares less with
 the prose authors, but a few hundred of his words are in their packs too. Tragedy shares about 1,000 words with
-Homer and 800 each with Xenophon and Plato. Every note whose word another pack also teaches is tagged with that
+Homer and 800 each with Xenophon and Plato. Herodotus shares about 700 with Tragedy, 700 with Xenophon and 500 to
+550 each with Plato and Homer. Every note whose word another pack also teaches is tagged with that
 pack and its level: `also::xen::1`, `also::xen::2`, `also::pl::1`, `also::pl::2`, `also::hom::1`, `also::hom::2`,
-`also::trag::1`, `also::trag::2`.
+`also::trag::1`, `also::trag::2`, `also::hdt::1`, `also::hdt::2`.
 
 When you have finished one author and start another, suspend what you already know. In the Browse window, search
 for example
@@ -366,8 +411,6 @@ you did first.
 
 The method (how sentences are chosen, checked and translated) is in
 [docs/EXPANSIONS.md](docs/EXPANSIONS.md).
-
-**Next:** Herodotus.
 
 ## Pronunciation
 
@@ -406,6 +449,7 @@ The scripts that built and checked the deck are included.
 | `project/dictforms.tsv`, `project/derived_cells.tsv` | the dictionary entries on the cards; the cells that follow from a word's scheme or entry, which the checker reads as known ([docs/DICTIONARY_ENTRIES.md](docs/DICTIONARY_ENTRIES.md)) |
 | `work/endvocab/*.py` | checks the books' end vocabularies against the core and places each missing word in the chapter of its first use ([docs/END_VOCABULARY.md](docs/END_VOCABULARY.md)); needs your own copies of the books |
 | `work/hints/dump.py` | lists every cloze card's hidden text and hint from a built apkg, to check that no hint gives the answer away |
+| `tools/audio_check/wrong_speech.py` | finds clips in which the voice service returned another sentence (needs the clips, ffmpeg and numpy) |
 | `work/phase3/paradigms/known_at.py`, `mk_inserts.py` | the vocabulary a new card may use at its place; insert operations |
 | `work/phase3/paradigms/group.py` | puts a paradigm's cards next to each other within a chapter |
 | `work/phase3/paradigms/dualgen.py` | verb dual forms by rule |
@@ -446,5 +490,7 @@ clip's file name and the text it reads. The released apkg has the clips inside.
     [github.com/alekkeersmaekers/glaux](https://github.com/alekkeersmaekers/glaux), CC BY-SA 4.0). Its ShareAlike
     terms carry over to the packs: their translations, glosses, notes and audio are under the same licence. For
     Homer, Aeschylus, five plays of Sophocles and the *Medea*, GLAUx's analysis is the Perseus Ancient Greek
-    Dependency Treebank (G. Celano, G. Crane and others).
+    Dependency Treebank (G. Celano, G. Crane and others); for most of Herodotus's books 1, 5, 6 and 7 it is the
+    PROIEL treebank (D. Haug and others, [github.com/proiel/proiel-treebank](https://github.com/proiel/proiel-treebank),
+    CC BY-NC-SA 3.0).
 - **Not affiliated** with the publishers of *Athenaze* or *Meletemata*.
